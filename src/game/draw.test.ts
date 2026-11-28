@@ -32,9 +32,16 @@ describe('drawDay (requirements section 6, AC-5.1 to AC-5.3)', () => {
     }
   })
 
-  it('puts a scam in each of the 6 positions at least once (AC-5.2, rule 4)', () => {
+  // A day has 1, 2, or 3 scams, 2 on average, in a uniformly random order, so
+  // each position holds a scam on 2 days in 6: about 333 of 1,000, with a
+  // standard deviation of about 15. Seeds 1 to 1,000 give 306 to 358. The
+  // range is about 3 standard deviations each side, so a shuffle that favours
+  // some positions fails, where "at least once" would pass it.
+  it('puts a scam in each of the 6 positions on between 285 and 385 of 1,000 days (AC-5.2, rule 4)', () => {
     for (let position = 0; position < 6; position++) {
-      expect(days.some((day) => day[position].truth === 'scam')).toBe(true)
+      const scamDays = days.filter((day) => day[position].truth === 'scam').length
+      expect(scamDays, `position ${position + 1}`).toBeGreaterThanOrEqual(285)
+      expect(scamDays, `position ${position + 1}`).toBeLessThanOrEqual(385)
     }
   })
 
