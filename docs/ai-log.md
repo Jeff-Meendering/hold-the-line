@@ -1950,3 +1950,59 @@ Nothing found yet. The checks are listed below.
 - The README rendered on GitHub. A script checked that every relative link in the README and this log points to a file that exists and that every `#` link matches a heading.
 - The planning chat's `npm audit`, settings read, and day on the live site were not repeated. They are recorded as the prompt gives them.
 - The merge and the deploy come after this commit, so their result is not in this entry.
+
+---
+
+## 20. Gemini final review
+
+- **Date:** Sat Nov 28, 2026
+- **Phase:** Testing and Documentation (independent final review)
+- **Tool:** Gemini 4 Neon, in the repo, through T3 Code
+- **Screenshots**, in [`/screenshots`](../screenshots):
+  - TODO: the prompt
+  - TODO: the reply
+
+**Prompt**
+
+> This is my final project for an AI-assisted software engineering class (docs/assignment.md). You reviewed the customers (docs/reviews/03-gemini-content-review.md) and the code (docs/reviews/04-gemini-code-review.md) earlier. Claude Opus has since written the README and the fixes, and a Claude planning chat reviewed them, so nothing in the last round has had a check from a different model. Pull main.
+>
+> Do three things:
+>
+> 1. README.md: check every claim in sections 1 to 4 and 6 against the repo. Follow each link and say whether what it points to actually supports the sentence. Flag anything overstated, unsupported, out of date, or contradicted by another file. Also say whether section 4 leaves out an important failure or success that the AI log or the reviews show. Section 5 is my own opinion, so don't judge it.
+> 2. Your review 04: for each finding marked fixed in its Triage section, check the code and tests on main and say whether it is really fixed. Break the rule yourself and run npm test to show the new test fails, then undo it. For the findings not fixed, say whether the reason given in the triage holds up.
+> 3. src/data/customers.ts: say whether the rewrites since your review 03 fixed what you found and made anything new. Carol's (c03) explanation changed today.
+>
+> Don't change any code or docs. Write your findings to docs/reviews/06-gemini-final-review.md, worst first, each with the file and line and why it matters. Say what you didn't check. Add the AI log entry, put it on a branch, open a PR and don't merge it.
+
+**Result**
+
+Two commits on the branch `review/gemini-final-review` (branched from `origin/main` at `6824997`), and an open pull request into `main`, not merged. No code or existing doc files were changed.
+
+- `1f885c2`: [reviews/06-gemini-final-review.md](reviews/06-gemini-final-review.md) — 9 findings ordered worst first (2 high, 4 medium, 3 low), a section-by-section README link/claim verification table, a Review 04 triage and mutation-test table covering 26 deliberate breaks across all 6 fixed findings, a 12-row re-check of `src/data/customers.ts` including PR #13's Darius/Ana edits and PR #16's Carol explanation change, and a list of what was not checked.
+- This commit: adds AI log entry 20.
+
+Checks run on `main` (`6824997`):
+
+- Scripted verification of all 141 links and `#` heading anchors in `README.md` (all paths exist and all anchors match), plus visual inspection of 11 relevant PNGs in `screenshots/`.
+- 26 deliberate rule breaks across `src/game/validate.ts`, `src/ui/bestScore.ts`, `src/rules.test.ts` targets (`Slip.tsx`, `src/game/`, timers/clocks in `draw.ts`), `src/game/draw.ts`, `src/game/scoring.ts`, and `src/game/asking.ts` — every break failed the expected test(s) in `npm test` and was undone.
+- `npm test`: 11 files, 165 tests, all passed.
+- `npm run build`: passed (`dist/assets/index-CWCMuv-8.js` 78.80 kB gzipped + `dist/assets/index-VDycIZ0y.css` 1.93 kB gzipped = 80.73 kB gzipped).
+
+**What worked**
+
+TODO: my own view.
+
+- Audited `README.md` sections 1–4 and 6 against the supporting docs, git merge history, and screenshots, finding concrete factual errors that the same-model review of PR #15 missed (such as `README.md:144` falsely claiming the rewritten customers never went back to Gemini, `README.md:86` contradicting `README.md:84` on `data.test.ts` and the customer fix round, `README.md:88` overclaiming that every ChatGPT quote was checked, stale PR #16 items in section 4, and misclassified PRs/entries in section 6's SDLC table).
+- Confirmed all 6 fixed code/test findings from Review 04 hold up on `main` by running 26 deliberate rule breaks against `npm test` and restoring every file cleanly.
+- Verified the `c02` Darius, `c05` Ana, and `c03` Carol rewrites in `src/data/customers.ts` against Review 03, AC-6.4, and NFR-11.
+
+**What the AI got wrong**
+
+TODO: my own view.
+
+- During one read-only edge-case check of the URL regex in `validate.ts`, the AI accidentally prefixed the command with `npx vite-node --help` (which hung in the background because `vite-node` is not installed). It killed the background task immediately without installing anything and ran plain `node -e` instead.
+- Items not checked (browser rendering of Carol's 262-character explanation, live site and external URLs, most PNGs in `screenshots/`, `npm audit`, GitHub repo settings, README section 5, and executing `mt.mjs`) are listed at the end of [reviews/06-gemini-final-review.md](reviews/06-gemini-final-review.md).
+
+**What I changed**
+
+TODO.
