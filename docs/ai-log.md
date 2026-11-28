@@ -311,7 +311,7 @@ This part is the record of what the AI did. I did not write a view for each step
 
 **My mistake**
 
-I sent the fact-check prompt with the placeholders still in it. That is why the AI in the repo did not have ChatGPT's sources, and why it marked coaching as unsourced.
+I sent the prompt that saved the fact-check into the repo with the placeholders still in it. The prompt I sent to ChatGPT had none. That is why the AI in the repo did not have ChatGPT's sources, and why it marked coaching as unsourced.
 
 **What the review found**
 
