@@ -1829,6 +1829,36 @@ This part is the record of what the AI did. TODO: add my own view.
 - The README rendered on GitHub: the images, tables, and links.
 - Whether the README can be read in one sitting. It is longer than a short README, mostly because of the tables in sections 3, 4, and 6.
 
+**What the planning chat found**
+
+This check came from the planning chat, which was on Claude Opus 5.5 from this review on. It rendered the README with GitHub's renderer, checked every link and heading anchor (141 links, none broken), and checked eight of section 4's claims against the log and the reviews. All eight held.
+
 **What I changed**
 
-TODO.
+> Good README. The planning chat rendered it with GitHub's renderer, checked every link and heading anchor (141 links, none broken), and checked eight of section 4's claims against the log and reviews. All held. Five changes, then merge.
+>
+> 1. The planning chat moved from Claude Fable 5.2 to Claude Opus 5.5 on Nov 28, starting with the review of this PR. Say so in the section 3 table. In section 4, add to "The same model reviewing itself" that this README was reviewed by the same model that drafted it.
+> 2. The intro's "I wrote the prompts with a planning chat, made the decisions" overstates it. Say the planning chat drafted the prompts and recommended decisions, and I approved or changed them. For many smaller choices I told it to decide and it said what it chose. Link the "Just give me whatever" screenshot, screenshots/01-planning/08-planning-chat-full-revision-prompt-p1.png.
+> 3. Section 3's last paragraph: "I edited and approved every prompt before it was sent" isn't shown in the repo. Change it to: I chose to send every prompt, and sometimes changed it first, with the entry 10 link.
+> 4. Section 4's note: say it's a draft until I've checked it, and that I'll edit it in my own words in a later PR. Update plan.md section 5 to match: the analysis was drafted by Claude Opus 5.5 from the AI log for me to check and edit, and the reflection is mine alone.
+> 5. docs/reviews/05-planning-chat-browser-run.md: add a dated note under the results table, from the planning chat. MT-13 in the test plan is written for Firefox and this run used Chromium, so the run covers MT-13 only in part. Don't change the table.
+>
+> Run npm test and npm run build, push, wait for the check, then merge PR #15 the same way as the others. Tell me the deploy result.
+
+TODO: my own view of the round.
+
+**What the AI did with the follow-up**
+
+- `0d3e633`: the README.
+  - The planning chat's row in section 3 now says it was Claude Fable 5.2 and then Claude Opus 5.5 from Nov 28, starting with its review of PR #15. That row's last cell said its review of Fable's documents is not independent, so it now also says the same holds for Opus's work while it is on Opus. The follow-up did not name that cell.
+  - The intro says the planning chat drafted the prompts and recommended the decisions, that I approved or changed them, and that for many smaller choices I told it to decide. It links `01-planning/08-planning-chat-full-revision-prompt-p1.png`, which the AI looked at first: it shows my "Just give me whatever" and the planning chat's reply, "I made the open calls myself". The intro's "and triaged every finding" was dropped too, because the triage of both Gemini reviews came from the planning chat.
+  - Section 3's last paragraph is now "I chose to send every prompt, and sometimes changed it first", with the entry 10 link. It no longer says that I decided every open question or approved every merge.
+  - The note at the top of section 4 says the section stays a draft until I have checked it, and that I will edit it into my own words in a later pull request.
+  - "The same model reviewing itself" says that Opus drafted this README and that the planning chat, by then on Opus, reviewed it.
+- `c8d2b67`: [plan.md](plan.md) version 10. The rule in section 5 says the README's analysis is drafted by Claude Opus 5.5 from the AI log for me to check and edit into my own words, and that the reflection is mine alone.
+- `02ef915`: a dated note from the planning chat in [reviews/05-planning-chat-browser-run.md](reviews/05-planning-chat-browser-run.md), under the results table. It says MT-13 is written for Firefox, that the run used Chromium, and so the run covers MT-13 only in part. It also says that makes six cases covered only in part, not the five the summary at the top counts. That sentence is the AI's addition. The table and the summary are unchanged.
+- The merge and the deploy come after this commit, so their result is not in this entry.
+
+**Left as it was**
+
+- The roles table in plan.md section 5 still calls the planning chat "Claude Fable, separate chat". The follow-up named the README's table and the rule about who writes it, not the plan's table.
