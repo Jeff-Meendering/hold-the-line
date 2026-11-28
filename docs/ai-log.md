@@ -798,7 +798,8 @@ This part is the record of what the AI did. TODO: add my own view.
   - [`04-implementation/07-opus-game-logic-p1.png`](../screenshots/04-implementation/07-opus-game-logic-p1.png)
   - [`04-implementation/07-opus-game-logic-p2.png`](../screenshots/04-implementation/07-opus-game-logic-p2.png)
   - [`04-implementation/08-planning-chat-game-logic-review-p1.png`](../screenshots/04-implementation/08-planning-chat-game-logic-review-p1.png): the planning chat's review of PR #7
-  - TODO: the follow-up prompt and the reply to it
+  - [`04-implementation/10-opus-game-logic-prompt2-p1.png`](../screenshots/04-implementation/10-opus-game-logic-prompt2-p1.png): the follow-up prompt and the reply to it
+  - [`04-implementation/10-opus-game-logic-prompt2-p2.png`](../screenshots/04-implementation/10-opus-game-logic-prompt2-p2.png)
 
 **Prompt**
 
@@ -929,7 +930,7 @@ The prompt in the new screenshot 08 is the planning chat's draft. The prompt abo
 - **Tool:** Claude Opus 5.5, in the repo, through T3 Code. The screenshots were captured by the planning-partner chat through T3 Code's built-in browser, as plan.md section 5 says.
 - **Screenshots**, in [`/screenshots`](../screenshots):
   - [`04-implementation/09-planning-chat-screenshot-capture-p1.png`](../screenshots/04-implementation/09-planning-chat-screenshot-capture-p1.png): the planning chat reporting the capture, and writing the prompt for this step
-  - TODO: the prompt in the Opus thread
+  - [`04-implementation/11-opus-screenshots-into-repo-prompt1-p1.png`](../screenshots/04-implementation/11-opus-screenshots-into-repo-prompt1-p1.png): the prompt in the Opus thread and the reply
 
 Numbered 11 because PR #7, still open, adds entry 10.
 
@@ -1005,8 +1006,12 @@ On the branch `docs/screenshot-fixes`, in its own pull request. The problems lis
 - **Phase:** Implementation (customer content)
 - **Tool:** Claude Fable 5.2, in the repo, through T3 Code. The prompt was drafted in the planning-partner chat.
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt in the Fable thread
+  - [`04-implementation/12-fable-ten-customers-prompt1-p1.png`](../screenshots/04-implementation/12-fable-ten-customers-prompt1-p1.png): the prompt in the Fable thread and the reply
+  - [`04-implementation/12-fable-ten-customers-prompt1-p2.png`](../screenshots/04-implementation/12-fable-ten-customers-prompt1-p2.png)
+  - [`04-implementation/12-fable-ten-customers-prompt1-p3.png`](../screenshots/04-implementation/12-fable-ten-customers-prompt1-p3.png)
   - TODO: the planning chat drafting the prompt
+  - [`04-implementation/16-planning-chat-customers-review-p1.png`](../screenshots/04-implementation/16-planning-chat-customers-review-p1.png): the planning chat's review of PR #10, and its drafts of the ChatGPT and Gemini review prompts
+  - [`04-implementation/16-planning-chat-customers-review-p2.png`](../screenshots/04-implementation/16-planning-chat-customers-review-p2.png): the end of the Gemini prompt, and the planning chat's own check of the scam customers' sources
 
 **Prompt**
 
@@ -1148,9 +1153,16 @@ TODO.
 - **Phase:** Implementation (customer content), applying the two reviews from Testing
 - **Tool:** Claude Fable 5.2, in the repo, through T3 Code. The prompt says the triage of Gemini's findings came from the planning-partner chat.
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt in the Fable thread
-  - TODO: the planning chat's triage
-  - TODO: the Gemini content review
+  - [`04-implementation/14-fable-customers-fix-round-prompt1-p1.png`](../screenshots/04-implementation/14-fable-customers-fix-round-prompt1-p1.png): the prompt in the Fable thread and the reply
+  - [`04-implementation/14-fable-customers-fix-round-prompt1-p2.png`](../screenshots/04-implementation/14-fable-customers-fix-round-prompt1-p2.png)
+  - [`04-implementation/14-fable-customers-fix-round-prompt1-p3.png`](../screenshots/04-implementation/14-fable-customers-fix-round-prompt1-p3.png)
+  - [`04-implementation/14-fable-customers-fix-round-prompt2-p1.png`](../screenshots/04-implementation/14-fable-customers-fix-round-prompt2-p1.png): the follow-up, the merge of PR #10, and the deploy
+  - [`04-implementation/17-planning-chat-now-what-p1.png`](../screenshots/04-implementation/17-planning-chat-now-what-p1.png): the planning chat giving me the ChatGPT and Gemini prompts again, and my question about using ChatGPT in its browser
+  - [`04-implementation/18-planning-chat-chatgpt-in-browser-p1.png`](../screenshots/04-implementation/18-planning-chat-chatgpt-in-browser-p1.png): ChatGPT refusing to answer while logged out, the planning chat's triage of Gemini's findings, and its first fix-round prompt
+  - [`04-implementation/18-planning-chat-chatgpt-in-browser-p2.png`](../screenshots/04-implementation/18-planning-chat-chatgpt-in-browser-p2.png): ChatGPT's answer pasted in, and the planning chat's check of it
+  - [`04-implementation/19-planning-chat-fact-check-review-p1.png`](../screenshots/04-implementation/19-planning-chat-fact-check-review-p1.png): the same check, and the fix-round prompt that replaced the first one
+  - [`04-implementation/20-planning-chat-customers-fix-review-p1.png`](../screenshots/04-implementation/20-planning-chat-customers-fix-review-p1.png): the planning chat's review of the fix round, and its drafts of the follow-up and of the prompt for entry 14
+  - [`04-implementation/13-gemini-content-review-prompt1-p1.png`](../screenshots/04-implementation/13-gemini-content-review-prompt1-p1.png): the Gemini content review: the prompt and its reply
   - TODO: the ChatGPT fact-check
 
 **Prompt**
@@ -1332,8 +1344,11 @@ On the same branch. The lists above are left as they were written, and this part
 - **Phase:** Implementation
 - **Tool:** Claude Opus 5.5, in the repo, through T3 Code
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`04-implementation/15-opus-three-screens-prompt1-p1.png`](../screenshots/04-implementation/15-opus-three-screens-prompt1-p1.png): the prompt and the reply
+  - [`04-implementation/15-opus-three-screens-prompt1-p2.png`](../screenshots/04-implementation/15-opus-three-screens-prompt1-p2.png)
+  - [`04-implementation/15-opus-three-screens-prompt2-p1.png`](../screenshots/04-implementation/15-opus-three-screens-prompt2-p1.png): the follow-up, the reply, the merge of PR #11, and the deploy
+  - [`04-implementation/20-planning-chat-customers-fix-review-p1.png`](../screenshots/04-implementation/20-planning-chat-customers-fix-review-p1.png): the planning chat drafting the prompt (prompt 2)
+  - [`04-implementation/21-planning-chat-screens-review-p1.png`](../screenshots/04-implementation/21-planning-chat-screens-review-p1.png): the planning chat's review of PR #11, and its drafts of the follow-up and of the prompt for entry 15
 
 **Prompt**
 
@@ -1469,8 +1484,8 @@ TODO: my own view of the round.
 - **Phase:** Testing (independent code review)
 - **Tool:** Gemini 4 Neon, in the repo, through T3 Code
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`05-testing/01-gemini-code-review-prompt1-p1.png`](../screenshots/05-testing/01-gemini-code-review-prompt1-p1.png): the prompt and the reply
+  - [`04-implementation/21-planning-chat-screens-review-p1.png`](../screenshots/04-implementation/21-planning-chat-screens-review-p1.png): the planning chat drafting the prompt (prompt 2)
 
 **Prompt**
 
@@ -1528,8 +1543,13 @@ TODO.
 - **Phase:** Implementation, applying the code review from Testing
 - **Tool:** Claude Opus 5.5, in the repo, through T3 Code. The prompt says the decisions came from the planning-partner chat.
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`05-testing/02-opus-code-review-fixes-prompt1-p1.png`](../screenshots/05-testing/02-opus-code-review-fixes-prompt1-p1.png): the prompt and the reply
+  - [`05-testing/02-opus-code-review-fixes-prompt1-p2.png`](../screenshots/05-testing/02-opus-code-review-fixes-prompt1-p2.png)
+  - [`05-testing/02-opus-code-review-fixes-prompt2-p1.png`](../screenshots/05-testing/02-opus-code-review-fixes-prompt2-p1.png): the follow-up, the reply, the merge of PR #13, and the deploy
+  - [`04-implementation/21-planning-chat-screens-review-p2.png`](../screenshots/04-implementation/21-planning-chat-screens-review-p2.png): the end of the Gemini prompt, and the planning chat's triage of the code review
+  - [`05-testing/03-planning-chat-code-review-triage-p1.png`](../screenshots/05-testing/03-planning-chat-code-review-triage-p1.png): the planning chat's triage and its fix-round prompt
+  - [`05-testing/03-planning-chat-code-review-triage-p2.png`](../screenshots/05-testing/03-planning-chat-code-review-triage-p2.png): the planning chat's check of the fix round, and its draft of the follow-up
+  - [`05-testing/04-planning-chat-fix-round-review-p1.png`](../screenshots/05-testing/04-planning-chat-fix-round-review-p1.png): the same check, the deploy result I passed back, and the start of the browser run
 
 **Prompt**
 
@@ -1660,3 +1680,77 @@ TODO: my own view of the round.
 - The triage in [reviews/04-gemini-code-review.md](reviews/04-gemini-code-review.md): row 3 says Darius was fixed after Claude disagreed, row 4 has the corrected reason, row 5 has the reason for Ana, row 6 has the new check, and the note about finding 4 under the table is gone. test-plan.md section 2 gives the range in the `draw.test.ts` row. It was not named in the follow-up.
 - The break script from the first round had been cleared from the scratch folder and was written again, the same as before.
 - The merge and the deploy come after this commit, so their result is not in this entry.
+
+---
+
+## 17. Prompt screenshots and the planning chat's browser run into the repo
+
+- **Date:** Sat Nov 28, 2026
+- **Phase:** Testing, and documentation of the process
+- **Tool:** Claude Opus 5.5, in the repo, through T3 Code. The screenshot capture and the browser run were the planning-partner chat's work, not this AI's: the planning chat captured the 29 new prompt screenshots, and wrote and ran the script that played the manual test cases on the live site. This AI copied both into the repo and wrote the links.
+- **Screenshots**, in [`/screenshots`](../screenshots):
+  - TODO: the prompt
+  - TODO: the reply
+
+**Prompt**
+
+> The planning chat captured more prompt screenshots and ran the manual test cases on the live site with a script. Both are in ~/Desktop/hold-the-line-screenshots/. Put them in the repo. Pull main first.
+>
+> 1. Screenshots: copy the new PNGs in 04-implementation (numbers 10 to 21) and the whole 05-testing folder into screenshots/, same names. Check each copy with cmp. Look at every new image before you commit it. If one shows an email address, a token, a password, a notification, or anything not about this project, leave it out and tell me.
+>
+> 2. AI log: fill in the screenshot TODOs in entries 10 to 16 with links, matched by what each image shows. If a TODO has no screenshot (the ChatGPT ones don't), leave it.
+>
+> 3. Browser run: copy browser-checks/planning-chat-browser-run.md to docs/reviews/05-planning-chat-browser-run.md. Put mt.mjs, the results json and the four PNGs in docs/reviews/05-browser-run/ and fix the paths in the file's "Files" section. Don't change the results or the wording about what wasn't covered.
+>
+> 4. test-plan.md: for each case the script ran, note that the planning chat's scripted run passed on 2e5a808 in headless Chromium, with a link to the file. Don't mark any case as run by me. The cases it only partly covers are listed at the end of the file, so say "in part" for those.
+>
+> Add the AI log entry and say the capture and the run were the planning chat's work. Run npm test and npm run build, open a PR, wait for the check, then merge it the same way as the others. Tell me the deploy result, any image you left out, and any TODO you couldn't match.
+
+**Result**
+
+Four commits on the branch `docs/screenshots-and-browser-run`, from `origin/main` at `2e5a808`, plus the commit that adds this entry.
+
+- `878f0f8`: 29 PNGs. 22 in `screenshots/04-implementation` (numbers 10 to 21) and 7 in `screenshots/05-testing`, with their names unchanged. `cmp` found each copy byte for byte the same as its source. None was left out.
+- `f9674f5`: [reviews/05-planning-chat-browser-run.md](reviews/05-planning-chat-browser-run.md), and in [`reviews/05-browser-run/`](reviews/05-browser-run) the script `mt.mjs`, `results-2e5a808.json`, and the four screenshots it took. `cmp` found all seven copies the same as their sources before the edit. The only change to the run file is its "Files" section: each file is now a link into `05-browser-run/`, and the command names the script's path in the repo. The results, and the wording about what was not covered, are as the planning chat wrote them.
+- `165b068`: test-plan.md version 6. Each of the 22 cases the script ran (MT-1 to MT-20, MT-22, MT-23) says in its Result column that it passed in the planning chat's scripted run on `2e5a808` in headless Chromium, links the run file, and says it has not been run by me yet. MT-9, MT-12, MT-14, MT-19, and MT-23 say "passed in part", because the run file names those five as covered only in part. MT-21 and MT-24 to MT-27 are unchanged.
+- `73397f5`: the screenshot lines in entries 10 to 16. Each image was matched to an entry by what it shows, not by the number in its name: the capture numbers do not follow the entry numbers. For example, `13-gemini-content-review` is in entry 13, `14-fable-customers-fix-round` is entry 13's prompt, and `05-testing/01-gemini-code-review` is entry 15. The planning chat's own screens are linked in the entry whose step they review or draft, and two of them are linked twice because they draft the next step's prompt as well: `20-planning-chat-customers-fix-review` in entries 13 and 14, and `21-planning-chat-screens-review-p1` in entries 14 and 15.
+
+`npm test`: 11 files, 165 tests, all passed. `npm run build`: passed, `index-C0kCYHy8.js`, 78.78 kB gzipped, and `index-VDycIZ0y.css`, 1.93 kB. The bundle has the same name as the build of `2e5a808`, because nothing in `src/` changed.
+
+**Checked before committing (SEC-20)**
+
+The AI looked at all 33 new images itself: the 29 screenshots and the four the script took. The 13,690-pixel debrief at 375 px was cut into four pieces to be read. No image shows an email address, a token, a password, a notification, or another tab. The GitHub account name appears in links and in the site's address, as it does in the earlier screenshots and in every commit. `18-planning-chat-chatgpt-in-browser-p1.png` shows the planning chat asking me to sign in to ChatGPT myself and not to send it my password. No password is shown. The script and the results file were searched for addresses, paths, and secrets: the only web addresses are the site, `example.com` (the blocked `fetch` in MT-20), and the local DevTools port.
+
+**TODOs left in entries 10 to 16**
+
+- Entry 12: the planning chat drafting the prompt. No new image shows it.
+- Entry 13: the ChatGPT fact-check. The ChatGPT conversation was not captured. `18-planning-chat-chatgpt-in-browser-p2.png` and `19-planning-chat-fact-check-review-p1.png` show ChatGPT's answer only as the start of my pasted message.
+- Entry 4's TODO for the ChatGPT conversation is outside entries 10 to 16 and was not touched.
+
+**Problems in the screenshots**
+
+- Several overlap heavily: `18-planning-chat-chatgpt-in-browser-p2` and `19-planning-chat-fact-check-review-p1`; `21-planning-chat-screens-review-p2` and `05-testing/03-planning-chat-code-review-triage-p1`; `05-testing/03-planning-chat-code-review-triage-p2` and `04-planning-chat-fix-round-review-p1`; `15-opus-three-screens-prompt1-p2` and `prompt2-p1`; `05-testing/02-opus-code-review-fixes-prompt1-p2` and `prompt2-p1`. All are linked.
+- `05-testing/04-planning-chat-fix-round-review-p1.png` ends with the planning chat still running the browser run ("Waiting on a subagent"), the capture in progress.
+
+**What worked**
+
+This part is the record of what the AI did. TODO: add my own view.
+
+- It looked at every new image itself, rather than handing the check to subagents as in entry 11.
+- It checked that all 86 PNGs in `screenshots/` are linked from this log and that no link in the log or in the run file's "Files" section points to a missing file.
+
+**What the AI got wrong**
+
+- Its first pass at the test-plan notes left two spaces before each note, and it fixed that before committing.
+
+**Where it had to choose, or departed from the documents**
+
+- test-plan.md said "Version 4" at the top, although its history already described a version 5 (from PR #13). It now says version 6, with a sentence for this change.
+- The notes went into the Result column of section 6, whose heading says "Dec 4". Each one names the planning chat's run and says I have not run the case, so it cannot be read as my result. Section 8 is unchanged.
+- MT-13 is written for Firefox (run C), and the script ran it in Chromium. The run file does not count MT-13 as covered only in part, so the test plan says "passed", as the file does.
+- The comment at the top of `mt.mjs` says "It is kept outside the repo." It is now in the repo. The file was copied byte for byte and not edited.
+
+**Not checked**
+
+- The browser run itself. The AI did not run `mt.mjs` or replay any case. Its results are the planning chat's.
+- The live site after this merge, other than which script it serves.
