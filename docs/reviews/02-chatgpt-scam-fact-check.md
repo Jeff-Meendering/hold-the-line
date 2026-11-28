@@ -1,7 +1,7 @@
 # ChatGPT fact-check of the four scam scenarios
 
 - **Date:** Fri Nov 27, 2026
-- **Tool:** ChatGPT, in the browser, with web search. Model: not recorded.
+- **Tool:** ChatGPT, in the browser, with web search. Model: GPT 6.1 Terra.
 - **Prompt:** written by the planning chat (step 10a), pasted by Jeff.
 - **Note:** Jeff pasted the answer into the planning chat as text, so ChatGPT's links did not survive. The URLs in the "Source check" section below are the pages the planning chat found and read when it checked each quote.
 

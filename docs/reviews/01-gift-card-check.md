@@ -1,7 +1,7 @@
 # Review 01: gift-card fact-check
 
 - **Date:** Fri Nov 27, 2026
-- **Tool:** ChatGPT, in the browser. Model: TODO
+- **Tool:** ChatGPT, in the browser. Model: GPT 6.1 Terra
 - **Question:** do gift cards make sense as a transaction at a US bank teller window, and what does a teller see of a gift card scam?
 - **Log entry:** [ai-log.md](../ai-log.md), entry 4
 
