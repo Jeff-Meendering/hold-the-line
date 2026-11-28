@@ -2007,3 +2007,88 @@ TODO: my own view.
 **What I changed**
 
 I merged the review as it was and sent the fix round in [entry 21](#21-fix-round-on-the-gemini-final-review).
+
+---
+
+## 21. Fix round on the Gemini final review
+
+- **Date:** Sat Nov 28, 2026
+- **Phase:** Documentation, applying the final review from Testing
+- **Tool:** Claude Opus 5.5, in the repo, through T3 Code. The prompt says the planning chat checked Gemini's claims and made the triage.
+- **Screenshots**, in [`/screenshots`](../screenshots):
+  - TODO: the prompt
+  - TODO: the reply
+
+**Prompt**
+
+> Gemini's final review is PR #17 (docs/reviews/06-gemini-final-review.md). The planning chat checked its claims against the repo and they hold. Merge PR #17 as it is, then fix the following on a new branch. Pull main first.
+>
+> README:
+> 1. Section 4 says neither the rewritten customers nor the code fixes went back to Gemini. Say the customers were re-checked in review 04 and the code fixes in review 06. Fix the same stale line at the end of review 03 with a dated note.
+> 2. Section 3: Opus's row says it wrote all the code and tests. Fable wrote customers.ts, labels.ts and data.test.ts, and Fable's own fix round. The ChatGPT row says every quote was checked against its page, but review 01 has unchecked sources and review 02 has one unchecked quote. Say exactly what was checked.
+> 3. Review 02's "19 quotes were checked: 17 are exact, 2 are not real" miscounts its own table. That was the planning chat's mistake. Change it to: every quote checked was exact except the two Iowa Attorney General quotes, and one quote was not checked. Make the README match.
+> 4. "I sent the first fact-check prompt with its placeholders still in it" means the prompt that saved the fact-check into the repo, not the ChatGPT prompt. Say that.
+> 5. Section 4's prompting list: "don't write files yet" is entry 2, not entry 6. The 10-minute limit was only set in entry 5; say it was missed there, not every time.
+> 6. Stale facts: "entries 1 to 17" should cover every entry now in the log. Bank impersonation is now backed by the CFTC advisory (review 02), not "put together from three sources". MT-26 and the settings half of MT-27 are done (test-plan section 8). The 12 final-app screenshots were taken by the planning chat, with a script in headless Chromium on the live site; say so in section 3 and entry 18.
+> 7. Add to section 4's failures, with links: ChatGPT's misuse of the FinCEN case study, and Opus leaving a deliberate test break in place after git checkout didn't undo it. Use only what the log says.
+> 8. Fix the SDLC table rows Gemini lists in its section 6 finding.
+> 9. Section 4's note: change it to say I read the section but did not rewrite it in my own words.
+>
+> Other files:
+> 10. plan.md: fix the three places Gemini lists (lines 80, 84 and 98) so they match the README.
+> 11. docs/reviews/05-planning-chat-browser-run.md: the note under the table still says "not the five the summary counts". The summary now says six, so remove that clause.
+> 12. Review 01: the ChatGPT answer was not saved. Replace the TODO with that.
+>
+> Add a Triage section to review 06 like the others: the planning chat accepted everything except the per-customer "at least once" check in draw.test.ts, Ana's softer origin answer, and the extra successes for section 4, because section 4 is long enough. Add the AI log entry. Run npm test and npm run build, open a PR, wait for the check, then merge it the same way as the others. Tell me the deploy result and anything you couldn't verify.
+
+**Result**
+
+PR #17 was merged into `main` as it was, with a merge commit (`75a4be6`), after its check passed. Then ten commits on the branch `docs/gemini-final-review-fixes`, from `origin/main` at `75a4be6`, plus the commit that adds this entry.
+
+- `cd43e61`: [README.md](../README.md) section 3. The Opus row says it wrote the code and tests, the workflow, and the fix round on the code review, and that Fable wrote `customers.ts`, `labels.ts`, and `data.test.ts`, and its own fix round (item 2). The ChatGPT row says the planning chat checked the FTC, FinCEN, OCC, CFPB, and Educational Systems FCU sources in review 01, that five other sources are still marked not verified, and that it checked every quote in review 02 but one (item 2). The planning chat's row says it took the 12 final-app screenshots with a script in headless Chromium on the live site, and links entry 18 for Opus copying them in (item 6).
+- `ee29a03`: README section 4. The note says I read the section but did not rewrite it in my own words (item 9). Gemini re-checked the customers in review 04 and the code fixes in review 06 (item 1). The Iowa Attorney General quotes, and one quote not checked (item 3). Two new failures: ChatGPT's use of the FinCEN case study (entry 4, review 01), and Opus's `git checkout` on the new `bestScore.ts` (entry 14), worded from those entries (item 7). The placeholders were in the prompt that saved the fact-check into the repo (item 4). Every entry, 1 to 21, is dated Nov 27 or 28 (item 6). "Don't write any files yet" is entry 2 and held, "one example customer" is entry 6 and did not, and the 10-minute limit was set once, in entry 5, and missed there (item 5). Bank impersonation is backed by the CFTC advisory (item 6). MT-26 has two runs with nothing found and the settings half of MT-27 is done (item 6).
+- `e25701e`: README section 6, the SDLC table (item 8). Implementation has PRs #3, #7, #10, #11, and #13 and entries 9, 10, 12 to 14, and 16, plus Carol's explanation in PR #16. Testing has entries 8, 9, 13, 15 to 17, and 20, PRs #4 to #6, #12, and #17, reviews 02 to 06, and screenshots 13 and 16 to 21 in `04-implementation`. Documentation has entries 11, 17 to 19, and 21, and PRs #8, #9, and #14 to #16.
+- `1443361`: [plan.md](plan.md) version 12 (item 10). The planning chat's row says it recommends the decisions, does not write to the repo, saves the prompt screenshots outside it for Opus to copy in, and took the final-app screenshots. Jeff's row and step 1 of section 6 use the README's words: the planning chat drafts the prompts and recommends the decisions, I approve or change them, and I choose to send every prompt and sometimes change it first.
+- `c3f22cc`: [review 02](reviews/02-chatgpt-scam-fact-check.md). The count is the sentence from the prompt, with a dated note that gives the old line and says it was the planning chat's mistake (item 3).
+- `24b300f`: a dated note under the last line of [review 03](reviews/03-gemini-content-review.md) (item 1).
+- `1df7923`: [review 05](reviews/05-planning-chat-browser-run.md)'s note no longer counts five cases (item 11).
+- `f16dcf9`: [review 01](reviews/01-gift-card-check.md) says ChatGPT's answer was not saved (item 12).
+- `dcea675`: a dated note under item 3 of entry 18's choices, that the planning chat took the final-app screenshots (item 6).
+- `e1ed166`: the Triage section in [review 06](reviews/06-gemini-final-review.md). Entry 20's "What I changed" says I merged the review and sent this fix round, as entry 15's does.
+
+`npm test`: 11 files, 165 tests, all passed. `npm run build`: passed, `index-CWCMuv-8.js` 78.80 kB and `index-VDycIZ0y.css` 1.93 kB gzipped, the same bundle as before, because nothing in `src/` changed.
+
+**What worked**
+
+I did not write a view for each step. My overall view is in README section 5.
+
+- Each item in the prompt was matched to the file and line Gemini named before it was changed, and each new claim was checked against the entry or review it links to.
+
+**What the AI got wrong**
+
+Nothing found yet. The checks are listed below.
+
+**Where it had to choose, or departed from the prompt**
+
+1. **Who took the final-app screenshots, and how.** The screenshot `06-documentation/03-planning-chat-final-app-and-readme-prompt-p1.png` shows the planning chat saying it took 12 images from the live site. That they were taken with a script in headless Chromium comes from the prompt only. Nothing else in the repo shows it.
+2. **MT-26.** The prompt says MT-26 is done. test-plan.md section 8 still has an empty Dec 4 row for it, so the README says it has been run twice with nothing found and one more run is planned for Dec 4.
+3. **Dec 5, not Dec 4.** The README said the plan spread entries 1 to 17 over Nov 27 to Dec 4. With the README and the final review now in the log, it says Nov 27 to Dec 5, the day plan.md section 9 gives for the README analysis and the final-app screenshots.
+4. **The SDLC table.** Review 06, PR #17, entry 20, and this entry did not exist when Gemini reviewed, so they were added to the rows where they fit. The PR for this entry is not in the table, because its number was not known when the table was written.
+5. **The review 02 note.** The prompt says to change the line. The AI also added a dated note that gives the old line, as review 03 and review 05 do.
+6. **Entry 20's "What I changed".** It was a TODO. It now says I merged the review and sent this fix round, the way entry 15's does for review 04.
+7. **plan.md's version line** says what version 12 changed, as the earlier versions do.
+8. **Left as it was, because the prompt did not name it:**
+   - The same stale line at the end of [review 04](reviews/04-gemini-code-review.md): "The fixes have not been back to Gemini." Review 06 checked them.
+   - plan.md section 5's coordination rule still says the README's analysis is drafted by Opus "for Jeff to check and edit into his own words". The README's note now says I read it but did not rewrite it.
+   - Entry 5 still says "I sent the fact-check prompt with the placeholders still in it", without saying which prompt.
+   - The README's planning chat row still says it "reviewed what every other tool produced", which PR #16 does not show (review 06, finding 6).
+   - The FTC and FBI citation in plan.md section 2 and review 01's Decision, where the FBI items are still marked not verified (review 06, finding 6).
+   - Review 06 finding 5, items 5 to 7: Darius missing from entry 16's disagreements list, the README's "second copy" of Node and "looked up every action version and SHA", and "not into the text" and "each with its reason".
+   - test-plan.md: the blank Result cells for MT-26 and MT-27, and "Empty until the tests are run" in the header and section 8.
+   - The other failures in review 06 finding 7.
+
+**Not checked**
+
+- The README rendered on GitHub. A script checked that every relative link in the files this entry changed points to a file that exists and that every `#` link matches a heading.
+- The planning chat's check of Gemini's claims was not repeated. Each claim this round acts on was checked against the file Gemini named.
+- The merge and the deploy come after this commit, so their result is not in this entry.
