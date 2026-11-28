@@ -1,6 +1,6 @@
 # Hold the Line: project plan
 
-Version 9, Sat Nov 28, 2026. Version 1 was a chat draft written before the assignment text was available, version 2 added the AI workflow, version 3 applied the review fixes, version 4 records the gift-card decision, version 5 brings the scope line on questions in line with the shared question bank in the requirements, version 6 takes component tests out of the cut order and adds the branch and pull request rule to section 6, version 7 gives the planning-partner chat the job of capturing the prompt screenshots, version 8 moves the writing of the ten customers from Opus to Fable in the roles table, and version 9 makes the same change in the two places version 8 missed, the first coordination rule and the Nov 30 row of the schedule; see [ai-log.md](ai-log.md) for what changed and why. The assignment is in [assignment.md](assignment.md).
+Version 10, Sat Nov 28, 2026. Version 1 was a chat draft written before the assignment text was available, version 2 added the AI workflow, version 3 applied the review fixes, version 4 records the gift-card decision, version 5 brings the scope line on questions in line with the shared question bank in the requirements, version 6 takes component tests out of the cut order and adds the branch and pull request rule to section 6, version 7 gives the planning-partner chat the job of capturing the prompt screenshots, version 8 moves the writing of the ten customers from Opus to Fable in the roles table, and version 9 makes the same change in the two places version 8 missed, the first coordination rule and the Nov 30 row of the schedule, and version 10 says who writes the README's analysis and reflection; see [ai-log.md](ai-log.md) for what changed and why. The assignment is in [assignment.md](assignment.md).
 
 ## 1. Purpose
 
@@ -90,7 +90,7 @@ Exact model versions are recorded in the AI log the first time each tool is used
 - Review findings are triaged one by one as accept, reject, or defer, with the reason recorded in the AI log. A rejected finding is as useful to the record as an accepted one.
 - For the fact-check, every cited source is opened and read before it is trusted. The source URL is stored with the customer it supports.
 - Reviewers get the artefact and the requirements, not the author's reasoning, so the review is not steered toward agreeing.
-- The README's AI analysis and reflection sections are written by Jeff from the AI log, not generated.
+- The README's AI engineering analysis is drafted by Claude Opus 5.5 from the AI log, for Jeff to check and edit into his own words. The engineering reflection is Jeff's alone.
 - The README says how the prompt screenshots were captured: by the planning-partner chat, through T3 Code's built-in browser.
 
 ## 6. How each step runs
