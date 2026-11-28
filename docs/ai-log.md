@@ -1770,6 +1770,7 @@ This part is the record of what the AI did. I did not write a view for each step
   - [`06-documentation/02-readme-prompt1-p2.png`](../screenshots/06-documentation/02-readme-prompt1-p2.png): Fable's usage limit, the switch to Opus 5.5, and Opus's reply
   - [`06-documentation/02-readme-prompt2-p1.png`](../screenshots/06-documentation/02-readme-prompt2-p1.png): my "Continue", the reply, and the follow-up
   - [`06-documentation/02-readme-prompt3-p1.png`](../screenshots/06-documentation/02-readme-prompt3-p1.png): the follow-up, the reply, the merge of PR #15, and the deploy
+  - [`06-documentation/04-planning-chat-readme-review-p1.png`](../screenshots/06-documentation/04-planning-chat-readme-review-p1.png): the planning chat's review of PR #15, and its draft of the follow-up
 
 **Prompt**
 
@@ -1825,7 +1826,7 @@ This part is the record of what the AI did. I did not write a view for each step
 1. **Who writes section 4.** [plan.md](plan.md) section 5 says "The README's AI analysis and reflection sections are written by Jeff from the AI log, not generated." The prompt asked for section 4 to be written. The README says at the top of section 4 that Claude Opus 5.5 drafted it from the log at my request, and that it is a draft for me to check. plan.md was not changed.
 2. **The README is written as me.** It says "I" for Jeff, as this log does.
 3. **The final-app screenshots.** Nothing in the repo says who took them, so the README does not say.
-   **Note, Sat Nov 28, 2026, from the fix round in [entry 21](#21-fix-round-on-the-gemini-final-review).** The planning chat took them, with a script in headless Chromium on the live site. [`06-documentation/03-planning-chat-final-app-and-readme-prompt-p1.png`](../screenshots/06-documentation/03-planning-chat-final-app-and-readme-prompt-p1.png) shows it saying it took them from the live site. The README's section 3 now says so.
+   **Note, Sat Nov 28, 2026, from the fix round in [entry 21](#21-fix-round-on-the-gemini-final-review).** The planning chat took them, with a script in headless Chromium on the live site ([final-app.mjs](reviews/05-browser-run/final-app.mjs)). [`06-documentation/03-planning-chat-final-app-and-readme-prompt-p1.png`](../screenshots/06-documentation/03-planning-chat-final-app-and-readme-prompt-p1.png) shows it saying it took them from the live site. The README's section 3 now says so.
 4. **The planning chat's browser checks.** The prompt screenshots were taken in T3 Code's built-in browser. The scripted run used headless Chromium driven by `mt.mjs` ([review 05](reviews/05-planning-chat-browser-run.md)), so the README says that instead of the built-in browser.
 5. **test-plan.md went to version 7**, with a sentence saying why, as the earlier versions did. The planning chat's run file still says MT-13 passed, unchanged, as entry 17 left it.
 6. **`06-documentation` is empty.** The SDLC table says so.
@@ -1877,8 +1878,13 @@ I did not write a view for each step. My overall view is in README section 5.
 - **Phase:** Documentation, with one content change
 - **Tool:** Claude Opus 5.5, in the repo, through T3 Code. Claude Fable 5.2 stopped being available to me on Nov 28, so this pass and everything after it is Opus's, including the documents and content role that was Fable's ([plan.md](plan.md) section 5, version 11).
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`06-documentation/07-planning-chat-audit-and-settings-p1.png`](../screenshots/06-documentation/07-planning-chat-audit-and-settings-p1.png): the planning chat's check of PR #15 after the merge, its `npm audit` and read of the repository settings, and its questions for me
+  - [`06-documentation/08-planning-chat-questions-p1.png`](../screenshots/06-documentation/08-planning-chat-questions-p1.png): the questions again, my answers, and the planning chat's day on the live site
+  - [`06-documentation/09-planning-chat-reflection-and-play-p1.png`](../screenshots/06-documentation/09-planning-chat-reflection-and-play-p1.png): the same day, its notes on my answers, and the start of its draft of this prompt
+  - [`06-documentation/09-planning-chat-reflection-and-play-p2.png`](../screenshots/06-documentation/09-planning-chat-reflection-and-play-p2.png): the end of the draft, and my message that Fable was no longer available
+  - [`06-documentation/10-planning-chat-fable-unavailable-p1.png`](../screenshots/06-documentation/10-planning-chat-fable-unavailable-p1.png): the planning chat adding item 8 for that, and its check of PR #16 after the merge
+  - [`06-documentation/05-opus-final-docs-pass-prompt1-p1.png`](../screenshots/06-documentation/05-opus-final-docs-pass-prompt1-p1.png): the prompt and the reply
+  - [`06-documentation/05-opus-final-docs-pass-prompt1-p2.png`](../screenshots/06-documentation/05-opus-final-docs-pass-prompt1-p2.png): the rest of the reply: the merge of PR #16, the deploy, and what was left stale
 
 **Prompt**
 
@@ -1962,8 +1968,10 @@ Nothing found yet. The checks are listed below.
 - **Phase:** Testing and Documentation (independent final review)
 - **Tool:** Gemini 4 Neon, in the repo, through T3 Code
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`06-documentation/10-planning-chat-fable-unavailable-p1.png`](../screenshots/06-documentation/10-planning-chat-fable-unavailable-p1.png): the planning chat's draft of this prompt
+  - [`06-documentation/11-planning-chat-gemini-final-prompt-p1.png`](../screenshots/06-documentation/11-planning-chat-gemini-final-prompt-p1.png): the same draft, Gemini's reply passed back, and the start of the planning chat's triage
+  - [`05-testing/06-gemini-final-review-prompt1-p1.png`](../screenshots/05-testing/06-gemini-final-review-prompt1-p1.png): the prompt and the reply
+  - [`05-testing/06-gemini-final-review-prompt1-p2.png`](../screenshots/05-testing/06-gemini-final-review-prompt1-p2.png): the rest of the reply, with `npm test` and `npm run build`
 
 **Prompt**
 
@@ -2018,8 +2026,10 @@ I merged the review as it was and sent the fix round in [entry 21](#21-fix-round
 - **Phase:** Documentation, applying the final review from Testing
 - **Tool:** Claude Opus 5.5, in the repo, through T3 Code. The prompt says the planning chat checked Gemini's claims and made the triage.
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`05-testing/07-planning-chat-final-review-triage-p1.png`](../screenshots/05-testing/07-planning-chat-final-review-triage-p1.png): the planning chat's triage of review 06, and its draft of this prompt
+  - [`05-testing/07-planning-chat-final-review-triage-p2.png`](../screenshots/05-testing/07-planning-chat-final-review-triage-p2.png): the end of the draft, and the deploy result I passed back
+  - [`06-documentation/06-opus-review-06-fixes-prompt1-p1.png`](../screenshots/06-documentation/06-opus-review-06-fixes-prompt1-p1.png): the prompt and the reply, with the merges of PR #17 and PR #18 and the deploy
+  - [`06-documentation/06-opus-review-06-fixes-prompt1-p2.png`](../screenshots/06-documentation/06-opus-review-06-fixes-prompt1-p2.png): the rest of the reply: what was still open, and what was not verified
 
 **Prompt**
 
@@ -2072,7 +2082,7 @@ Nothing found yet. The checks are listed below.
 
 **Where it had to choose, or departed from the prompt**
 
-1. **Who took the final-app screenshots, and how.** The screenshot `06-documentation/03-planning-chat-final-app-and-readme-prompt-p1.png` shows the planning chat saying it took 12 images from the live site. That they were taken with a script in headless Chromium comes from the prompt only. Nothing else in the repo shows it.
+1. **Who took the final-app screenshots, and how.** The screenshot `06-documentation/03-planning-chat-final-app-and-readme-prompt-p1.png` shows the planning chat saying it took 12 images from the live site. Its script, [final-app.mjs](reviews/05-browser-run/final-app.mjs), was added in [entry 22](#22-last-cleanup-before-submission).
 2. **MT-26.** The prompt says MT-26 is done. test-plan.md section 8 still has an empty Dec 4 row for it, so the README says it has been run twice with nothing found and one more run is planned for Dec 4.
 3. **Dec 5, not Dec 4.** The README said the plan spread entries 1 to 17 over Nov 27 to Dec 4. With the README and the final review now in the log, it says Nov 27 to Dec 5, the day plan.md section 9 gives for the README analysis and the final-app screenshots.
 4. **The SDLC table.** Review 06, PR #17, entry 20, and this entry did not exist when Gemini reviewed, so they were added to the rows where they fit. The PR for this entry is not in the table, because its number was not known when the table was written.
