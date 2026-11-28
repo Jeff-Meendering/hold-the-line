@@ -2006,4 +2006,4 @@ TODO: my own view.
 
 **What I changed**
 
-TODO.
+I merged the review as it was and sent the fix round in [entry 21](#21-fix-round-on-the-gemini-final-review).
