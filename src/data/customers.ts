@@ -57,7 +57,7 @@ export const customers: readonly Customer[] = [
         'A wedding present from me and my brothers. Our cousin gets married Saturday, and they asked for gift cards instead of stuff.',
       recipient: 'My cousin Andre and his fiancée. We grew up two doors apart.',
       urgency: "Yes, in the next hour. I know the wedding's not till Saturday. It just has to be now.",
-      next: 'I send Andre pictures of the backs tonight, with the numbers showing. The cards themselves go in the envelope on Saturday.',
+      next: 'I send Andre pictures of the backs right away, with the numbers showing. The cards themselves go in the envelope on Saturday.',
       told: 'No. Nobody.',
     },
     explanation:
