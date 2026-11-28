@@ -173,3 +173,5 @@ Before the fix round, the planning chat checked finding 1 by breaking seven of t
 The reasons for finding 4 and for Ana under finding 5, and the Darius change, came in Jeff's follow-up after the first fix round. It is quoted in [ai-log.md](../ai-log.md), entry 16.
 
 The fixes have not been back to Gemini.
+
+**Note, Sat Nov 28, 2026.** The line above is out of date. Gemini checked the fixes in [review 06](06-gemini-final-review.md), in its section "Part 2 summary: Review 04 triage and mutation-test verification". It broke each fixed rule on `main` and saw a test fail every time, and it judged the reasons for the findings not fixed.
