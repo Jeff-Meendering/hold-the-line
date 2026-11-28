@@ -1634,4 +1634,29 @@ This part is the record of what the AI did. TODO: add my own view.
 - The c05 wording in context, and whether "my card" reads right alongside a cash withdrawal from the same account.
 - Gemini has not seen the fixes.
 
+**What the planning chat found**
+
+This check came from the planning chat, not from the AI that wrote the code. It re-ran its rule breaks on the branch: eleven breaks, and every one now fails a test. It also played the build in headless Chromium. A double-click on Start at 375 no longer asks a question, and with `setItem` forced to throw, the debrief shows no best-score line and stores nothing.
+
+**What I changed**
+
+> The planning chat re-ran its rule breaks on the branch: eleven breaks, and every one now fails a test. It also played the build in headless Chromium. A double-click on Start at 375 no longer asks a question, and with setItem forced to throw the debrief shows no best-score line and stores nothing.
+>
+> Four things, then merge:
+>
+> 1. Darius: you and Gemini are right. In c02's next answer change "pictures of the backs tonight" to "pictures of the backs right away". Update the triage row to say this was fixed after you disagreed.
+> 2. Finding 4: correct the reason. The command in security.md section 6 covers index.html. SEC-11 is covered by review and MT-17.
+> 3. Finding 5, Ana: the reason is that one cash withdrawal has to be the smallest, and $2,600 from an account that rarely withdraws cash is still unusual. Rule C8 says the legit customers shouldn't all be at ease, not that all of them must look suspicious. Her look-alike is in her origin answer.
+> 4. Scam positions in draw.test.ts: check that each position holds a scam in a sensible share of the 1,000 days, not just once. Work out the expected share and pick the range from the real numbers. Then bias the shuffle and confirm the test fails.
+>
+> Add the planning chat's re-check and these four changes to AI log entry 16. Run npm test and npm run build, push, wait for the check, then merge PR #13 the same way as the others. Tell me the deploy result.
+
 TODO: my own view of the round.
+
+**What the AI did with the follow-up**
+
+- `f7046aa`: `c02` Darius's `next` says "I send Andre pictures of the backs right away". Nothing else in `customers.ts` changed.
+- `c527750`: the scam-position check in `draw.test.ts`. A day has 1, 2, or 3 scams, 2 on average, in a uniformly random order, so each position holds a scam on 2 days in 6: about 333 of 1,000, with a standard deviation of about 15. Seeds 1 to 1,000 give 343, 320, 306, 358, 323, and 337 for positions 1 to 6. The range is 285 to 385, about 3 standard deviations each side. Four biased shuffles were tried, each failing the test: no final shuffle (position 1 had a scam on 1,000 days), the final shuffle skipped on about 1 day in 5 (471), the last position left out of the shuffle (405), and a shuffle that never leaves an item in place (187). The old "at least once" check would have passed the second.
+- The triage in [reviews/04-gemini-code-review.md](reviews/04-gemini-code-review.md): row 3 says Darius was fixed after Claude disagreed, row 4 has the corrected reason, row 5 has the reason for Ana, row 6 has the new check, and the note about finding 4 under the table is gone. test-plan.md section 2 gives the range in the `draw.test.ts` row. It was not named in the follow-up.
+- The break script from the first round had been cleared from the scratch folder and was written again, the same as before.
+- The merge and the deploy come after this commit, so their result is not in this entry.
