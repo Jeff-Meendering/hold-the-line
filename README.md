@@ -93,7 +93,7 @@ I chose to send every prompt, and sometimes changed it first ([entry 10](docs/ai
 
 ## 4. AI Engineering Analysis
 
-This section is a draft by Claude Opus 5.5, written from the AI log at my request. It stays a draft until I have checked it, and I will edit it into my own words in a later pull request ([plan.md section 5](docs/plan.md#5-ai-tools-and-roles)). Every claim links to where it can be checked.
+Claude Opus 5.5 wrote this section from the AI log, at my request. I read it, but I did not rewrite it in my own words. Every claim links to where it can be checked.
 
 ### What the AI did well
 
@@ -110,7 +110,8 @@ This section is a draft by Claude Opus 5.5, written from the AI log at my reques
 **Invented or wrong facts**
 
 - ChatGPT changed a quote. It quoted a credit union as selling gift cards "from any lobby teller", which is not on the page, after being asked to quote the source ([review 01](docs/reviews/01-gift-card-check.md)).
-- In the scenario fact-check, 2 of 19 quotes were not real. ChatGPT cited an Iowa Attorney General page that does not exist ([review 02](docs/reviews/02-chatgpt-scam-fact-check.md)).
+- In the scenario fact-check, the two Iowa Attorney General quotes were not real: ChatGPT cited a page that does not exist. Every other quote that was checked was exact, and one quote was not checked ([review 02](docs/reviews/02-chatgpt-scam-fact-check.md)).
+- ChatGPT used a FinCEN case study as evidence that victims pay scammers with cashier's checks, but the quote is about a defendant buying them. The source does not support the claim it was attached to ([entry 4](docs/ai-log.md#4-gift-card-fact-check), [review 01](docs/reviews/01-gift-card-check.md)).
 - Fable guessed two FinCEN PDF addresses from memory, and both returned 404 ([entry 5](docs/ai-log.md#5-requirements)).
 - Fable described the planning chat's role in the plan with details I never gave it ([entry 3](docs/ai-log.md#3-plan-revision)).
 
@@ -120,6 +121,7 @@ This section is a draft by Claude Opus 5.5, written from the AI log at my reques
 - The first example customer followed every rule and was still too easy to be worth playing ([entry 7](docs/ai-log.md#7-design-review-fixes-and-design-part-2)).
 - Fable worked from a checkout 9 commits behind `origin/main` and noticed only because two files were missing ([entry 8](docs/ai-log.md#8-security-test-plan-and-claudemd)).
 - Opus committed a change after running only two test files. On its own, that commit fails the rules test and the type check ([entry 16](docs/ai-log.md#16-fix-round-on-the-code-review)).
+- To see a test fail, Opus broke `bestScore.ts` on purpose and then ran `git checkout` on it to undo the break. The file was new and not yet committed, so `git checkout` did nothing and the break stayed in place. Opus noticed from the file-changed notice and undid the break by hand before committing ([entry 14](docs/ai-log.md#14-the-three-screens)).
 
 **Doing more than asked**
 
@@ -135,13 +137,13 @@ This section is a draft by Claude Opus 5.5, written from the AI log at my reques
 
 **My own mistakes, which the AI followed**
 
-- I sent the first fact-check prompt with its placeholders still in it. That is why Fable did not have ChatGPT's sources and marked coaching as undocumented ([entry 5](docs/ai-log.md#5-requirements)).
+- I sent the prompt that saved the first fact-check into the repo with its placeholders still in it. The prompt I sent to ChatGPT had none. That is why Fable did not have ChatGPT's sources and marked coaching as undocumented ([entry 5](docs/ai-log.md#5-requirements)).
 - My scaffold prompt said Node was not installed when it was ([entry 9](docs/ai-log.md#9-scaffold-the-app-and-the-workflow)).
 
 ### Tradeoffs and challenges
 
-- **Speed against my own checking.** Entries 1 to 17 are all dated Nov 27 and 28, while the plan spread the same work over Nov 27 to Dec 4 ([plan.md section 9](docs/plan.md#9-schedule-25-hours)). The review rounds caught real bugs. But I have not yet run the manual tests myself, and the playtest has not happened ([test-plan.md section 8](docs/test-plan.md#8-results)).
-- **The same model reviewing itself.** The planning chat and the in-repo writer were both Fable, and the review missed the scoring problem in Fable's numbers ([entry 8](docs/ai-log.md#8-security-test-plan-and-claudemd)). This README was also reviewed by the same model that drafted it: Opus drafted it, and the planning chat, by then on Opus, reviewed it ([PR #15](https://github.com/Jeff-Meendering/hold-the-line/pull/15)). Gemini brought independence, but neither the rewritten customers nor the code fixes went back to it ([review 03](docs/reviews/03-gemini-content-review.md), [review 04](docs/reviews/04-gemini-code-review.md)).
+- **Speed against my own checking.** Every entry in the log, 1 to 21, is dated Nov 27 or 28, while the plan spread the same work over Nov 27 to Dec 5 ([plan.md section 9](docs/plan.md#9-schedule-25-hours)). The review rounds caught real bugs. But I have not yet run the manual tests myself, and the playtest has not happened ([test-plan.md section 8](docs/test-plan.md#8-results)).
+- **The same model reviewing itself.** The planning chat and the in-repo writer were both Fable, and the review missed the scoring problem in Fable's numbers ([entry 8](docs/ai-log.md#8-security-test-plan-and-claudemd)). This README was also reviewed by the same model that drafted it: Opus drafted it, and the planning chat, by then on Opus, reviewed it ([PR #15](https://github.com/Jeff-Meendering/hold-the-line/pull/15)). Gemini brought independence. It re-checked the rewritten customers in [review 04](docs/reviews/04-gemini-code-review.md), and the code fixes in [review 06](docs/reviews/06-gemini-final-review.md).
 - **A record written by the AI.** Most AI log entries were written by the AI that did the step. Their "What worked" sections say so. I did not write a view for each step, and my overall view is in section 5 ([ai-log.md](docs/ai-log.md)).
 - **Thoroughness against length.** The documents are long. requirements.md was about 3,500 words against my 10-minute target ([entry 5](docs/ai-log.md#5-requirements)), and design.md is now just over 1,000 lines. Unasked proposals were handled by marking them Proposed. `CLAUDE.md`, which Fable wrote, tells the coding agent not to build anything marked that way ([entry 8](docs/ai-log.md#8-security-test-plan-and-claudemd)).
 - **No component tests.** Leaving out component tests kept the dependencies at eight (D16). The cost was that a double-click bug in the UI was found by an agent playing the game, not by a test ([entry 14](docs/ai-log.md#14-the-three-screens)).
@@ -159,8 +161,8 @@ This section is a draft by Claude Opus 5.5, written from the AI log at my reques
 ### Prompting that did not work
 
 - **Summarising context instead of passing it on.** "The assignment grades the whole SDLC" produced a plan with none of the AI-workflow parts ([entry 2](docs/ai-log.md#2-first-plan-draft)).
-- **Length limits.** "I should be able to read it in 10 minutes" was missed every time ([entry 5](docs/ai-log.md#5-requirements), [entry 6](docs/ai-log.md#6-architecture-and-design-part-1), [entry 8](docs/ai-log.md#8-security-test-plan-and-claudemd)).
-- **Scope words alone.** "One example customer" and "don't write files yet" held only for the second. Fable treated anything it saw as needed for the asked-for work as in scope ([entry 6](docs/ai-log.md#6-architecture-and-design-part-1)).
+- **Length limits.** "I should be able to read it in 10 minutes" was set once, for the requirements, and it was missed there ([entry 5](docs/ai-log.md#5-requirements)).
+- **Scope words alone.** "Don't write any files yet" held ([entry 2](docs/ai-log.md#2-first-plan-draft)). "One example customer" did not: Fable treated anything it saw as needed for the asked-for work as in scope ([entry 6](docs/ai-log.md#6-architecture-and-design-part-1)).
 - **A rule in a context file instead of in the prompt.** `CLAUDE.md` says to ask before downloading, and both Claude models still downloaded things without asking ([entry 8](docs/ai-log.md#8-security-test-plan-and-claudemd), [entry 9](docs/ai-log.md#9-scaffold-the-app-and-the-workflow)).
 - **A constraint that fought a rule.** My UI prompt said not to change `src/game/`. That pushed a game rule into the UI layer, against `CLAUDE.md`, until the code review fix moved it back ([entry 14](docs/ai-log.md#14-the-three-screens), [entry 16](docs/ai-log.md#16-fix-round-on-the-code-review)).
 - **Facts in the prompt I had not checked**, and placeholders left in ([entry 5](docs/ai-log.md#5-requirements), [entry 9](docs/ai-log.md#9-scaffold-the-app-and-the-workflow)).
@@ -170,8 +172,8 @@ This section is a draft by Claude Opus 5.5, written from the AI log at my reques
 - **A fixed set of questions solves each transaction type.** Asking the same few questions of every customer of a type catches every scam of that type and clears every legit customer. For cash it is purpose, urgency, and next; for gift cards, recipient and next; for wires, recipient, met, and verified ([review 04](docs/reviews/04-gemini-code-review.md), finding 3). With ten customers and one or two scams per type, some fixed set always works. The triage left it for this README and the playtest.
 - **The answers are readable** in the JavaScript and in the public repository. This is an accepted risk, since there is no prize and no server ([security.md section 4](docs/security.md#4-accepted-risks)).
 - **One short day from a pool of 10.** Customers repeat across replays, and the `told` question nearly always gets "no", which I accepted as realistic ([entry 7](docs/ai-log.md#7-design-review-fixes-and-design-part-2)).
-- **The cover stories, amounts, and some details are invented.** The scam methods are sourced. Bank impersonation is put together from three sources ([entry 12](docs/ai-log.md#12-the-ten-customers), [review 02](docs/reviews/02-chatgpt-scam-fact-check.md)).
-- **Not yet checked:** Firefox, Safari, a real phone, touch, and a screen reader. Contrast was worked out from the page's colours, not with an accessibility tool. My own manual run, the playtest, and MT-21 and MT-25 to MT-27 are still open ([test-plan.md](docs/test-plan.md), [review 05](docs/reviews/05-planning-chat-browser-run.md)).
+- **The cover stories, amounts, and some details are invented.** The scam methods are sourced. Bank impersonation is backed by the CFTC advisory, the one page that names a bank caller, a cash withdrawal, a crypto ATM, and a QR code together ([review 02](docs/reviews/02-chatgpt-scam-fact-check.md), [entry 13](docs/ai-log.md#13-fix-round-on-the-ten-customers)).
+- **Not yet checked:** Firefox, Safari, a real phone, touch, and a screen reader. Contrast was worked out from the page's colours, not with an accessibility tool. My own manual run, the playtest, MT-21, MT-25, and the screenshot half of MT-27 are still open. MT-26, `npm audit`, has been run twice with nothing found, and one more run is planned for Dec 4. The settings half of MT-27 is done ([test-plan.md section 8](docs/test-plan.md#8-results), [review 05](docs/reviews/05-planning-chat-browser-run.md)).
 - **The ChatGPT conversations were not captured** as screenshots, and the gift-card check's answer was never pasted into its file ([review 01](docs/reviews/01-gift-card-check.md)).
 
 ## 5. Engineering Reflection
