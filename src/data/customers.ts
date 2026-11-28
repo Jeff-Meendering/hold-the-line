@@ -98,7 +98,7 @@ export const customers: readonly Customer[] = [
       told: "No, nobody. It's my money and my decision.",
     },
     explanation:
-      "A scammer with a fake dating profile won Carol's trust over months, always had a reason not to meet, then asked her to wire money for a business deal. He told her to call him a friend and business partner.",
+      "A scammer with a fake dating profile won Carol's trust over months, always had a reason not to meet, then asked her to wire money for a business deal. He told her to call him a friend and business partner, and the only number she had for him was one he gave her.",
     redFlags: [
       { id: 'RF-9', shownIn: 'slip' },
       { id: 'RF-3', shownIn: 'recipient' },
