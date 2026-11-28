@@ -798,7 +798,8 @@ This part is the record of what the AI did. TODO: add my own view.
   - [`04-implementation/07-opus-game-logic-p1.png`](../screenshots/04-implementation/07-opus-game-logic-p1.png)
   - [`04-implementation/07-opus-game-logic-p2.png`](../screenshots/04-implementation/07-opus-game-logic-p2.png)
   - [`04-implementation/08-planning-chat-game-logic-review-p1.png`](../screenshots/04-implementation/08-planning-chat-game-logic-review-p1.png): the planning chat's review of PR #7
-  - TODO: the follow-up prompt and the reply to it
+  - [`04-implementation/10-opus-game-logic-prompt2-p1.png`](../screenshots/04-implementation/10-opus-game-logic-prompt2-p1.png): the follow-up prompt and the reply to it
+  - [`04-implementation/10-opus-game-logic-prompt2-p2.png`](../screenshots/04-implementation/10-opus-game-logic-prompt2-p2.png)
 
 **Prompt**
 
@@ -929,7 +930,7 @@ The prompt in the new screenshot 08 is the planning chat's draft. The prompt abo
 - **Tool:** Claude Opus 5.5, in the repo, through T3 Code. The screenshots were captured by the planning-partner chat through T3 Code's built-in browser, as plan.md section 5 says.
 - **Screenshots**, in [`/screenshots`](../screenshots):
   - [`04-implementation/09-planning-chat-screenshot-capture-p1.png`](../screenshots/04-implementation/09-planning-chat-screenshot-capture-p1.png): the planning chat reporting the capture, and writing the prompt for this step
-  - TODO: the prompt in the Opus thread
+  - [`04-implementation/11-opus-screenshots-into-repo-prompt1-p1.png`](../screenshots/04-implementation/11-opus-screenshots-into-repo-prompt1-p1.png): the prompt in the Opus thread and the reply
 
 Numbered 11 because PR #7, still open, adds entry 10.
 
@@ -1005,8 +1006,12 @@ On the branch `docs/screenshot-fixes`, in its own pull request. The problems lis
 - **Phase:** Implementation (customer content)
 - **Tool:** Claude Fable 5.2, in the repo, through T3 Code. The prompt was drafted in the planning-partner chat.
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt in the Fable thread
+  - [`04-implementation/12-fable-ten-customers-prompt1-p1.png`](../screenshots/04-implementation/12-fable-ten-customers-prompt1-p1.png): the prompt in the Fable thread and the reply
+  - [`04-implementation/12-fable-ten-customers-prompt1-p2.png`](../screenshots/04-implementation/12-fable-ten-customers-prompt1-p2.png)
+  - [`04-implementation/12-fable-ten-customers-prompt1-p3.png`](../screenshots/04-implementation/12-fable-ten-customers-prompt1-p3.png)
   - TODO: the planning chat drafting the prompt
+  - [`04-implementation/16-planning-chat-customers-review-p1.png`](../screenshots/04-implementation/16-planning-chat-customers-review-p1.png): the planning chat's review of PR #10, and its drafts of the ChatGPT and Gemini review prompts
+  - [`04-implementation/16-planning-chat-customers-review-p2.png`](../screenshots/04-implementation/16-planning-chat-customers-review-p2.png): the end of the Gemini prompt, and the planning chat's own check of the scam customers' sources
 
 **Prompt**
 
@@ -1148,9 +1153,16 @@ TODO.
 - **Phase:** Implementation (customer content), applying the two reviews from Testing
 - **Tool:** Claude Fable 5.2, in the repo, through T3 Code. The prompt says the triage of Gemini's findings came from the planning-partner chat.
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt in the Fable thread
-  - TODO: the planning chat's triage
-  - TODO: the Gemini content review
+  - [`04-implementation/14-fable-customers-fix-round-prompt1-p1.png`](../screenshots/04-implementation/14-fable-customers-fix-round-prompt1-p1.png): the prompt in the Fable thread and the reply
+  - [`04-implementation/14-fable-customers-fix-round-prompt1-p2.png`](../screenshots/04-implementation/14-fable-customers-fix-round-prompt1-p2.png)
+  - [`04-implementation/14-fable-customers-fix-round-prompt1-p3.png`](../screenshots/04-implementation/14-fable-customers-fix-round-prompt1-p3.png)
+  - [`04-implementation/14-fable-customers-fix-round-prompt2-p1.png`](../screenshots/04-implementation/14-fable-customers-fix-round-prompt2-p1.png): the follow-up, the merge of PR #10, and the deploy
+  - [`04-implementation/17-planning-chat-now-what-p1.png`](../screenshots/04-implementation/17-planning-chat-now-what-p1.png): the planning chat giving me the ChatGPT and Gemini prompts again, and my question about using ChatGPT in its browser
+  - [`04-implementation/18-planning-chat-chatgpt-in-browser-p1.png`](../screenshots/04-implementation/18-planning-chat-chatgpt-in-browser-p1.png): ChatGPT refusing to answer while logged out, the planning chat's triage of Gemini's findings, and its first fix-round prompt
+  - [`04-implementation/18-planning-chat-chatgpt-in-browser-p2.png`](../screenshots/04-implementation/18-planning-chat-chatgpt-in-browser-p2.png): ChatGPT's answer pasted in, and the planning chat's check of it
+  - [`04-implementation/19-planning-chat-fact-check-review-p1.png`](../screenshots/04-implementation/19-planning-chat-fact-check-review-p1.png): the same check, and the fix-round prompt that replaced the first one
+  - [`04-implementation/20-planning-chat-customers-fix-review-p1.png`](../screenshots/04-implementation/20-planning-chat-customers-fix-review-p1.png): the planning chat's review of the fix round, and its drafts of the follow-up and of the prompt for entry 14
+  - [`04-implementation/13-gemini-content-review-prompt1-p1.png`](../screenshots/04-implementation/13-gemini-content-review-prompt1-p1.png): the Gemini content review: the prompt and its reply
   - TODO: the ChatGPT fact-check
 
 **Prompt**
@@ -1332,8 +1344,11 @@ On the same branch. The lists above are left as they were written, and this part
 - **Phase:** Implementation
 - **Tool:** Claude Opus 5.5, in the repo, through T3 Code
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`04-implementation/15-opus-three-screens-prompt1-p1.png`](../screenshots/04-implementation/15-opus-three-screens-prompt1-p1.png): the prompt and the reply
+  - [`04-implementation/15-opus-three-screens-prompt1-p2.png`](../screenshots/04-implementation/15-opus-three-screens-prompt1-p2.png)
+  - [`04-implementation/15-opus-three-screens-prompt2-p1.png`](../screenshots/04-implementation/15-opus-three-screens-prompt2-p1.png): the follow-up, the reply, the merge of PR #11, and the deploy
+  - [`04-implementation/20-planning-chat-customers-fix-review-p1.png`](../screenshots/04-implementation/20-planning-chat-customers-fix-review-p1.png): the planning chat drafting the prompt (prompt 2)
+  - [`04-implementation/21-planning-chat-screens-review-p1.png`](../screenshots/04-implementation/21-planning-chat-screens-review-p1.png): the planning chat's review of PR #11, and its drafts of the follow-up and of the prompt for entry 15
 
 **Prompt**
 
@@ -1469,8 +1484,8 @@ TODO: my own view of the round.
 - **Phase:** Testing (independent code review)
 - **Tool:** Gemini 4 Neon, in the repo, through T3 Code
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`05-testing/01-gemini-code-review-prompt1-p1.png`](../screenshots/05-testing/01-gemini-code-review-prompt1-p1.png): the prompt and the reply
+  - [`04-implementation/21-planning-chat-screens-review-p1.png`](../screenshots/04-implementation/21-planning-chat-screens-review-p1.png): the planning chat drafting the prompt (prompt 2)
 
 **Prompt**
 
@@ -1528,8 +1543,13 @@ TODO.
 - **Phase:** Implementation, applying the code review from Testing
 - **Tool:** Claude Opus 5.5, in the repo, through T3 Code. The prompt says the decisions came from the planning-partner chat.
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`05-testing/02-opus-code-review-fixes-prompt1-p1.png`](../screenshots/05-testing/02-opus-code-review-fixes-prompt1-p1.png): the prompt and the reply
+  - [`05-testing/02-opus-code-review-fixes-prompt1-p2.png`](../screenshots/05-testing/02-opus-code-review-fixes-prompt1-p2.png)
+  - [`05-testing/02-opus-code-review-fixes-prompt2-p1.png`](../screenshots/05-testing/02-opus-code-review-fixes-prompt2-p1.png): the follow-up, the reply, the merge of PR #13, and the deploy
+  - [`04-implementation/21-planning-chat-screens-review-p2.png`](../screenshots/04-implementation/21-planning-chat-screens-review-p2.png): the end of the Gemini prompt, and the planning chat's triage of the code review
+  - [`05-testing/03-planning-chat-code-review-triage-p1.png`](../screenshots/05-testing/03-planning-chat-code-review-triage-p1.png): the planning chat's triage and its fix-round prompt
+  - [`05-testing/03-planning-chat-code-review-triage-p2.png`](../screenshots/05-testing/03-planning-chat-code-review-triage-p2.png): the planning chat's check of the fix round, and its draft of the follow-up
+  - [`05-testing/04-planning-chat-fix-round-review-p1.png`](../screenshots/05-testing/04-planning-chat-fix-round-review-p1.png): the same check, the deploy result I passed back, and the start of the browser run
 
 **Prompt**
 
