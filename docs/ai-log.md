@@ -1647,6 +1647,8 @@ This part is the record of what the AI did. I did not write a view for each step
 2. Finding 5 also names Ana, the smallest cash withdrawal with the most sympathetic description. The prompt gives no reason for leaving her, so the triage says so.
 3. Finding 6 also names the check that a scam lands in each position at least once, which a badly biased shuffle would pass. The prompt did not name it, so it is unchanged.
 
+**Note, Sat Nov 28, 2026, from the cleanup in [entry 22](#22-last-cleanup-before-submission).** This list leaves out a disagreement the reply made. Under "What I disagreed with or chose myself", the reply said of Darius: "I'm not fully convinced. A caller who wants the money within the hour would also want the card numbers straight away, not photos "tonight"." It left the answer as decided ([`05-testing/02-opus-code-review-fixes-prompt1-p1.png`](../screenshots/05-testing/02-opus-code-review-fixes-prompt1-p1.png)). The follow-up below accepted it.
+
 **Not checked**
 
 - The browser. The debrief's best-score line after a save that works, after one that fails, and its one-render delay were not seen. A failing save was not tried in a real browser.
