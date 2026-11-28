@@ -311,7 +311,7 @@ This part is the record of what the AI did. I did not write a view for each step
 
 **My mistake**
 
-I sent the fact-check prompt with the placeholders still in it. That is why the AI in the repo did not have ChatGPT's sources, and why it marked coaching as unsourced.
+I sent the prompt that saved the fact-check into the repo with the placeholders still in it. The prompt I sent to ChatGPT had none. That is why the AI in the repo did not have ChatGPT's sources, and why it marked coaching as unsourced.
 
 **What the review found**
 
@@ -1647,6 +1647,8 @@ This part is the record of what the AI did. I did not write a view for each step
 2. Finding 5 also names Ana, the smallest cash withdrawal with the most sympathetic description. The prompt gives no reason for leaving her, so the triage says so.
 3. Finding 6 also names the check that a scam lands in each position at least once, which a badly biased shuffle would pass. The prompt did not name it, so it is unchanged.
 
+**Note, Sat Nov 28, 2026, from the cleanup in [entry 22](#22-last-cleanup-before-submission).** This list leaves out a disagreement the reply made. Under "What I disagreed with or chose myself", the reply said of Darius: "I'm not fully convinced. A caller who wants the money within the hour would also want the card numbers straight away, not photos "tonight"." It left the answer as decided ([`05-testing/02-opus-code-review-fixes-prompt1-p1.png`](../screenshots/05-testing/02-opus-code-review-fixes-prompt1-p1.png)). The follow-up below accepted it.
+
 **Not checked**
 
 - The browser. The debrief's best-score line after a save that works, after one that fails, and its one-render delay were not seen. A failing save was not tried in a real browser.
@@ -1768,6 +1770,7 @@ This part is the record of what the AI did. I did not write a view for each step
   - [`06-documentation/02-readme-prompt1-p2.png`](../screenshots/06-documentation/02-readme-prompt1-p2.png): Fable's usage limit, the switch to Opus 5.5, and Opus's reply
   - [`06-documentation/02-readme-prompt2-p1.png`](../screenshots/06-documentation/02-readme-prompt2-p1.png): my "Continue", the reply, and the follow-up
   - [`06-documentation/02-readme-prompt3-p1.png`](../screenshots/06-documentation/02-readme-prompt3-p1.png): the follow-up, the reply, the merge of PR #15, and the deploy
+  - [`06-documentation/04-planning-chat-readme-review-p1.png`](../screenshots/06-documentation/04-planning-chat-readme-review-p1.png): the planning chat's review of PR #15, and its draft of the follow-up
 
 **Prompt**
 
@@ -1823,7 +1826,7 @@ This part is the record of what the AI did. I did not write a view for each step
 1. **Who writes section 4.** [plan.md](plan.md) section 5 says "The README's AI analysis and reflection sections are written by Jeff from the AI log, not generated." The prompt asked for section 4 to be written. The README says at the top of section 4 that Claude Opus 5.5 drafted it from the log at my request, and that it is a draft for me to check. plan.md was not changed.
 2. **The README is written as me.** It says "I" for Jeff, as this log does.
 3. **The final-app screenshots.** Nothing in the repo says who took them, so the README does not say.
-   **Note, Sat Nov 28, 2026, from the fix round in [entry 21](#21-fix-round-on-the-gemini-final-review).** The planning chat took them, with a script in headless Chromium on the live site. [`06-documentation/03-planning-chat-final-app-and-readme-prompt-p1.png`](../screenshots/06-documentation/03-planning-chat-final-app-and-readme-prompt-p1.png) shows it saying it took them from the live site. The README's section 3 now says so.
+   **Note, Sat Nov 28, 2026, from the fix round in [entry 21](#21-fix-round-on-the-gemini-final-review).** The planning chat took them, with a script in headless Chromium on the live site ([final-app.mjs](reviews/05-browser-run/final-app.mjs)). [`06-documentation/03-planning-chat-final-app-and-readme-prompt-p1.png`](../screenshots/06-documentation/03-planning-chat-final-app-and-readme-prompt-p1.png) shows it saying it took them from the live site. The README's section 3 now says so.
 4. **The planning chat's browser checks.** The prompt screenshots were taken in T3 Code's built-in browser. The scripted run used headless Chromium driven by `mt.mjs` ([review 05](reviews/05-planning-chat-browser-run.md)), so the README says that instead of the built-in browser.
 5. **test-plan.md went to version 7**, with a sentence saying why, as the earlier versions did. The planning chat's run file still says MT-13 passed, unchanged, as entry 17 left it.
 6. **`06-documentation` is empty.** The SDLC table says so.
@@ -1875,8 +1878,13 @@ I did not write a view for each step. My overall view is in README section 5.
 - **Phase:** Documentation, with one content change
 - **Tool:** Claude Opus 5.5, in the repo, through T3 Code. Claude Fable 5.2 stopped being available to me on Nov 28, so this pass and everything after it is Opus's, including the documents and content role that was Fable's ([plan.md](plan.md) section 5, version 11).
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`06-documentation/07-planning-chat-audit-and-settings-p1.png`](../screenshots/06-documentation/07-planning-chat-audit-and-settings-p1.png): the planning chat's check of PR #15 after the merge, its `npm audit` and read of the repository settings, and its questions for me
+  - [`06-documentation/08-planning-chat-questions-p1.png`](../screenshots/06-documentation/08-planning-chat-questions-p1.png): the questions again, my answers, and the planning chat's day on the live site
+  - [`06-documentation/09-planning-chat-reflection-and-play-p1.png`](../screenshots/06-documentation/09-planning-chat-reflection-and-play-p1.png): the same day, its notes on my answers, and the start of its draft of this prompt
+  - [`06-documentation/09-planning-chat-reflection-and-play-p2.png`](../screenshots/06-documentation/09-planning-chat-reflection-and-play-p2.png): the end of the draft, and my message that Fable was no longer available
+  - [`06-documentation/10-planning-chat-fable-unavailable-p1.png`](../screenshots/06-documentation/10-planning-chat-fable-unavailable-p1.png): the planning chat adding item 8 for that, and its check of PR #16 after the merge
+  - [`06-documentation/05-opus-final-docs-pass-prompt1-p1.png`](../screenshots/06-documentation/05-opus-final-docs-pass-prompt1-p1.png): the prompt and the reply
+  - [`06-documentation/05-opus-final-docs-pass-prompt1-p2.png`](../screenshots/06-documentation/05-opus-final-docs-pass-prompt1-p2.png): the rest of the reply: the merge of PR #16, the deploy, and what was left stale
 
 **Prompt**
 
@@ -1960,8 +1968,10 @@ Nothing found yet. The checks are listed below.
 - **Phase:** Testing and Documentation (independent final review)
 - **Tool:** Gemini 4 Neon, in the repo, through T3 Code
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`06-documentation/10-planning-chat-fable-unavailable-p1.png`](../screenshots/06-documentation/10-planning-chat-fable-unavailable-p1.png): the planning chat's draft of this prompt
+  - [`06-documentation/11-planning-chat-gemini-final-prompt-p1.png`](../screenshots/06-documentation/11-planning-chat-gemini-final-prompt-p1.png): the same draft, Gemini's reply passed back, and the start of the planning chat's triage
+  - [`05-testing/06-gemini-final-review-prompt1-p1.png`](../screenshots/05-testing/06-gemini-final-review-prompt1-p1.png): the prompt and the reply
+  - [`05-testing/06-gemini-final-review-prompt1-p2.png`](../screenshots/05-testing/06-gemini-final-review-prompt1-p2.png): the rest of the reply, with `npm test` and `npm run build`
 
 **Prompt**
 
@@ -2016,8 +2026,10 @@ I merged the review as it was and sent the fix round in [entry 21](#21-fix-round
 - **Phase:** Documentation, applying the final review from Testing
 - **Tool:** Claude Opus 5.5, in the repo, through T3 Code. The prompt says the planning chat checked Gemini's claims and made the triage.
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`05-testing/07-planning-chat-final-review-triage-p1.png`](../screenshots/05-testing/07-planning-chat-final-review-triage-p1.png): the planning chat's triage of review 06, and its draft of this prompt
+  - [`05-testing/07-planning-chat-final-review-triage-p2.png`](../screenshots/05-testing/07-planning-chat-final-review-triage-p2.png): the end of the draft, and the deploy result I passed back
+  - [`06-documentation/06-opus-review-06-fixes-prompt1-p1.png`](../screenshots/06-documentation/06-opus-review-06-fixes-prompt1-p1.png): the prompt and the reply, with the merges of PR #17 and PR #18 and the deploy
+  - [`06-documentation/06-opus-review-06-fixes-prompt1-p2.png`](../screenshots/06-documentation/06-opus-review-06-fixes-prompt1-p2.png): the rest of the reply: what was still open, and what was not verified
 
 **Prompt**
 
@@ -2070,7 +2082,7 @@ Nothing found yet. The checks are listed below.
 
 **Where it had to choose, or departed from the prompt**
 
-1. **Who took the final-app screenshots, and how.** The screenshot `06-documentation/03-planning-chat-final-app-and-readme-prompt-p1.png` shows the planning chat saying it took 12 images from the live site. That they were taken with a script in headless Chromium comes from the prompt only. Nothing else in the repo shows it.
+1. **Who took the final-app screenshots, and how.** The screenshot `06-documentation/03-planning-chat-final-app-and-readme-prompt-p1.png` shows the planning chat saying it took 12 images from the live site. Its script, [final-app.mjs](reviews/05-browser-run/final-app.mjs), was added in [entry 22](#22-last-cleanup-before-submission).
 2. **MT-26.** The prompt says MT-26 is done. test-plan.md section 8 still has an empty Dec 4 row for it, so the README says it has been run twice with nothing found and one more run is planned for Dec 4.
 3. **Dec 5, not Dec 4.** The README said the plan spread entries 1 to 17 over Nov 27 to Dec 4. With the README and the final review now in the log, it says Nov 27 to Dec 5, the day plan.md section 9 gives for the README analysis and the final-app screenshots.
 4. **The SDLC table.** Review 06, PR #17, entry 20, and this entry did not exist when Gemini reviewed, so they were added to the rows where they fit. The PR for this entry is not in the table, because its number was not known when the table was written.
@@ -2091,4 +2103,106 @@ Nothing found yet. The checks are listed below.
 
 - The README rendered on GitHub. A script checked that every relative link in the files this entry changed points to a file that exists and that every `#` link matches a heading.
 - The planning chat's check of Gemini's claims was not repeated. Each claim this round acts on was checked against the file Gemini named.
+- The merge and the deploy come after this commit, so their result is not in this entry.
+
+---
+
+## 22. Last cleanup before submission
+
+- **Date:** Sat Nov 28, 2026
+- **Phase:** Documentation
+- **Tool:** Claude Opus 5.5, in the repo, through T3 Code. The screenshots and `final-app.mjs` are the planning chat's work. This AI copied them in and wrote the links.
+- **Screenshots**, in [`/screenshots`](../screenshots):
+  - TODO: the prompt
+  - TODO: the reply
+
+**Prompt**
+
+> Last cleanup before submission. Pull main first. Fix only what's listed. If you find something else that is false, list it in your report but don't fix it.
+>
+> 1. The stale items you listed in AI log entry 21: the end of review 04 (Gemini checked the fixes in review 06), plan.md section 5's rule (I read section 4 but didn't rewrite it), entry 5's "the fact-check prompt" (say it's the prompt that saved the fact-check into the repo), Gemini's finding 5 items (Darius in entry 16's disagreements, the "second copy" of Node, "looked up every action version and SHA"), and its finding 6 items ("reviewed what every other tool produced", and the FTC and FBI citation in plan.md section 2). Check each against the log or the source, and change the wording to what the record shows.
+> 2. test-plan.md: fill the Result cells for MT-26 (the two runs so far, 0 vulnerabilities) and the settings half of MT-27, and replace "Empty until the tests are run" with what's actually there now. Leave the Dec 4 rows open.
+> 3. Final-app script: copy ~/Desktop/hold-the-line-screenshots/browser-checks/final-app.mjs to docs/reviews/05-browser-run/final-app.mjs. Link it in README section 3 and entry 18 where they say the planning chat took the final-app screenshots, and drop the note that only my prompt says how they were taken.
+> 4. Screenshots: copy into screenshots/ with the same names everything in ~/Desktop/hold-the-line-screenshots/05-testing/ and 06-documentation/ that isn't in the repo yet (about 13 files). Look at each first and check each copy with cmp. Link them in the AI log entries they belong to, and fill any screenshot TODO they match. List the TODOs still left.
+>
+> Add the AI log entry. Run npm test and npm run build, open a PR, wait for the check, then merge it the same way as the others. Tell me the deploy result.
+
+**Result**
+
+Nine commits on the branch `docs/last-cleanup`, from `origin/main` at `52b6e6a`, plus the commit that adds this entry.
+
+- `bab76b0`: a dated note under the last line of [review 04](reviews/04-gemini-code-review.md): Gemini checked the fixes in review 06, broke each fixed rule and saw a test fail, and judged the reasons for the findings not fixed (item 1).
+- `2cddbdf`: [plan.md](plan.md) version 13 (item 1). Section 5's rule says Opus wrote the README's analysis from the log at my request, and that I read it but did not rewrite it in my own words, as the README's note says. Section 2 says the reasons behind cash withdrawals are backed by the FTC pages in requirements.md section 7 (RF-11, RF-15, RF-16), and that the two FBI sources from the gift-card check are still marked not verified in review 01.
+- `2daebab`: entry 5 says the placeholders were in the prompt that saved the fact-check into the repo, and that the prompt sent to ChatGPT had none (item 1). The prompt quoted in entry 5 is unchanged.
+- `8b3ff3c`: a dated note under entry 16's "Disagreements and questions for Jeff". The reply disagreed on Darius under "What I disagreed with or chose myself", and the list left it out. The note quotes the reply from `05-testing/02-opus-code-review-fixes-prompt1-p1.png` (item 1).
+- `2b7fdf0`: [`reviews/05-browser-run/final-app.mjs`](reviews/05-browser-run/final-app.mjs). `cmp` found it the same as its source (item 3).
+- `a9464fa`: 15 PNGs, 4 in `05-testing` and 11 in `06-documentation`, with their names unchanged. `cmp` found each copy byte for byte the same as its source (item 4).
+- `b30c372`: [README.md](../README.md) (items 1 and 3). The planning chat's row links `final-app.mjs`, and says it reviewed the other tools' work at most steps, and checked PR #14 and PR #16 only after they were merged, with a screenshot of each. The Node bullet says Opus avoided a third copy, because there were already two, and that it looked up the action versions and SHAs again because the same prompt asked it to.
+- `0736eaf`: this log (items 3 and 4). Entry 18's dated note links `final-app.mjs`. Entry 21's first choice no longer says the script comes from the prompt only, and links the script. Screenshot links in entries 18 to 21, in place of the TODOs in 19 to 21.
+- `15b54b5`: [test-plan.md](test-plan.md) version 9 (item 2). MT-26's Result: two runs, 0 vulnerabilities, Nov 27 and Nov 28, and the Dec 4 run still to do. MT-27's Result: the settings half matched SEC-19 on Nov 28, and the screenshot half is still to do. The header and section 8 now list what section 8 holds: the pipeline check, two `npm audit` runs, the settings half of MT-27, and the planning chat's day. The Dec 4 row in the MT-26 table is still open.
+
+`npm test`: 11 files, 165 tests, all passed. `npm run build`: passed, `index-CWCMuv-8.js` 78.80 kB and `index-VDycIZ0y.css` 1.93 kB gzipped, the same bundle as before, because nothing in `src/` changed.
+
+**How each item was checked against the record**
+
+| Item | What the record shows | Where |
+|---|---|---|
+| Review 04's last line | Review 06's Part 2 broke every fixed rule on `main` and judged each reason for a finding not fixed | [review 06](reviews/06-gemini-final-review.md), Part 2 summary |
+| plan.md section 5's rule | The README's note: "I read it, but I did not rewrite it in my own words" | README section 4 |
+| Entry 5's prompt | The ChatGPT prompt has no placeholders. The placeholders were in the prompt to Fable | Entry 4's prompt, review 06 finding 5 |
+| Darius | The reply's "What I disagreed with or chose myself", item 2 | `05-testing/02-opus-code-review-fixes-prompt1-p1.png` |
+| Node | "there are two copies of v26.13.1 … The AI checked that install instead of installing a third copy" | Entry 9, Result |
+| Action SHAs | The prompt said "Look the action versions and SHAs up again, don't copy them from the doc" | Entry 9, Prompt |
+| "Reviewed what every other tool produced" | The planning chat says "PR #14 checks out on main" and "PR #16 checks out", each after I passed back the merge | `06-documentation/03-…-p1.png`, `06-documentation/10-…-p1.png` |
+| FTC and FBI | The FTC pages back store gift cards (RF-11's note), crypto ATMs (RF-15, F4), and gold (RF-16, F6). Review 01 marks FBI Albuquerque and the IC3 image not verified | requirements.md section 7, review 01 |
+
+**Checked before committing (SEC-20)**
+
+The AI looked at all 15 new screenshots itself. None shows an email address, a token, a password, or a notification. Two things in them, which are not secret:
+
+- `05-testing/06-gemini-final-review-prompt1-p2.png` shows the repo's local path, `/home/jeff/Desktop/hold-the-line`, in the `npm test` output.
+- `06-documentation/07-planning-chat-audit-and-settings-p1.png` lists the repository settings the planning chat read, all of which match SEC-19, and the live site's address.
+
+`final-app.mjs` was read in full before it was committed. It has no address but `127.0.0.1` and the URL passed on the command line.
+
+**Screenshot TODOs still left**
+
+- Entry 4: the ChatGPT conversation.
+- Entry 12: the planning chat drafting the prompt.
+- Entry 13: the ChatGPT fact-check.
+- Entry 22, this entry: the prompt and the reply.
+
+None of the 15 new images matches the first three. Entry 20 also still has its two "TODO: my own view" lines, which are not screenshot TODOs.
+
+**What worked**
+
+I did not write a view for each step. My overall view is in README section 5.
+
+- Looking at the new screenshots before writing the README's planning chat row. `06-documentation/10-planning-chat-fable-unavailable-p1.png` shows the planning chat checking PR #16 after the merge, which review 06 said nothing showed.
+
+**What the AI got wrong**
+
+- The script that put the screenshot links into entries 19 to 21 failed on its first run, because it looked for the next entry's heading after entry 21, the last one. Nothing was written, and the second run worked.
+
+**Where it had to choose**
+
+1. **"Reviewed what every other tool produced."** The new screenshots show the planning chat checking PR #14 and PR #16 after they were merged. Nothing in the repo shows it reviewing PR #18. So the row says "at most steps", and names the two it checked after the merge.
+2. **Darius.** Entry 16 is the record of that step, so its list was left as it was and a dated note was added under it, as entry 18 and reviews 02 to 05 have.
+3. **Version lines.** plan.md is version 13 and test-plan.md version 9, each with a sentence saying what changed, as the earlier versions do.
+4. **Entry 21's first choice.** The prompt says to drop the note. The two sentences that said the script came from the prompt only are gone, and a link to the script is in their place.
+5. **"Empty until the tests are run"** was in two places, the header and section 8. Both now say what section 8 holds.
+
+**False, and not fixed, because the prompt did not name them**
+
+- Entry 9's "What worked" still says Opus avoided "a second copy" of Node. It was a third.
+- Entry 4's "What I changed" and review 01's Decision still say store gift cards, gold, and crypto ATMs are "what the FTC and FBI document". The FBI items there are not verified.
+- README section 4 says "Every entry in the log, 1 to 21". With this entry there are 22.
+- Review 06's triage rows 3, 5, and 6 say the MT-26 and MT-27 cells, the finding 5 items, and the finding 6 items "are unchanged". This round changed most of them. Its last line, "The fixes have not been back to Gemini", is still true.
+- Review 06 finding 5, item 7 ("not into the text" and "each with its reason"), and finding 6's point that the planning chat's row leaves out the live day, the `npm audit`, and the settings read.
+- README section 6's documents table has no row for review 06, and its `05-browser-run/` row says the folder holds "That run's script, raw results, and screenshots". It now also holds `final-app.mjs`.
+
+**Not checked**
+
+- The README rendered on GitHub. A script checked that every relative link in the files this entry changed points to a file that exists and that every `#` link matches a heading.
+- `final-app.mjs` was not run. Whether it makes the 12 images in `07-final-app` is as the planning chat says.
 - The merge and the deploy come after this commit, so their result is not in this entry.
