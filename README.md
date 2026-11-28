@@ -81,11 +81,11 @@ A static single-page app with no backend, served from GitHub Pages. The full des
 
 | Model or tool | Role | Why it got that role |
 |---|---|---|
-| **Claude Fable 5.2**, in the repo, through T3 Code | Wrote the plan, requirements, design, architecture, security, and test plan documents, and the first `CLAUDE.md`. Wrote the 10 customers, the red flag labels, and the data test | Documents and customer content are writing and judgment tasks ([plan.md section 5](docs/plan.md#5-ai-tools-and-roles)). The customers moved from Opus to Fable in [entry 12](docs/ai-log.md#12-the-ten-customers) for that reason |
+| **Claude Fable 5.2**, in the repo, through T3 Code, until Nov 28 | Wrote the plan, requirements, design, architecture, security, and test plan documents, and the first `CLAUDE.md`. Wrote the 10 customers, the red flag labels, and the data test | Documents and customer content are writing and judgment tasks ([plan.md section 5](docs/plan.md#5-ai-tools-and-roles)). The customers moved from Opus to Fable in [entry 12](docs/ai-log.md#12-the-ten-customers) for that reason. Fable stopped being available to me on Nov 28, and Claude Opus 5.5 took over this role ([plan.md section 5](docs/plan.md#5-ai-tools-and-roles)) |
 | **The planning chat**, a separate chat: Claude Fable 5.2, then Claude Opus 5.5 from Nov 28, starting with its review of the README's pull request ([PR #15](https://github.com/Jeff-Meendering/hold-the-line/pull/15)) | Drafted every prompt with me, and reviewed what every other tool produced. Triaged both Gemini reviews and checked ChatGPT's sources. Captured the prompt screenshots through T3 Code's built-in browser. Wrote and ran the scripted browser checks: [mt.mjs](docs/reviews/05-browser-run/mt.mjs) plays the live site in headless Chromium and compares it with the data ([review 05](docs/reviews/05-planning-chat-browser-run.md)) | A reviewer outside the thread that did the work. It reads the repo and does not write to it: Opus copied its screenshots and its browser run in ([entry 11](docs/ai-log.md#11-prompt-screenshots-into-the-repo), [entry 17](docs/ai-log.md#17-prompt-screenshots-and-the-planning-chats-browser-run-into-the-repo)). While it ran on Fable, its review of Fable's documents was not independent. On Opus, the same holds for Opus's work |
-| **Claude Opus 5.5**, in the repo, through T3 Code | Set up the repo. Wrote all the code and tests, the workflow, and the fix rounds, guided by `CLAUDE.md`. Copied screenshots into the repo. Drafted this README | Implementation, kept apart from writing the content it is tested against |
+| **Claude Opus 5.5**, in the repo, through T3 Code | Set up the repo. Wrote all the code and tests, the workflow, and the fix rounds, guided by `CLAUDE.md`. Copied screenshots into the repo. Drafted this README. From Nov 28 it also has Fable's role for the documents and the content, starting with the final docs pass ([entry 19](docs/ai-log.md#19-final-docs-pass)) | Implementation, kept apart from writing the content it is tested against. It took over Fable's role because Fable was no longer available to me, so from Nov 28 the same model writes the code and the content it is tested against |
 | **Gemini 4 Neon**, through T3 Code | The independent content review ([review 03](docs/reviews/03-gemini-content-review.md)) and code review ([review 04](docs/reviews/04-gemini-code-review.md)). It also installed nvm on my machine ([entry 9](docs/ai-log.md#9-scaffold-the-app-and-the-workflow)) | A different model, so Claude is not the only thing checking Claude's work |
-| **ChatGPT**, in the browser. The model was not recorded | Fact-checked whether gift cards make sense at a teller window ([review 01](docs/reviews/01-gift-card-check.md)), and the four scam scenarios against public sources ([review 02](docs/reviews/02-chatgpt-scam-fact-check.md)) | Web search with a quoted source for every claim. Every quote was then checked against its page by the planning chat |
+| **ChatGPT**, GPT 6.1 Terra, in the browser | Fact-checked whether gift cards make sense at a teller window ([review 01](docs/reviews/01-gift-card-check.md)), and the four scam scenarios against public sources ([review 02](docs/reviews/02-chatgpt-scam-fact-check.md)) | Web search with a quoted source for every claim. Every quote was then checked against its page by the planning chat |
 | **T3 Code** | The app every agent ran in. Its built-in browser (Chromium) was used for the prompt screenshots and by Opus to look at the screens ([entry 14](docs/ai-log.md#14-the-three-screens)) | One place to run the threads, and a browser the agents could drive |
 | **GitHub Actions, GitHub Pages, and the `gh` CLI** | Test, build, and deploy. Opus changed the repository settings named in the scaffold prompt ([entry 9](docs/ai-log.md#9-scaffold-the-app-and-the-workflow)) | No server to run, and a pull request per step |
 
@@ -142,7 +142,7 @@ This section is a draft by Claude Opus 5.5, written from the AI log at my reques
 
 - **Speed against my own checking.** Entries 1 to 17 are all dated Nov 27 and 28, while the plan spread the same work over Nov 27 to Dec 4 ([plan.md section 9](docs/plan.md#9-schedule-25-hours)). The review rounds caught real bugs. But I have not yet run the manual tests myself, and the playtest has not happened ([test-plan.md section 8](docs/test-plan.md#8-results)).
 - **The same model reviewing itself.** The planning chat and the in-repo writer were both Fable, and the review missed the scoring problem in Fable's numbers ([entry 8](docs/ai-log.md#8-security-test-plan-and-claudemd)). This README was also reviewed by the same model that drafted it: Opus drafted it, and the planning chat, by then on Opus, reviewed it ([PR #15](https://github.com/Jeff-Meendering/hold-the-line/pull/15)). Gemini brought independence, but neither the rewritten customers nor the code fixes went back to it ([review 03](docs/reviews/03-gemini-content-review.md), [review 04](docs/reviews/04-gemini-code-review.md)).
-- **A record written by the AI.** Most AI log entries were written by the AI that did the step. Their "What worked" sections say so and leave a TODO for my own view, and most of those are still open ([ai-log.md](docs/ai-log.md)).
+- **A record written by the AI.** Most AI log entries were written by the AI that did the step. Their "What worked" sections say so. I did not write a view for each step, and my overall view is in section 5 ([ai-log.md](docs/ai-log.md)).
 - **Thoroughness against length.** The documents are long. requirements.md was about 3,500 words against my 10-minute target ([entry 5](docs/ai-log.md#5-requirements)), and design.md is now just over 1,000 lines. Unasked proposals were handled by marking them Proposed. `CLAUDE.md`, which Fable wrote, tells the coding agent not to build anything marked that way ([entry 8](docs/ai-log.md#8-security-test-plan-and-claudemd)).
 - **No component tests.** Leaving out component tests kept the dependencies at eight (D16). The cost was that a double-click bug in the UI was found by an agent playing the game, not by a test ([entry 14](docs/ai-log.md#14-the-three-screens)).
 
@@ -178,19 +178,19 @@ This section is a draft by Claude Opus 5.5, written from the AI log at my reques
 
 ### How you would have approached the project without AI
 
-TODO
+Without AI, I would not have made it nearly as far in such a short time span.
 
 ### What AI helped you accomplish more effectively
 
-TODO
+It made brainstorming and building way faster for me.
 
 ### What AI made more difficult or potentially worse
 
-TODO
+AI made it hard to control and to truly understand what the code is doing. For example, hand coding is a deterministic process, so you know exactly what the computer is going to do and when. Now it's all just a statistical anomaly and you have no idea what is truly working and what is broken. I don't trust this at all, but because it "works", that is good enough for a website like this. Also, most companies do not care how something works, as long as it works, so I guess it just doesn't matter at all.
 
 ### What you learned about engineering software with AI
 
-TODO
+It surprised me how good AI models have gotten, especially with things like troubleshooting and debugging.
 
 ## 6. Supporting Documentation and Context Files
 
@@ -224,4 +224,4 @@ TODO
 | 3. System design and UI design | [architecture.md](docs/architecture.md), [design.md](docs/design.md), [security.md](docs/security.md), [CLAUDE.md](CLAUDE.md), AI log entries 6 to 8 | [03-design](screenshots/03-design) |
 | 4. Implementation | `src/`, `.github/workflows/deploy.yml`, AI log entries 9, 10, and 12 to 16, and PRs #3 to #13 | [04-implementation](screenshots/04-implementation) |
 | 5. Testing | [test-plan.md](docs/test-plan.md), the `*.test.ts` files, reviews [02](docs/reviews/02-chatgpt-scam-fact-check.md) to [05](docs/reviews/05-planning-chat-browser-run.md), AI log entries 15 to 17 | [05-testing](screenshots/05-testing). The content review and the fact-check rounds are in [04-implementation](screenshots/04-implementation), numbers 13 and 16 to 20 |
-| 6. Documentation | This README, [ai-log.md](docs/ai-log.md), AI log entries 11, 17, and 18 | [06-documentation](screenshots/06-documentation) is still empty. The finished app is in [07-final-app](screenshots/07-final-app) |
+| 6. Documentation | This README, [ai-log.md](docs/ai-log.md), AI log entries 11, 17, 18, and 19 | [06-documentation](screenshots/06-documentation). The finished app is in [07-final-app](screenshots/07-final-app) |
