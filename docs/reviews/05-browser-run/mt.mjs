@@ -3,7 +3,8 @@
 // Clicks and key presses are real input events, not element.click(), except
 // where a comment says a day is "played by script".
 //
-// Written and run by the planning chat. It is kept outside the repo.
+// Written and run by the planning chat, outside the repo. It was copied into
+// docs/reviews/05-browser-run/ with only this comment changed.
 //
 //   SRC=<checkout>/src node mt.mjs <chrome binary> <site url> <output folder>
 import { spawn } from 'node:child_process'
