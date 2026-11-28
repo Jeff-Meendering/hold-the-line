@@ -131,3 +131,5 @@ The prompt gives a reason for two of the decisions, 3 and 7, and those are quote
 | 12 | The `verified` question does not fit a hospital | Accepted, with different wording | The question is now "Have you double-checked this yourself, by calling a number you already had or found on your own?". Gemini's wording was "using a number you already had or looked up independently". The prompt asked for a rewording and did not give one, so the wording is Fable's | Accepted as found |
 
 The rewritten text has not been back to Gemini.
+
+**Note, Sat Nov 28, 2026.** The line above is out of date. Gemini re-checked the rewritten customers in [review 04](04-gemini-code-review.md), in its section "Re-check of `src/data/customers.ts` against Review 03", and again in [review 06](06-gemini-final-review.md).

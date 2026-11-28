@@ -44,7 +44,7 @@ Clicks and key presses in run A, the double-clicks, and the keyboard day are rea
 
 MT-5a is the double-click on Process and MT-5b is the double-click on Start the day at 375 px. In this run the second click of MT-5b landed on a question button, so the guard is what stopped it.
 
-**Note, Sat Nov 28, 2026, from the planning chat.** MT-13 in the test plan is written for Firefox (run C), and this run used Chromium. So the run covers MT-13 only in part, which makes six cases covered only in part, not the five the summary at the top counts. The table above is left as it was run.
+**Note, Sat Nov 28, 2026, from the planning chat.** MT-13 in the test plan is written for Firefox (run C), and this run used Chromium. So the run covers MT-13 only in part. The table above is left as it was run.
 
 ## What this run does not cover
 

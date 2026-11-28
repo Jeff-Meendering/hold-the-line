@@ -161,7 +161,9 @@ My overall conclusion: Your four scenarios are grounded in real-world fraud patt
 
 ## Source check (by the planning chat, Nov 27, 2026)
 
-The planning chat found each page and compared the quotes word for word. 19 quotes were checked: 17 are exact, 2 are not real.
+The planning chat found each page and compared the quotes word for word. Every quote checked was exact except the two Iowa Attorney General quotes, and one quote was not checked.
+
+**Note, Sat Nov 28, 2026.** This line used to say "19 quotes were checked: 17 are exact, 2 are not real", which does not match the table below. The count was the planning chat's mistake. Gemini found it in [review 06](06-gemini-final-review.md), finding 5.
 
 | Source | URL read | Result |
 |---|---|---|

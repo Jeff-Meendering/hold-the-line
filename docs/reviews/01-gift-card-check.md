@@ -43,4 +43,4 @@ The planning-partner chat fetched the cited pages and checked the quotes against
 
 ## ChatGPT's answer
 
-TODO: paste the full answer here. It was not included when this file was created.
+ChatGPT's answer was not saved.

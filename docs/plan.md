@@ -1,6 +1,6 @@
 # Hold the Line: project plan
 
-Version 11, Sat Nov 28, 2026. Version 1 was a chat draft written before the assignment text was available, version 2 added the AI workflow, version 3 applied the review fixes, version 4 records the gift-card decision, version 5 brings the scope line on questions in line with the shared question bank in the requirements, version 6 takes component tests out of the cut order and adds the branch and pull request rule to section 6, version 7 gives the planning-partner chat the job of capturing the prompt screenshots, version 8 moves the writing of the ten customers from Opus to Fable in the roles table, and version 9 makes the same change in the two places version 8 missed, the first coordination rule and the Nov 30 row of the schedule, and version 10 says who writes the README's analysis and reflection, and version 11 records in section 5 that the planning chat moved to Claude Opus 5.5 on Nov 28 and that Opus took over Fable's documents and content role the same day, because Fable was no longer available to Jeff; see [ai-log.md](ai-log.md) for what changed and why. The assignment is in [assignment.md](assignment.md).
+Version 12, Sat Nov 28, 2026. Version 1 was a chat draft written before the assignment text was available, version 2 added the AI workflow, version 3 applied the review fixes, version 4 records the gift-card decision, version 5 brings the scope line on questions in line with the shared question bank in the requirements, version 6 takes component tests out of the cut order and adds the branch and pull request rule to section 6, version 7 gives the planning-partner chat the job of capturing the prompt screenshots, version 8 moves the writing of the ten customers from Opus to Fable in the roles table, and version 9 makes the same change in the two places version 8 missed, the first coordination rule and the Nov 30 row of the schedule, and version 10 says who writes the README's analysis and reflection, and version 11 records in section 5 that the planning chat moved to Claude Opus 5.5 on Nov 28 and that Opus took over Fable's documents and content role the same day, because Fable was no longer available to Jeff, and version 12 brings the planning chat's and Jeff's rows in section 5 and step 1 of section 6 in line with the README; see [ai-log.md](ai-log.md) for what changed and why. The assignment is in [assignment.md](assignment.md).
 
 ## 1. Purpose
 
@@ -77,11 +77,11 @@ It is also the final project for a course on AI-assisted software engineering. M
 | Tool | Role | Does not do |
 |---|---|---|
 | Claude Fable 5.2, in the repo, until Nov 28 | Writes the planning, requirements, and design documents, including `architecture.md`, `security.md`, the test strategy, and the first draft of `CLAUDE.md`. Also writes the content in `src/data/`: the ten customers and the red flag labels, because that is a writing and judgment task. Fable stopped being available to Jeff on Nov 28, and Claude Opus 5.5 took over this role from then on | Code, other than the data test that checks that content |
-| The planning chat, a separate chat: Claude Fable 5.2, then Claude Opus 5.5 from Nov 28 | Planning partner: drafts the prompts with Jeff and reviews what all the other tools produce. It reads the repo. It also captures the prompt screenshots through T3 Code's built-in browser and saves them into `screenshots/` | Writing anything else to the repo |
+| The planning chat, a separate chat: Claude Fable 5.2, then Claude Opus 5.5 from Nov 28 | Planning partner: drafts the prompts with Jeff, recommends the decisions, and reviews what all the other tools produce. It reads the repo and does not write to it. It captures the prompt screenshots through T3 Code's built-in browser and saves them outside the repo, and Opus copies them into `screenshots/`. It also took the 12 screenshots of the finished app, with a script in headless Chromium on the live site | Writing to the repo |
 | Claude Opus 5.5, in the repo | Implementation: code, tests, and the CI workflow, guided by `CLAUDE.md`. From Nov 28 it also takes over Fable's role above, the documents and the content in `src/data/`, starting with the final docs pass | Reviewing its own work as the final check. Writing the customers until Nov 28 |
 | Gemini 4 Neon | Independent reviewer of the customer content and of the code, so Claude is not the only thing checking Claude's work | Writing code or content |
 | ChatGPT, in the browser | Fact-checks against real sources: first whether gift cards make sense at a teller window (done Nov 27, see [reviews/01-gift-card-check.md](reviews/01-gift-card-check.md)), then the scam scenarios against FTC and AARP sources (Nov 30) | Writing content |
-| Jeff | Engineer of record: drafts the prompts with the planning partner, edits and approves every prompt before it is sent, makes every decision, triages every review finding, and approves every commit | — |
+| Jeff | Engineer of record: works out the prompts with the planning partner, which drafts them and recommends the decisions. Jeff approves or changes its recommendations, and for many smaller choices tells it to decide. He chooses to send every prompt, and sometimes changes it first. The triage of the review findings comes from the planning partner and reaches the repo as Jeff's prompt | — |
 
 Exact model versions are recorded in the AI log the first time each tool is used.
 
@@ -95,7 +95,7 @@ Exact model versions are recorded in the AI log the first time each tool is used
 
 ## 6. How each step runs
 
-1. Draft the prompt with the planning-partner chat. Jeff edits and approves every prompt before it is sent.
+1. Draft the prompt with the planning-partner chat. Jeff chooses to send it, and sometimes changes it first.
 2. Screenshot the prompt before sending it.
 3. Run it and read the whole output.
 4. Question, correct, or reject what is wrong, and re-prompt if needed. Screenshot each iteration. The planning-partner chat also reviews what each tool produces.
