@@ -1,6 +1,6 @@
 # Hold the Line: test plan
 
-Version 7, Sat Nov 28, 2026. Built on [requirements.md](requirements.md) version 6, [architecture.md](architecture.md) version 5, [design.md](design.md) version 5, and [security.md](security.md) version 2. Version 2 uses the new scoring numbers (D1), gives every manual case a priority, and records Jeff's decisions on D28 to D34. Version 3 records what the game-logic step built (PR #7): where the test helper lives and how a message about a question set starts. Version 4 adds a double-click on Start to MT-5, because the UI step extended the half-second guard to the question buttons (D19, AC-4.4). Version 5 adds the cases the Gemini code review found missing ([reviews/04-gemini-code-review.md](reviews/04-gemini-code-review.md), findings 1, 4, 6, and 7) and `asking.test.ts`. Version 6 notes in the Result column which manual cases the planning chat's scripted browser run passed on `2e5a808`, and which only in part ([reviews/05-planning-chat-browser-run.md](reviews/05-planning-chat-browser-run.md)). None of them has been run by Jeff yet. Version 7 says that MT-13, which is written for Firefox, passed in that run in Chromium only, and that Firefox is still to do. The game logic, the content, the screens, and their unit tests are implemented. Sections 1 to 7 are the strategy and the test cases. Section 8 holds the results and is empty until the tests are run.
+Version 8, Sat Nov 28, 2026. Built on [requirements.md](requirements.md) version 6, [architecture.md](architecture.md) version 5, [design.md](design.md) version 5, and [security.md](security.md) version 2. Version 2 uses the new scoring numbers (D1), gives every manual case a priority, and records Jeff's decisions on D28 to D34. Version 3 records what the game-logic step built (PR #7): where the test helper lives and how a message about a question set starts. Version 4 adds a double-click on Start to MT-5, because the UI step extended the half-second guard to the question buttons (D19, AC-4.4). Version 5 adds the cases the Gemini code review found missing ([reviews/04-gemini-code-review.md](reviews/04-gemini-code-review.md), findings 1, 4, 6, and 7) and `asking.test.ts`. Version 6 notes in the Result column which manual cases the planning chat's scripted browser run passed on `2e5a808`, and which only in part ([reviews/05-planning-chat-browser-run.md](reviews/05-planning-chat-browser-run.md)). None of them has been run by Jeff yet. Version 7 says that MT-13, which is written for Firefox, passed in that run in Chromium only, and that Firefox is still to do. Version 8 records three things the planning chat did on Nov 28 in section 8: an `npm audit` (MT-26), a read of the repository settings (the settings half of MT-27), and one day played on the live site, which is not the playtest. The game logic, the content, the screens, and their unit tests are implemented. Sections 1 to 7 are the strategy and the test cases. Section 8 holds the results and is empty until the tests are run.
 
 Jeff decided D28 to D34 on Nov 27 ([section 9](#9-decisions-for-jeff)). Nothing in this document is waiting for a decision.
 
@@ -270,7 +270,16 @@ The script file name could not have changed in this check, because a test file i
 | Date | Finding | Package | Reaches the built site? | Action |
 |---|---|---|---|---|
 | Nov 27, at the scaffold, two days early | None. `npm audit` with npm 11.20.0 found 0 vulnerabilities. Its report counts 90 dependencies, which includes optional platform packages not installed on this machine. `npm audit signatures`: 44 installed packages with verified registry signatures, 22 with verified attestations | None | Not applicable | None |
+| Nov 28, by the planning chat, on `main`'s lockfile | None. `npm audit` found 0 vulnerabilities | None | Not applicable | None |
 | Dec 4 | | | | |
+
+**Repository settings (MT-27, the settings half)**
+
+Nov 28, by the planning chat. It read the repository settings with `gh api` and changed nothing. They matched every item in SEC-19. The other half of MT-27, looking at every file in `screenshots/`, is still to do.
+
+**The planning chat's day on the live site**
+
+Nov 28. The planning chat played one day on the live site in T3 Code's browser and scored 30 / 60. It knows the answers, so this is not the playtest, and the playtest table below stays empty.
 
 **Defects**
 

@@ -208,7 +208,7 @@ The entry 1 prompt followed and is quoted in entry 1. The result is `docs/plan.m
 
 - **Date:** Fri Nov 27, 2026
 - **Phase:** Requirements
-- **Tool:** ChatGPT, in the browser. Model: TODO. The planning-partner chat checked the sources.
+- **Tool:** ChatGPT, in the browser. Model: GPT 6.1 Terra. The planning-partner chat checked the sources.
 - **Screenshots**, in [`/screenshots`](../screenshots):
   - [`02-requirements/01-planning-chat-fact-check-review-p1.png`](../screenshots/02-requirements/01-planning-chat-fact-check-review-p1.png)
   - [`02-requirements/01-planning-chat-fact-check-review-p2.png`](../screenshots/02-requirements/01-planning-chat-fact-check-review-p2.png)
@@ -290,7 +290,7 @@ FBI Albuquerque, the IC3 image, Together CU, Priority First FCU, and the FinCEN 
 
 **What worked**
 
-This part is the record of what the AI did. TODO: add my own view after reading the document.
+This part is the record of what the AI did. I did not write a view for each step. My overall view is in README section 5.
 
 - It noticed that the fact-check file has no source URLs and a TODO where ChatGPT's answer should be, so "the sources in the fact-check" could not be read from the repo. It said so in the document and did not invent citations.
 - It fetched the sources itself: two FinCEN PDFs and six FTC pages. It read the full text of both PDFs and quoted each indicator with a page number.
@@ -402,7 +402,7 @@ Two commits on the branch `t3/architecture-design-part-1`, plus the commit that 
 
 **What worked**
 
-This part is the record of what the AI did. TODO: add my own view after reading the documents.
+This part is the record of what the AI did. I did not write a view for each step. My overall view is in README section 5.
 
 - It added no library. The dependency list is React, Vite, TypeScript, Vitest, and the four packages those need to work together. It decided against a router, a state library, a schema library, a seeded-random package, a CSS framework, React Testing Library, and ESLint, and gave the reason for each.
 - It checked its own output before committing. This machine has no Node, so it ran the checks in containers: it took the code blocks out of `design.md`, compiled them with `tsc --strict`, and compiled three broken copies of the example to confirm the types reject them. It rendered all three Mermaid diagrams with mermaid-cli and looked at the images.
@@ -495,7 +495,7 @@ Two commits on the branch `t3/architecture-design-part-1`, plus the commit that 
 
 **What worked**
 
-This part is the record of what the AI did. TODO: add my own view after reading the documents.
+This part is the record of what the AI did. I did not write a view for each step. My overall view is in README section 5.
 
 - It turned "the other answers should sound legit" into two things: counts a test can check (V14, V15) and rules only a reader can judge, which it put on the checklist for the Gemini content review. It did not pretend a test could check tone.
 - It worked out the odds the new rule creates. With flags behind 2 of 5 answers, a player who picks 3 questions blind misses both 1 time in 10. With flags behind 1, they miss 4 times in 10. It wrote that into the content rules (C2) as a reason to use 2.
@@ -594,7 +594,7 @@ Three commits on the branch `docs/security-test-plan-claude-md`, plus the commit
 
 **What worked**
 
-This part is the record of what the AI did. TODO: add my own view after reading the documents.
+This part is the record of what the AI did. I did not write a view for each step. My overall view is in README section 5.
 
 - It looked facts up and did not write them from memory. It read the latest release and commit of each GitHub action with `git ls-remote`. Two of them are several major versions newer than the ones in GitHub's own starter workflow. It read that starter workflow too, and did not copy it, because it gives the write permissions to the whole workflow and pins by tag.
 - It read this repository's settings through the GitHub API, which I had not asked for. It changed nothing. That is how the document can say that secret scanning is already on, that Dependabot alerts are off, and that `main` is not protected.
@@ -734,7 +734,7 @@ Unchanged, and matching SEC-19: the default workflow token is read-only, and sec
 
 **What worked**
 
-This part is the record of what the AI did. TODO: add my own view.
+This part is the record of what the AI did. I did not write a view for each step. My overall view is in README section 5.
 
 - It checked Node before following the install instructions, found it already installed, and verified that install against the official checksum instead of installing a second copy.
 - It looked up every version and SHA rather than copying the documents, and its final `git ls-remote` check compares each pinned SHA in the workflow with its tag.
@@ -840,7 +840,7 @@ Each break was one edit to the module, then a run of that module's test file, th
 
 **What worked**
 
-This part is the record of what the AI did. TODO: add my own view.
+This part is the record of what the AI did. I did not write a view for each step. My overall view is in README section 5.
 
 - It read the six documents before writing anything, and kept the layer rules: `src/game/` has no React, DOM, randomness, or storage, and the data files have only `import type`. The rules test passes on every new file, the test helper included.
 - It copied the wording and labels from the documents by script and `diff`, instead of retyping them.
@@ -967,7 +967,7 @@ Subagents of this session read every image and reported what each one shows and 
 
 **What worked**
 
-This part is the record of what the AI did. TODO: add my own view.
+This part is the record of what the AI did. I did not write a view for each step. My overall view is in README section 5.
 
 - It checked every image for private details before committing, as SEC-20 says, and checked whether the one email address it found was already public.
 - It confirmed the copies are byte for byte the same as the originals, and that every one of the 58 files is linked from an entry or listed as in none.
@@ -1109,7 +1109,7 @@ The third test, the draw on the real pool, was not broken on purpose.
 
 **What worked**
 
-This part is the record of what the AI did. TODO: add my own view after reading the customers.
+This part is the record of what the AI did. I did not write a view for each step. My overall view is in README section 5.
 
 - It read the source pages before fixing the scenarios, and changed two scenarios to fit them: the gift card scam became a missed-jury-duty call because that is what the FTC page describes, and the romance scammer became an oil-rig worker met on a dating site.
 - It left out a legit customer who sends gift card numbers to someone, although that would have mirrored `c02`, because "never give anyone the numbers" is the one gift card rule the sources state without exception.
@@ -1143,7 +1143,7 @@ This part is the record of what the AI did. TODO: add my own view after reading 
 
 **What I changed**
 
-TODO.
+The fix round in [entry 13](#13-fix-round-on-the-ten-customers), after the ChatGPT fact-check ([review 02](reviews/02-chatgpt-scam-fact-check.md)) and Gemini's content review ([review 03](reviews/03-gemini-content-review.md)). It rewrote answers for Lorraine, Darius, Carol, Stephen, Ana, Frank, Denise, and Joel, changed the amounts for Ana, Curtis, and Denise, reworded the `verified` question, added sources for Darius and Stephen with `www.cftc.gov` approved, changed AC-6.4 to at most two sentences, and fixed the two places in plan.md that still said Opus writes the customers.
 
 ---
 
@@ -1151,7 +1151,7 @@ TODO.
 
 - **Date:** Sat Nov 28, 2026
 - **Phase:** Implementation (customer content), applying the two reviews from Testing
-- **Tool:** Claude Fable 5.2, in the repo, through T3 Code. The prompt says the triage of Gemini's findings came from the planning-partner chat.
+- **Tool:** Claude Fable 5.2, in the repo, through T3 Code. The prompt says the triage of Gemini's findings came from the planning-partner chat. The ChatGPT fact-check it applies was run on GPT 6.1 Terra.
 - **Screenshots**, in [`/screenshots`](../screenshots):
   - [`04-implementation/14-fable-customers-fix-round-prompt1-p1.png`](../screenshots/04-implementation/14-fable-customers-fix-round-prompt1-p1.png): the prompt in the Fable thread and the reply
   - [`04-implementation/14-fable-customers-fix-round-prompt1-p2.png`](../screenshots/04-implementation/14-fable-customers-fix-round-prompt1-p2.png)
@@ -1270,7 +1270,7 @@ With `'www.cftc.gov'` taken out of `SOURCE_HOSTS`, `data.test.ts` failed with `c
 
 **What worked**
 
-This part is the record of what the AI did. TODO: add my own view after reading the new answers.
+This part is the record of what the AI did. I did not write a view for each step. My overall view is in README section 5.
 
 - It opened the three source pages before citing them, and reported where a quote in the fact-check file is only part of a bullet.
 - It made the wireframe edits with a script that pads every changed line to the width of its box and stops if a line comes out the wrong length.
@@ -1320,7 +1320,7 @@ I answered the four questions the AI asked and sent this follow-up:
 >
 > Run npm test and npm run build, push, wait for the check to pass, then merge PR #10 the same way as the others. Tell me the deploy result.
 
-TODO: my own view of the round.
+I did not write a view for each step. My overall view is in README section 5.
 
 **What the AI did with the follow-up**
 
@@ -1400,7 +1400,7 @@ It served the built site with `npm run preview`, so the Content-Security-Policy 
 
 **What worked**
 
-This part is the record of what the AI did. TODO: add my own view.
+This part is the record of what the AI did. I did not write a view for each step. My overall view is in README section 5.
 
 - It read the documents first and found the clash between entry 10 and this prompt before writing any code, and asked.
 - Logic that is not rendering is in plain functions with tests: the best score, the question states, the guard, `toCustomerView`, and the text helpers. It broke three of them once each (the tie in `nextBest`, the guard's `>=`, the link number) and saw the tests fail.
@@ -1465,7 +1465,7 @@ This check came from the planning chat, not from the AI that wrote the code. It 
 >
 > Run npm test and npm run build, push, wait for the check, then merge PR #11 the same way as the others. Tell me the deploy result.
 
-TODO: my own view of the round.
+I did not write a view for each step. My overall view is in README section 5.
 
 **What the AI did with the follow-up**
 
@@ -1519,7 +1519,7 @@ Checks run on `main` (`38404bd`):
 
 **What worked**
 
-This part is the record of what the AI did. TODO: add my own view after reading the review.
+This part is the record of what the AI did. I did not write a view for each step. My overall view is in README section 5.
 
 - Read every file in `src/`, plus `index.html`, `package.json`, `tsconfig.json`, `vite.config.ts`, `public/favicon.svg`, `.github/workflows/deploy.yml`, and the specification documents, without changing any code.
 - Found concrete test gaps where production code could be broken without failing `npm test` (notably `validate.test.ts` missing tests for V11's scam side, both halves of V15, oversized V2 sets, and non-positive V6 gift-card values; `scoring.test.ts` only testing `results.length < day.length`; and vacuous-pass risk in `rules.test.ts` if target files move).
@@ -1528,11 +1528,11 @@ This part is the record of what the AI did. TODO: add my own view after reading 
 
 **What the AI got wrong**
 
-TODO: add my own view after reading the review. Nothing failed during the review run itself; items not checked (browser rendering/interaction, external source URLs, `npm audit`, GitHub repo settings, and screenshots) are listed at the end of [reviews/04-gemini-code-review.md](reviews/04-gemini-code-review.md).
+I did not write a view for each step. My overall view is in README section 5. Nothing failed during the review run itself; items not checked (browser rendering/interaction, external source URLs, `npm audit`, GitHub repo settings, and screenshots) are listed at the end of [reviews/04-gemini-code-review.md](reviews/04-gemini-code-review.md).
 
 **What I changed**
 
-TODO.
+I merged the review as it was and sent the fix round in [entry 16](#16-fix-round-on-the-code-review): the missing tests (findings 1 and 6), no "New best score" when the save fails (finding 2), the rules test changes (finding 4), stricter V6 and V17 (finding 7), the question rules moved into `src/game/` (finding 8), and one change to Ana's `origin` answer (finding 3). The rest was not fixed, with the reasons in the triage of [review 04](reviews/04-gemini-code-review.md#triage).
 
 
 ---
@@ -1621,7 +1621,7 @@ Each break was applied to the code, the one test file was run, and the code was 
 
 **What worked**
 
-This part is the record of what the AI did. TODO: add my own view.
+This part is the record of what the AI did. I did not write a view for each step. My overall view is in README section 5.
 
 - Every new test was seen to fail against a broken rule, and every break was put back by the script, not by hand.
 - The finding 4 fix was checked against the real problem: the old rules test was run with `CustomerScreen.tsx` and `src/game/` actually moved, and passed, before the new one was seen to fail.
@@ -1671,7 +1671,7 @@ This check came from the planning chat, not from the AI that wrote the code. It 
 >
 > Add the planning chat's re-check and these four changes to AI log entry 16. Run npm test and npm run build, push, wait for the check, then merge PR #13 the same way as the others. Tell me the deploy result.
 
-TODO: my own view of the round.
+I did not write a view for each step. My overall view is in README section 5.
 
 **What the AI did with the follow-up**
 
@@ -1689,8 +1689,8 @@ TODO: my own view of the round.
 - **Phase:** Testing, and documentation of the process
 - **Tool:** Claude Opus 5.5, in the repo, through T3 Code. The screenshot capture and the browser run were the planning-partner chat's work, not this AI's: the planning chat captured the 29 new prompt screenshots, and wrote and ran the script that played the manual test cases on the live site. This AI copied both into the repo and wrote the links.
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`05-testing/05-planning-chat-browser-run-p1.png`](../screenshots/05-testing/05-planning-chat-browser-run-p1.png): the planning chat reporting the browser run and the capture, and drafting the prompt
+  - [`06-documentation/01-opus-screenshots-and-browser-run-prompt1-p1.png`](../screenshots/06-documentation/01-opus-screenshots-and-browser-run-prompt1-p1.png): the prompt and the reply, the merge of PR #14, and the deploy
 
 **Prompt**
 
@@ -1734,7 +1734,7 @@ The AI looked at all 33 new images itself: the 29 screenshots and the four the s
 
 **What worked**
 
-This part is the record of what the AI did. TODO: add my own view.
+This part is the record of what the AI did. I did not write a view for each step. My overall view is in README section 5.
 
 - It looked at every new image itself, rather than handing the check to subagents as in entry 11.
 - It checked that all 86 PNGs in `screenshots/` are linked from this log and that no link in the log or in the run file's "Files" section points to a missing file.
@@ -1763,8 +1763,11 @@ This part is the record of what the AI did. TODO: add my own view.
 - **Phase:** Documentation
 - **Tool:** Claude, in the repo, through T3 Code. The thread started on Claude Fable 5.2, which pulled `main`, read the documents, and looked at the 12 new screenshots. It was on Claude Opus 5.5 from the first commit on, and Opus wrote the README, this entry, and every commit, which carry Opus as co-author. I did not choose the switch in this prompt, and the plan does not give the README to either model.
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`06-documentation/03-planning-chat-final-app-and-readme-prompt-p1.png`](../screenshots/06-documentation/03-planning-chat-final-app-and-readme-prompt-p1.png): the planning chat reporting the final-app screenshots and drafting the prompt
+  - [`06-documentation/02-readme-prompt1-p1.png`](../screenshots/06-documentation/02-readme-prompt1-p1.png): the prompt in the README thread, and Fable looking at the 12 screenshots
+  - [`06-documentation/02-readme-prompt1-p2.png`](../screenshots/06-documentation/02-readme-prompt1-p2.png): Fable's usage limit, the switch to Opus 5.5, and Opus's reply
+  - [`06-documentation/02-readme-prompt2-p1.png`](../screenshots/06-documentation/02-readme-prompt2-p1.png): my "Continue", the reply, and the follow-up
+  - [`06-documentation/02-readme-prompt3-p1.png`](../screenshots/06-documentation/02-readme-prompt3-p1.png): the follow-up, the reply, the merge of PR #15, and the deploy
 
 **Prompt**
 
@@ -1807,7 +1810,7 @@ Four commits on the branch `docs/readme`, from `origin/main` at `865e727`, plus 
 
 **What worked**
 
-This part is the record of what the AI did. TODO: add my own view.
+This part is the record of what the AI did. I did not write a view for each step. My overall view is in README section 5.
 
 - Checking its own draft against the sources found five overstated claims before they were committed.
 
@@ -1845,7 +1848,7 @@ This check came from the planning chat, which was on Claude Opus 5.5 from this r
 >
 > Run npm test and npm run build, push, wait for the check, then merge PR #15 the same way as the others. Tell me the deploy result.
 
-TODO: my own view of the round.
+I did not write a view for each step. My overall view is in README section 5.
 
 **What the AI did with the follow-up**
 
@@ -1862,3 +1865,88 @@ TODO: my own view of the round.
 **Left as it was**
 
 - The roles table in plan.md section 5 still calls the planning chat "Claude Fable, separate chat". The follow-up named the README's table and the rule about who writes it, not the plan's table.
+
+---
+
+## 19. Final docs pass
+
+- **Date:** Sat Nov 28, 2026
+- **Phase:** Documentation, with one content change
+- **Tool:** Claude Opus 5.5, in the repo, through T3 Code. Claude Fable 5.2 stopped being available to me on Nov 28, so this pass and everything after it is Opus's, including the documents and content role that was Fable's ([plan.md](plan.md) section 5, version 11).
+- **Screenshots**, in [`/screenshots`](../screenshots):
+  - TODO: the prompt
+  - TODO: the reply
+
+**Prompt**
+
+> Final docs pass before submission. Pull main first. Read CLAUDE.md, README.md and docs/ai-log.md.
+>
+> 1. README section 5: replace the four TODOs with my answers below, word for word. Don't add to them or polish them.
+>    - Without AI: "Without AI, I would not have made it nearly as far in such a short time span."
+>    - What AI helped with: "It made brainstorming and building way faster for me."
+>    - What AI made harder or worse: "AI made it hard to control and to truly understand what the code is doing. For example, hand coding is a deterministic process, so you know exactly what the computer is going to do and when. Now it's all just a statistical anomaly and you have no idea what is truly working and what is broken. I don't trust this at all, but because it "works", that is good enough for a website like this. Also, most companies do not care how something works, as long as it works, so I guess it just doesn't matter at all."
+>    - What I learned: "It surprised me how good AI models have gotten, especially with things like troubleshooting and debugging."
+> 2. AI log: I didn't write a view for each step. Replace each "my own view" TODO with: "I did not write a view for each step. My overall view is in README section 5." Fill each "What I changed" TODO from the record: what the next prompt changed, with a link to that entry, or "Nothing" if nothing changed.
+> 3. ChatGPT model: it was GPT 6.1 Terra. Put that wherever the repo says the model wasn't recorded (README section 3, reviews 01 and 02, AI log entries 4 and 13).
+> 4. Small fixes: plan.md section 5's roles table should say the planning chat was Claude Fable 5.2, then Claude Opus 5.5 from Nov 28. In docs/reviews/05-planning-chat-browser-run.md, change the summary at the top from five cases covered in part to six, to match the note under the table.
+> 5. Carol (c03): the planning chat played a day and processed her after asking purpose, verified and told. Her verified answer is the trap, since the only number she has for Graham is his own, but the debrief never says so. Change the second sentence of her explanation to: "He told her to call him a friend and business partner, and the only number she had for him was one he gave her." Keep it to two sentences and run the data test.
+> 6. Screenshots: copy ~/Desktop/hold-the-line-screenshots/05-testing/05-planning-chat-browser-run-p1.png and everything in ~/Desktop/hold-the-line-screenshots/06-documentation/ into screenshots/ with the same names. Look at each one first and check each copy with cmp. Link them in the AI log entries they belong to, and remove the README's note that 06-documentation is empty.
+> 7. test-plan.md section 8: record three things the planning chat did on Nov 28. npm audit on main's lockfile found 0 vulnerabilities (MT-26). The repository settings matched every item in SEC-19, read with gh api with nothing changed (the settings half of MT-27; the screenshot half is still to do). And it played one day on the live site in T3 Code's browser and scored 30/60, but it knows the answers, so that is not the playtest.
+> 8. Claude Fable 5.2 stopped being available to me on Nov 28, so this pass and anything after it is done by Claude Opus 5.5. Record that in plan.md section 5 (Opus takes over Fable's docs and content role) and in the README's section 3 table.
+>
+> Add the AI log entry. Run npm test and npm run build, open a PR, wait for the check, then merge it the same way as the others. Tell me the deploy result and anything you couldn't do.
+
+**Result**
+
+Seven commits on the branch `docs/final-pass`, from `origin/main` at `89c3de4`, plus the commit that adds this entry.
+
+- `159f9de`: Carol's explanation in `src/data/customers.ts`. The second sentence is now the one in the prompt, word for word. It is still two sentences, and at 262 characters it is now the longest explanation (Ana's is next, at 233). `data.test.ts` passed: 3 tests.
+- `8a4a53c`: 7 PNGs. `05-testing/05-planning-chat-browser-run-p1.png` and the six in `06-documentation/`, with their names unchanged. `cmp` found each copy byte for byte the same as its source.
+- `adeb3cf`: [README.md](../README.md). Section 5 has my four answers, word for word. Section 3: the ChatGPT row names GPT 6.1 Terra, the Fable row says until Nov 28 and that Opus took over its role, and the Opus row says it has that role from Nov 28. The SDLC table no longer says `06-documentation` is empty, and its Documentation row adds entry 19.
+- `928c599`: [plan.md](plan.md) version 11. In section 5 the planning chat's row says Claude Fable 5.2, then Claude Opus 5.5 from Nov 28. The Fable row says until Nov 28, and that Opus took over its role. The Opus row says it takes over the documents and the content from Nov 28.
+- `69b774b`: GPT 6.1 Terra in [review 01](reviews/01-gift-card-check.md) and [review 02](reviews/02-chatgpt-scam-fact-check.md). The summary at the top of [review 05](reviews/05-planning-chat-browser-run.md) says six cases are covered only in part, and adds MT-13 to the list.
+- `6e174c8`: [test-plan.md](test-plan.md) version 8. Section 8 has the planning chat's `npm audit` as a row in the MT-26 table, its read of the repository settings as the settings half of MT-27, and its day on the live site, marked as not the playtest.
+- `6d5b8e7`: this log. GPT 6.1 Terra in entries 4 and 13. All 19 "my own view" TODOs replaced with the sentence from the prompt. "What I changed" filled in for entries 12 and 15, the only two that had a TODO there, each linking the entry with the next prompt. Screenshot links in entries 17 and 18.
+
+`npm test`: 11 files, 165 tests, all passed. `npm run build`: passed, `index-CWCMuv-8.js` 78.80 kB and `index-VDycIZ0y.css` 1.93 kB gzipped. The script has a new name because Carol's explanation changed.
+
+**Checked before committing (SEC-20)**
+
+The AI looked at all 7 new screenshots itself. None shows an email address, a token, a password, or a notification. Two things in them, which are not secret:
+
+- `06-documentation/02-readme-prompt1-p2.png` shows Fable's usage-limit message, with its reset time in my time zone and a `claude.ai` settings link.
+- `06-documentation/03-planning-chat-final-app-and-readme-prompt-p1.png` shows the planning chat saying it took the screenshots of the finished app. Entry 18 and the README say nothing in the repo says who took them. Neither was changed.
+
+**Screenshot links**
+
+- Entry 17: `05-testing/05-planning-chat-browser-run-p1` (the planning chat reporting the browser run and drafting the prompt) and `06-documentation/01-opus-screenshots-and-browser-run-prompt1-p1` (the prompt, the reply, and the merge of PR #14).
+- Entry 18: `06-documentation/03-planning-chat-final-app-and-readme-prompt-p1` (the planning chat drafting the prompt) and the four `02-readme` captures (the prompt, the switch from Fable to Opus, the follow-up, and the merge of PR #15).
+- The screenshot TODOs in entries 4, 12, and 13 have no image to match and are left.
+
+**What worked**
+
+I did not write a view for each step. My overall view is in README section 5.
+
+- Looking at the new screenshots turned up the planning chat's own statement that it took the final-app screenshots, which the README had said nothing in the repo showed.
+
+**What the AI got wrong**
+
+Nothing found yet. The checks are listed below.
+
+**Where it had to choose, or departed from the prompt**
+
+1. **Entry 13 did not say the model was not recorded.** Its Tool line is about Fable. The AI added a sentence there naming GPT 6.1 Terra for the fact-check that entry applies.
+2. **Two README cells the prompt did not name.** Section 4's "A record written by the AI" said the TODOs for my view were "still open". After item 2 that was no longer true, so it now says I did not write a view for each step and that my overall view is in section 5. The Opus row's last cell said implementation was "kept apart from writing the content it is tested against". From Nov 28 it is not, so the cell now says so.
+3. **The plan's Opus row.** Its "Does not do" cell said "Writing the customers". It now says "Writing the customers until Nov 28", since Opus now has that role.
+4. **Left as it was:**
+   - The note under review 05's table still says "not the five the summary at the top counts". The summary now counts six. The prompt named only the summary.
+   - Entry 5's open item says review 01 has TODOs for the answer and the model. It is the record of that step. Review 01 still has the TODO for ChatGPT's answer.
+   - test-plan.md's header and section 8 still say section 8 is empty until the tests are run.
+   - Entries 1 to 11 and 17 have no "What I changed" TODO. Entry 17 has no "What I changed" section, and none was added.
+
+**Not checked**
+
+- Carol's new explanation on the debrief in a browser. The debrief has no length limit, but it is now the longest explanation.
+- The README rendered on GitHub. A script checked that every relative link in the README and this log points to a file that exists and that every `#` link matches a heading.
+- The planning chat's `npm audit`, settings read, and day on the live site were not repeated. They are recorded as the prompt gives them.
+- The merge and the deploy come after this commit, so their result is not in this entry.

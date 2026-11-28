@@ -4,7 +4,7 @@
 - **Who ran it:** the planning chat (Claude Fable 5.2), not Jeff and not one of the coders
 - **Site:** https://jeff-meendering.github.io/hold-the-line/, serving `index-C0kCYHy8.js`, which is the build of merge commit `2e5a808` (PR #13)
 - **Browser:** headless Chromium (the copy Playwright had already downloaded on Jeff's machine), driven over the DevTools protocol by `mt.mjs`. No test library was added to the project.
-- **Result:** 23 of 23 checks passed. They touch 22 of the 27 cases in `docs/test-plan.md` (MT-5 is two checks). Five of those are covered only in part: MT-9, MT-12, MT-14, MT-19 and MT-23. See the end of this file.
+- **Result:** 23 of 23 checks passed. They touch 22 of the 27 cases in `docs/test-plan.md` (MT-5 is two checks). Six of those are covered only in part: MT-9, MT-12, MT-13, MT-14, MT-19 and MT-23. See the end of this file, and the note under the results table for MT-13.
 
 ## How it works
 
