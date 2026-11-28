@@ -1754,3 +1754,111 @@ This part is the record of what the AI did. TODO: add my own view.
 
 - The browser run itself. The AI did not run `mt.mjs` or replay any case. Its results are the planning chat's.
 - The live site after this merge, other than which script it serves.
+
+---
+
+## 18. The README
+
+- **Date:** Sat Nov 28, 2026
+- **Phase:** Documentation
+- **Tool:** Claude, in the repo, through T3 Code. The thread started on Claude Fable 5.2, which pulled `main`, read the documents, and looked at the 12 new screenshots. It was on Claude Opus 5.5 from the first commit on, and Opus wrote the README, this entry, and every commit, which carry Opus as co-author. I did not choose the switch in this prompt, and the plan does not give the README to either model.
+- **Screenshots**, in [`/screenshots`](../screenshots):
+  - TODO: the prompt
+  - TODO: the reply
+
+**Prompt**
+
+> Next step is the README. Pull main first. Read docs/assignment.md section 3C and section 4, then docs/ai-log.md, docs/plan.md, and everything in docs/reviews/.
+>
+> Write README.md with the six sections the assignment lists, using its section names as the headings, in its order.
+>
+> 1. Project Overview: what the game is, the link to the live site, the main features, how to run it and test it locally, and 3 or 4 screenshots of the app.
+> 2. Architecture Summary: short. The three layers, the stack, and the handful of decisions that mattered most, linking to architecture.md and design.md for the rest.
+> 3. AI Models and Tools Used: a table of every model and tool with its role and why it got that role. Include the planning chat, and say it captured the prompt screenshots through T3 Code's built-in browser and ran the scripted browser checks. The ChatGPT model wasn't recorded, so say that.
+> 4. AI Engineering Analysis: what the AI did well, where it failed or misled, tradeoffs, and which prompting worked and which didn't. Every claim needs a real example with a link to the log entry, review file, or PR. Include the failures by the planning chat too, not just the coders. Add a short list of known limitations, including that a fixed set of questions can solve each transaction type (review 04's triage promised this).
+> 5. Engineering Reflection: write the four sub-headings from the assignment and put TODO under each. Don't write this section. It's mine.
+> 6. Supporting Documentation and Context Files: a table of every doc and context file with one line on what it's for, plus a table mapping the six SDLC areas to the documents and screenshot folders that show them.
+>
+> Rules: don't state anything you can't point to in the repo. Don't make it sound better than it went. Keep it readable in one sitting, and link out instead of repeating the docs.
+>
+> Also in this PR:
+> - Copy the 12 PNGs from ~/Desktop/hold-the-line-screenshots/07-final-app/ into screenshots/07-final-app/. Look at each one first.
+> - docs/reviews/05-browser-run/mt.mjs: fix the comment that says it's kept outside the repo.
+> - test-plan.md, MT-13: say it passed in Chromium only and Firefox is still to do.
+>
+> Add the AI log entry. Open a PR and don't merge it. Tell me what you left out and anything you weren't sure was true.
+
+**Result**
+
+Four commits on the branch `docs/readme`, from `origin/main` at `865e727`, plus the commit that adds this entry, and a pull request into `main` that is open and not merged.
+
+- `226ccc0`: the 12 PNGs in `screenshots/07-final-app/`, with their names unchanged. `cmp` found each copy byte for byte the same as its source.
+- `35ba02e`: test-plan.md version 7. MT-13's Result says it passed in Chromium only in the planning chat's run, that the case is written for Firefox, and that Firefox is still to do. The comment at the top of `mt.mjs` now says the planning chat wrote and ran it outside the repo, and that it was copied in with only that comment changed.
+- `fa93e9c`: [README.md](../README.md), about 3,700 words, most of it in tables. The six sections use the assignment's names, numbered, in its order. Section 5 has the four sub-headings from the assignment, worded as the assignment words them, each with TODO.
+
+`npm test`: 11 files, 165 tests, all passed. `npm run build`: passed, `index-C0kCYHy8.js` 78.78 kB and `index-VDycIZ0y.css` 1.93 kB gzipped, the same bundle as before, because nothing in `src/` changed.
+
+**Checked before committing**
+
+- It looked at all 12 new screenshots (SEC-20). The two tall ones, the whole debrief and the phone customer screen, were cut into pieces to be read. They show the game only: no browser frame, address, tab, notification, or email address.
+- Every relative link in the README points to a file that exists, and every `#` link matches a heading in the file it names. A script checked both. The links were not opened on GitHub.
+- The live site returned 200 and serves `index-C0kCYHy8.js`.
+- Each claim in section 4 was checked against the entry or review it links to. Five were changed after that check: the features line about keyboard, phone, and network now says these were checked in Chromium only; Gemini's finding 3 covered wires too, not only the other two types; the gift card shortcut takes two questions, not three; the planning chat does not write to the repo, and Opus copied its files in; and the rule about Proposed items in `CLAUDE.md` was Fable's, not mine.
+
+**What worked**
+
+This part is the record of what the AI did. TODO: add my own view.
+
+- Checking its own draft against the sources found five overstated claims before they were committed.
+
+**What the AI got wrong**
+
+- Five claims in the first draft of the README went further than the log, as listed above. They were fixed before the commit.
+
+**Where it had to choose, or departed from the documents**
+
+1. **Who writes section 4.** [plan.md](plan.md) section 5 says "The README's AI analysis and reflection sections are written by Jeff from the AI log, not generated." The prompt asked for section 4 to be written. The README says at the top of section 4 that Claude Opus 5.5 drafted it from the log at my request, and that it is a draft for me to check. plan.md was not changed.
+2. **The README is written as me.** It says "I" for Jeff, as this log does.
+3. **The final-app screenshots.** Nothing in the repo says who took them, so the README does not say.
+4. **The planning chat's browser checks.** The prompt screenshots were taken in T3 Code's built-in browser. The scripted run used headless Chromium driven by `mt.mjs` ([review 05](reviews/05-planning-chat-browser-run.md)), so the README says that instead of the built-in browser.
+5. **test-plan.md went to version 7**, with a sentence saying why, as the earlier versions did. The planning chat's run file still says MT-13 passed, unchanged, as entry 17 left it.
+6. **`06-documentation` is empty.** The SDLC table says so.
+
+**Not checked**
+
+- The README rendered on GitHub: the images, tables, and links.
+- Whether the README can be read in one sitting. It is longer than a short README, mostly because of the tables in sections 3, 4, and 6.
+
+**What the planning chat found**
+
+This check came from the planning chat, which was on Claude Opus 5.5 from this review on. It rendered the README with GitHub's renderer, checked every link and heading anchor (141 links, none broken), and checked eight of section 4's claims against the log and the reviews. All eight held.
+
+**What I changed**
+
+> Good README. The planning chat rendered it with GitHub's renderer, checked every link and heading anchor (141 links, none broken), and checked eight of section 4's claims against the log and reviews. All held. Five changes, then merge.
+>
+> 1. The planning chat moved from Claude Fable 5.2 to Claude Opus 5.5 on Nov 28, starting with the review of this PR. Say so in the section 3 table. In section 4, add to "The same model reviewing itself" that this README was reviewed by the same model that drafted it.
+> 2. The intro's "I wrote the prompts with a planning chat, made the decisions" overstates it. Say the planning chat drafted the prompts and recommended decisions, and I approved or changed them. For many smaller choices I told it to decide and it said what it chose. Link the "Just give me whatever" screenshot, screenshots/01-planning/08-planning-chat-full-revision-prompt-p1.png.
+> 3. Section 3's last paragraph: "I edited and approved every prompt before it was sent" isn't shown in the repo. Change it to: I chose to send every prompt, and sometimes changed it first, with the entry 10 link.
+> 4. Section 4's note: say it's a draft until I've checked it, and that I'll edit it in my own words in a later PR. Update plan.md section 5 to match: the analysis was drafted by Claude Opus 5.5 from the AI log for me to check and edit, and the reflection is mine alone.
+> 5. docs/reviews/05-planning-chat-browser-run.md: add a dated note under the results table, from the planning chat. MT-13 in the test plan is written for Firefox and this run used Chromium, so the run covers MT-13 only in part. Don't change the table.
+>
+> Run npm test and npm run build, push, wait for the check, then merge PR #15 the same way as the others. Tell me the deploy result.
+
+TODO: my own view of the round.
+
+**What the AI did with the follow-up**
+
+- `0d3e633`: the README.
+  - The planning chat's row in section 3 now says it was Claude Fable 5.2 and then Claude Opus 5.5 from Nov 28, starting with its review of PR #15. That row's last cell said its review of Fable's documents is not independent, so it now also says the same holds for Opus's work while it is on Opus. The follow-up did not name that cell.
+  - The intro says the planning chat drafted the prompts and recommended the decisions, that I approved or changed them, and that for many smaller choices I told it to decide. It links `01-planning/08-planning-chat-full-revision-prompt-p1.png`, which the AI looked at first: it shows my "Just give me whatever" and the planning chat's reply, "I made the open calls myself". The intro's "and triaged every finding" was dropped too, because the triage of both Gemini reviews came from the planning chat.
+  - Section 3's last paragraph is now "I chose to send every prompt, and sometimes changed it first", with the entry 10 link. It no longer says that I decided every open question or approved every merge.
+  - The note at the top of section 4 says the section stays a draft until I have checked it, and that I will edit it into my own words in a later pull request.
+  - "The same model reviewing itself" says that Opus drafted this README and that the planning chat, by then on Opus, reviewed it.
+- `c8d2b67`: [plan.md](plan.md) version 10. The rule in section 5 says the README's analysis is drafted by Claude Opus 5.5 from the AI log for me to check and edit into my own words, and that the reflection is mine alone.
+- `02ef915`: a dated note from the planning chat in [reviews/05-planning-chat-browser-run.md](reviews/05-planning-chat-browser-run.md), under the results table. It says MT-13 is written for Firefox, that the run used Chromium, and so the run covers MT-13 only in part. It also says that makes six cases covered only in part, not the five the summary at the top counts. That sentence is the AI's addition. The table and the summary are unchanged.
+- The merge and the deploy come after this commit, so their result is not in this entry.
+
+**Left as it was**
+
+- The roles table in plan.md section 5 still calls the planning chat "Claude Fable, separate chat". The follow-up named the README's table and the rule about who writes it, not the plan's table.
