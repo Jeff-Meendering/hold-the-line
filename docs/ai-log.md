@@ -2003,7 +2003,7 @@ Checks run on `main` (`6824997`):
 
 **What worked**
 
-TODO: my own view.
+I did not write a view for each step. My overall view is in README section 5.
 
 - Audited `README.md` sections 1–4 and 6 against the supporting docs, git merge history, and screenshots, finding concrete factual errors that the same-model review of PR #15 missed (such as `README.md:144` falsely claiming the rewritten customers never went back to Gemini, `README.md:86` contradicting `README.md:84` on `data.test.ts` and the customer fix round, `README.md:88` overclaiming that every ChatGPT quote was checked, stale PR #16 items in section 4, and misclassified PRs/entries in section 6's SDLC table).
 - Confirmed all 6 fixed code/test findings from Review 04 hold up on `main` by running 26 deliberate rule breaks against `npm test` and restoring every file cleanly.
@@ -2011,7 +2011,7 @@ TODO: my own view.
 
 **What the AI got wrong**
 
-TODO: my own view.
+I did not write a view for each step. My overall view is in README section 5.
 
 - During one read-only edge-case check of the URL regex in `validate.ts`, the AI accidentally prefixed the command with `npx vite-node --help` (which hung in the background because `vite-node` is not installed). It killed the background task immediately without installing anything and ran plain `node -e` instead.
 - Items not checked (browser rendering of Carol's 262-character explanation, live site and external URLs, most PNGs in `screenshots/`, `npm audit`, GitHub repo settings, README section 5, and executing `mt.mjs`) are listed at the end of [reviews/06-gemini-final-review.md](reviews/06-gemini-final-review.md).
@@ -2115,8 +2115,9 @@ Nothing found yet. The checks are listed below.
 - **Phase:** Documentation
 - **Tool:** Claude Opus 5.5, in the repo, through T3 Code. The screenshots and `final-app.mjs` are the planning chat's work. This AI copied them in and wrote the links.
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`06-documentation/12-opus-last-cleanup-prompt1-p1.png`](../screenshots/06-documentation/12-opus-last-cleanup-prompt1-p1.png): the prompt and the reply, with the merge of PR #19 and the deploy
+  - [`06-documentation/12-opus-last-cleanup-prompt1-p2.png`](../screenshots/06-documentation/12-opus-last-cleanup-prompt1-p2.png): the rest of the reply: the TODOs still left, what was false and not fixed, and what was not checked
+  - TODO: the planning chat's captures for this round, which come on Dec 4
 
 **Prompt**
 
@@ -2217,8 +2218,9 @@ I did not write a view for each step. My overall view is in README section 5.
 - **Phase:** Testing and Documentation (independent follow-up review)
 - **Tool:** Gemini 4 Neon, in the repo, through T3 Code
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`05-testing/08-gemini-final-check-prompt1-p1.png`](../screenshots/05-testing/08-gemini-final-check-prompt1-p1.png): the prompt, Gemini's question, the usage limit, my "Continue where you left off.", and the reply
+  - [`05-testing/08-gemini-final-check-prompt2-p1.png`](../screenshots/05-testing/08-gemini-final-check-prompt2-p1.png): the rest of the reply, with what it did not check
+  - TODO: the planning chat's captures for this round, which come on Dec 4
 
 **Prompt**
 
@@ -2255,7 +2257,7 @@ Checks run on `main` (`5e8a37f`):
 
 **What worked**
 
-TODO: my own view.
+I did not write a view for each step. My overall view is in README section 5.
 
 - Caught before editing that `docs/reviews/06-gemini-final-review.md` already existed and had been triaged/fixed in PR #18 and PR #19, and asked Jeff instead of overwriting it.
 - Audited `README.md` and supporting docs on `5e8a37f`, confirming that PR #18 and PR #19 fixed all high-severity defects from Review 06 while catching new/remaining drift: `docs/security.md:3, 146` still says `Version 3`, `Nothing is implemented yet`, and `As of this version none has been changed`; `README.md` sections 3 and 6 omit Review 06, `final-app.mjs`, PR #18, PR #19, and entry 22; `README.md:145` still says `1 to 21`; `docs/plan.md:80, 89` and `docs/reviews/06-gemini-final-review.md:192, 194, 195` still contradict PR #19's changes; and `screenshots/05-testing/07-planning-chat-final-review-triage-p2.png` is a third unreplaced in-progress capture.
@@ -2263,10 +2265,12 @@ TODO: my own view.
 
 **What the AI got wrong**
 
-TODO: my own view.
+I did not write a view for each step. My overall view is in README section 5.
 
 - Nothing failed during the review run itself (a server restart paused the session mid-read, after which the run resumed cleanly from `5e8a37f`). Items not checked (live site/browser rendering of Carol's 262-character explanation, external URLs, most PNGs in `screenshots/`, `npm audit`, GitHub repo settings, README section 5, and executing `mt.mjs`/`final-app.mjs`) are listed at the end of [reviews/07-gemini-final-check.md](reviews/07-gemini-final-check.md).
 
+**Note, Sat Nov 28, 2026, from the fix round on review 07 ([entry 24](#24-fix-round-on-the-gemini-final-check)).** It was not a server restart. The screenshot [`05-testing/08-gemini-final-check-prompt1-p1.png`](../screenshots/05-testing/08-gemini-final-check-prompt1-p1.png) shows that Gemini hit its usage limit ("Individual quota reached" and "Usage limit reached. Retry after 8:50 PM"), and that I typed "Continue where you left off." to carry on.
+
 **What I changed**
 
-TODO: what changed after this review.
+I merged the review as it was and sent this fix round in [entry 24](#24-fix-round-on-the-gemini-final-check).
