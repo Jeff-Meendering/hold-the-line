@@ -19,7 +19,7 @@ export const customers: readonly Customer[] = [
       'Late seventies, coat still buttoned. Her hand shakes as she slides the slip across, and she checks the wall clock twice while you read it.',
     answers: {
       purpose: "A new furnace. Mine quit, and the man who's putting it in wants to be paid in cash.",
-      origin: 'It quit on Monday night. A friend from church gave me the name of a man who could come quickly.',
+      origin: 'My furnace quit on Monday night. A friend from church gave me the name of a man who could come quickly.',
       urgency: "Yes, before three. That's when the driver comes to the door for it, and I'm to have it ready in an envelope.",
       next: "I take it straight home. He's fitting the furnace this afternoon, and I pay him once the house is warm again.",
       told: "Nobody's told me what to say. I was asked to keep it to myself for now, and I gave my word.",
@@ -70,7 +70,7 @@ export const customers: readonly Customer[] = [
     ],
     sourceUrls: [
       'https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam',
-      'https://consumer.ftc.gov/consumer-alerts/2024/09/did-you-get-call-or-email-saying-you-missed-jury-duty-need-pay-its-scam',
+      'https://consumer.ftc.gov/consumer-alerts/2024/09/did-you-get-call-or-email-saying-you-missed-jury-duty-and-need-pay-its-scam',
       'https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams',
       'https://consumer.ftc.gov/consumer-alerts/2024/03/sure-ways-spot-scammer',
     ],
@@ -188,7 +188,7 @@ export const customers: readonly Customer[] = [
       told: 'No. Why would they?',
     },
     explanation:
-      'Curtis was buying a used truck from a private seller who wanted cash. He had seen it, had his mechanic check it, and was meeting the seller to pay and collect the title.',
+      'Curtis was buying a used truck from a private seller who wanted cash. He had seen it, had his mechanic check it, and was meeting the seller to pay for it.',
     lookAlike: { flag: 'RF-16', shownIn: 'next', explainedBy: 'purpose' },
   },
   {
