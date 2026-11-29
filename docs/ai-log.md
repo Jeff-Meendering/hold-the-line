@@ -2397,8 +2397,12 @@ Nothing found yet. The checks are listed above.
 - **Tool:** Claude Opus 5.5, in the repo, through T3 Code. The checks, their record, the blind playtest, and the screenshots are the planning chat's work (Claude Opus 5.5, with Claude Sonnet 5.5 subagents for the screenshots and a Claude Opus 5.5 subagent for the playtest). This AI made the fixes, ran `mt.mjs` on a local build, copied the files in, and wrote the docs.
 - **Screenshots**, in [`/screenshots`](../screenshots):
   - [`06-documentation/17-planning-chat-am-i-done-p1.png`](../screenshots/06-documentation/17-planning-chat-am-i-done-p1.png): Jeff's "So like, am I done now?", the planning chat's answer, "Okay, can you please playtest everything for me", and its checks while they ran
-  - TODO: the prompt
-  - TODO: the reply
+  - [`05-testing/10-planning-chat-checks-and-ai-playtest-p1.png`](../screenshots/05-testing/10-planning-chat-checks-and-ai-playtest-p1.png): "Okay, can you please playtest everything for me", the planning chat's checks as they finished, its results, the blind AI playtest, and why it could not do the playtest itself
+  - [`05-testing/10-planning-chat-checks-and-ai-playtest-p2.png`](../screenshots/05-testing/10-planning-chat-checks-and-ai-playtest-p2.png): Jeff's "have an ai playtest it instead", the planning chat's answer that the blind agent's day counts, and the start of the prompt for this round
+  - [`06-documentation/19-planning-chat-final-prompt-p1.png`](../screenshots/06-documentation/19-planning-chat-final-prompt-p1.png): the same answer and the prompt for this round in full
+  - [`06-documentation/19-planning-chat-final-prompt-p2.png`](../screenshots/06-documentation/19-planning-chat-final-prompt-p2.png): the end of the prompt, the decisions the planning chat made for Jeff, Opus's report pasted back, and the planning chat's own run of `mt.mjs` on the live site while it took the last screenshots
+  - [`06-documentation/18-opus-final-round-prompt1-p1.png`](../screenshots/06-documentation/18-opus-final-round-prompt1-p1.png): the prompt
+  - [`06-documentation/18-opus-final-round-prompt1-p2.png`](../screenshots/06-documentation/18-opus-final-round-prompt1-p2.png): the end of the prompt and the reply: the merge, the deploy, and the run of `mt.mjs` on the live site
 
 **Prompt**
 
@@ -2520,3 +2524,82 @@ I did not write a view for each step. My overall view is in README section 5.
 - The AI playtest's other two findings, the `told` question and Curtis's "What explains it", were not on the list and were not changed.
 - The fixes in this round have not been back to Gemini.
 - The merge, the deploy, and the run of `mt.mjs` on the live site come after this commit, so their result is not in this entry.
+
+## 26. Last screenshots and the live run
+
+- **Date:** Sun Nov 29, 2026
+- **Phase:** Documentation, and Testing
+- **Tool:** Claude Opus 5.5, in the repo, through T3 Code. The six screenshots and `results-9a4b1fe-live.json` are the planning chat's work. This AI copied them in and wrote the docs.
+- **Screenshots:** none of its own. This is the last step, so nothing comes after it to capture it and copy the capture in.
+
+**Prompt**
+
+> Last step: screenshots and one result. Pull main and branch from it. Fix only what's listed.
+>
+> 1. Copy these from ~/Desktop/hold-the-line-screenshots/ into screenshots/ with the same names. Look at each one, check each copy with cmp, and link them in entry 25:
+>    - 05-testing/10-planning-chat-checks-and-ai-playtest-p1.png and -p2.png
+>    - 06-documentation/18-opus-final-round-prompt1-p1.png and -p2.png
+>    - 06-documentation/19-planning-chat-final-prompt-p1.png and -p2.png
+> 2. Copy ~/Desktop/hold-the-line-screenshots/browser-checks/results-9a4b1fe-live.json into docs/reviews/05-browser-run/. In test-plan.md section 8, record that the planning chat ran mt.mjs on the live site at 9a4b1fe after the PR #22 deploy and got 23 of 23. Your own live run got the same result. Under the MT table, add one line saying the Result cells come from the 2e5a808 run and the same script also passed on 5c3c58d and 9a4b1fe.
+> 3. README section 4 says the scripted tests ran "three times". Reword it so it doesn't give a count: they were run by script on each final round's build, by the planning chat on the live site and by you on a local build. In section 6, the 05-browser-run row should mention the check record and the results files now in that folder.
+> 4. Add entry 26 for this step. Say it has no screenshot of its own because it's the last step.
+>
+> Run npm test and npm run build, open a PR, wait for the check, and merge it. Tell me the deploy result.
+
+**Result**
+
+Four commits on the branch `docs/last-screenshots`, from `origin/main` at `9a4b1fe`, plus the commit that adds this entry.
+
+- `7947c71`: the six screenshots, with their names unchanged (item 1). The AI looked at each one, and `cmp` found each copy byte for byte the same as its source.
+- `f41cebb`: `results-9a4b1fe-live.json` in [reviews/05-browser-run/](reviews/05-browser-run) (item 2). `cmp` found it the same as its source, and the same as `run-9a4b1fe-live/results.json` beside it. It has 23 results, all passed, on `index-B1mWITk4.js`.
+- `4c69ee8`: [test-plan.md](test-plan.md) version 11 (item 2). Two rows in section 8's table of `mt.mjs` runs, one for Opus's run and one for the planning chat's, both on the live site at `9a4b1fe` after the PR #22 deploy, run [46227909339](https://github.com/Jeff-Meendering/hold-the-line/actions/runs/46227909339). Under that table, the line on where the MT-1 to MT-23 Result cells come from.
+- `e9d1652`: [README.md](../README.md) (item 3). Section 4 gives no count of the scripted runs. Section 6's `05-browser-run/` row names the planning chat's record of its final checks and the results files of the later runs.
+- This log (items 1 and 4): the six screenshot links in entry 25, and this entry.
+
+`npm test`: 11 files, 165 tests, all passed. `npm run build`: passed, `index-B1mWITk4.js` 78.80 kB and `index-VDycIZ0y.css` 1.93 kB gzipped. The bundle has the same name as on `main`, because nothing in `src/` changed.
+
+**How each item was checked**
+
+| Item | What the record shows | Where |
+|---|---|---|
+| Opus's live run | 23 of 23 passed on `index-B1mWITk4.js`, at `https://jeff-meendering.github.io/hold-the-line/`. Its results file was written at 05:11:50 GMT, after the deploy run finished at 05:10:14 GMT. It is in the previous session's scratch folder, outside the repo | That `results.json`, read with `node`, and the session's command, which ran `mt.mjs` with the `chrome-headless-shell` under `~/.cache/ms-playwright/chromium_headless_shell-1255/` |
+| The planning chat's live run | 23 of 23 passed on `index-B1mWITk4.js`, on the live site. Its screenshots were written between 05:12 and 05:13 GMT | `results-9a4b1fe-live.json` read with `node`, and the file times in `run-9a4b1fe-live/` |
+| The deploy | Run 46227909339 on `9a4b1fe`, a push to `main`, concluded success | `gh run list --branch main` |
+| The 2e5a808 results and the other runs | `results-2e5a808.json`, `results-5c3c58d.json`, and the local results each have 23 of 23 passed | `node` |
+
+**Checked before committing (SEC-20)**
+
+The AI looked at the six screenshots itself. None shows a token, a password, an email address, or a notification. The four captures of the planning chat (10 and 19) show its stop button. Capture 18 shows a link to `results.json` in the scratch folder, by name only. The results file names only the public site.
+
+**What worked**
+
+I did not write a view for each step. My overall view is in README section 5.
+
+- Looking for the earlier live run's results file before recording it. The prompt says the run happened, and the file confirmed the bundle name, the count, and that it came after the deploy.
+
+**What the AI got wrong**
+
+I did not write a view for each step. My overall view is in README section 5.
+
+- Its first rewrite of the `05-browser-run/` row dropped "raw results" from the first run's files. It saw this in the diff and put it back before the commit.
+
+**Where it had to choose, or departed from the prompt**
+
+1. **"Under the MT table."** Section 6 has the manual cases in seven tables, one per run, and section 8 has the table of `mt.mjs` runs. The line went under section 8's table, since item 2 is about section 8, and it names "the Result cells for MT-1 to MT-23 in section 6" so it reads correctly there.
+2. **Opus's live run in section 8.** It has its own row. Its results were never copied into the repo, so the "Raw results" cell says so.
+3. **The README wording.** The prompt gives "by the planning chat on the live site and by you on a local build". Opus also ran the script on the live site after the last deploy, so the sentence says that too.
+4. **test-plan.md's version.** Each earlier change to test-plan.md raised its version and said what changed. This one does the same, as version 11.
+5. **Capture 19 p1** repeats most of capture 10 p2: the same answer and the same prompt, scrolled further. Both are linked, each with what it shows.
+
+**Not changed, because they were not on the list**
+
+- test-plan.md MT-27 and section 8 say the planning chat's screenshot check came before "the six screenshots copied in on Nov 29 for PR #22". The six in this step came after it too. This AI looked at them, and this entry says so, but MT-27 does not.
+- README section 3's row for the planning chat does not mention its run on `9a4b1fe`.
+- Entry 25's last "Not checked" line says the live run's result is not in that entry. It is in this one.
+
+**Not checked**
+
+- The README rendered on GitHub.
+- Firefox, Safari, a real phone, and the hand-run parts of MT-9, MT-12, MT-13, MT-19, and MT-23. Neither live run covers them.
+- This step has not been reviewed by Gemini or the planning chat.
+- The merge and the deploy come after this commit, so their result is not in this entry.
