@@ -213,7 +213,7 @@ The entry 1 prompt followed and is quoted in entry 1. The result is `docs/plan.m
   - [`02-requirements/01-planning-chat-fact-check-review-p1.png`](../screenshots/02-requirements/01-planning-chat-fact-check-review-p1.png)
   - [`02-requirements/01-planning-chat-fact-check-review-p2.png`](../screenshots/02-requirements/01-planning-chat-fact-check-review-p2.png)
   - [`02-requirements/02-fable-save-fact-check-p1.png`](../screenshots/02-requirements/02-fable-save-fact-check-p1.png)
-  - TODO: the ChatGPT conversation
+  - The ChatGPT conversation: Not captured. The ChatGPT conversation was not saved; the prompt is quoted above.
 
 **Prompt**
 
@@ -1011,7 +1011,7 @@ On the branch `docs/screenshot-fixes`, in its own pull request. The problems lis
   - [`04-implementation/12-fable-ten-customers-prompt1-p1.png`](../screenshots/04-implementation/12-fable-ten-customers-prompt1-p1.png): the prompt in the Fable thread and the reply
   - [`04-implementation/12-fable-ten-customers-prompt1-p2.png`](../screenshots/04-implementation/12-fable-ten-customers-prompt1-p2.png)
   - [`04-implementation/12-fable-ten-customers-prompt1-p3.png`](../screenshots/04-implementation/12-fable-ten-customers-prompt1-p3.png)
-  - TODO: the planning chat drafting the prompt
+  - The planning chat drafting the prompt: Not captured.
   - [`04-implementation/16-planning-chat-customers-review-p1.png`](../screenshots/04-implementation/16-planning-chat-customers-review-p1.png): the planning chat's review of PR #10, and its drafts of the ChatGPT and Gemini review prompts
   - [`04-implementation/16-planning-chat-customers-review-p2.png`](../screenshots/04-implementation/16-planning-chat-customers-review-p2.png): the end of the Gemini prompt, and the planning chat's own check of the scam customers' sources
 
@@ -1165,7 +1165,7 @@ The fix round in [entry 13](#13-fix-round-on-the-ten-customers), after the ChatG
   - [`04-implementation/19-planning-chat-fact-check-review-p1.png`](../screenshots/04-implementation/19-planning-chat-fact-check-review-p1.png): the same check, and the fix-round prompt that replaced the first one
   - [`04-implementation/20-planning-chat-customers-fix-review-p1.png`](../screenshots/04-implementation/20-planning-chat-customers-fix-review-p1.png): the planning chat's review of the fix round, and its drafts of the follow-up and of the prompt for entry 14
   - [`04-implementation/13-gemini-content-review-prompt1-p1.png`](../screenshots/04-implementation/13-gemini-content-review-prompt1-p1.png): the Gemini content review: the prompt and its reply
-  - TODO: the ChatGPT fact-check
+  - The ChatGPT fact-check: Not captured. The ChatGPT conversation was not saved as screenshots; its prompt and the pasted answer are in [review 02](reviews/02-chatgpt-scam-fact-check.md).
 
 **Prompt**
 
