@@ -213,7 +213,7 @@ The entry 1 prompt followed and is quoted in entry 1. The result is `docs/plan.m
   - [`02-requirements/01-planning-chat-fact-check-review-p1.png`](../screenshots/02-requirements/01-planning-chat-fact-check-review-p1.png)
   - [`02-requirements/01-planning-chat-fact-check-review-p2.png`](../screenshots/02-requirements/01-planning-chat-fact-check-review-p2.png)
   - [`02-requirements/02-fable-save-fact-check-p1.png`](../screenshots/02-requirements/02-fable-save-fact-check-p1.png)
-  - TODO: the ChatGPT conversation
+  - The ChatGPT conversation: Not captured. The ChatGPT conversation was not saved; the prompt is quoted above.
 
 **Prompt**
 
@@ -1011,7 +1011,7 @@ On the branch `docs/screenshot-fixes`, in its own pull request. The problems lis
   - [`04-implementation/12-fable-ten-customers-prompt1-p1.png`](../screenshots/04-implementation/12-fable-ten-customers-prompt1-p1.png): the prompt in the Fable thread and the reply
   - [`04-implementation/12-fable-ten-customers-prompt1-p2.png`](../screenshots/04-implementation/12-fable-ten-customers-prompt1-p2.png)
   - [`04-implementation/12-fable-ten-customers-prompt1-p3.png`](../screenshots/04-implementation/12-fable-ten-customers-prompt1-p3.png)
-  - TODO: the planning chat drafting the prompt
+  - The planning chat drafting the prompt: Not captured.
   - [`04-implementation/16-planning-chat-customers-review-p1.png`](../screenshots/04-implementation/16-planning-chat-customers-review-p1.png): the planning chat's review of PR #10, and its drafts of the ChatGPT and Gemini review prompts
   - [`04-implementation/16-planning-chat-customers-review-p2.png`](../screenshots/04-implementation/16-planning-chat-customers-review-p2.png): the end of the Gemini prompt, and the planning chat's own check of the scam customers' sources
 
@@ -1165,7 +1165,7 @@ The fix round in [entry 13](#13-fix-round-on-the-ten-customers), after the ChatG
   - [`04-implementation/19-planning-chat-fact-check-review-p1.png`](../screenshots/04-implementation/19-planning-chat-fact-check-review-p1.png): the same check, and the fix-round prompt that replaced the first one
   - [`04-implementation/20-planning-chat-customers-fix-review-p1.png`](../screenshots/04-implementation/20-planning-chat-customers-fix-review-p1.png): the planning chat's review of the fix round, and its drafts of the follow-up and of the prompt for entry 14
   - [`04-implementation/13-gemini-content-review-prompt1-p1.png`](../screenshots/04-implementation/13-gemini-content-review-prompt1-p1.png): the Gemini content review: the prompt and its reply
-  - TODO: the ChatGPT fact-check
+  - The ChatGPT fact-check: Not captured. The ChatGPT conversation was not saved as screenshots; its prompt and the pasted answer are in [review 02](reviews/02-chatgpt-scam-fact-check.md).
 
 **Prompt**
 
@@ -2601,5 +2601,61 @@ I did not write a view for each step. My overall view is in README section 5.
 
 - The README rendered on GitHub.
 - Firefox, Safari, a real phone, and the hand-run parts of MT-9, MT-12, MT-13, MT-19, and MT-23. Neither live run covers them.
+- This step has not been reviewed by Gemini or the planning chat.
+- The merge and the deploy come after this commit, so their result is not in this entry.
+
+---
+
+## 27. The last screenshot TODOs
+
+- **Date:** Sun Nov 29, 2026
+- **Phase:** Documentation
+- **Tool:** Claude Opus 5.5, in the repo, through T3 Code.
+- **Screenshots:** none of its own. Nothing comes after this step to capture it.
+
+**Prompt**
+
+> Pull main and branch from it. In the AI log, replace the three remaining screenshot TODOs (entries 4, 12 and 13) with "Not captured." For entries 4 and 13, add "The ChatGPT conversation was not saved; the prompt is quoted above." Add one line to README section 4's failures saying the two ChatGPT conversations were not screenshotted. Add entry 27. Run npm test and npm run build, open a PR, wait for the check, merge it, and tell me the deploy result.
+
+**Result**
+
+One commit on the branch `docs/close-screenshot-todos`, from `origin/main` at `36e0114`, plus the commit that adds this entry.
+
+- `016f99e`: this log and [README.md](../README.md).
+  - Entry 4: "The ChatGPT conversation: Not captured. The ChatGPT conversation was not saved; the prompt is quoted above."
+  - Entry 12: "The planning chat drafting the prompt: Not captured."
+  - Entry 13: "The ChatGPT fact-check: Not captured. The ChatGPT conversation was not saved as screenshots; its prompt and the pasted answer are in review 02", with a link to [review 02](reviews/02-chatgpt-scam-fact-check.md). This is Jeff's wording from the question below, not the prompt's.
+  - README section 4, under "My own mistakes, which the AI followed": "I did not screenshot the two ChatGPT conversations, the gift-card check and the scenario fact-check", with links to entries 4 and 13.
+
+No screenshot TODO is left in this log.
+
+`npm test`: 11 files, 165 tests, all passed. `npm run build`: passed, `index-B1mWITk4.js` 78.80 kB and `index-VDycIZ0y.css` 1.93 kB gzipped, the same bundle as on `main`, because nothing in `src/` changed.
+
+**What worked**
+
+I did not write a view for each step. My overall view is in README section 5.
+
+- Reading entry 13 before pasting the sentence. Its quoted prompt is the one sent to Fable, not to ChatGPT, so "the prompt is quoted above" would have been false there.
+
+**What the AI got wrong**
+
+I did not write a view for each step. My overall view is in README section 5.
+
+- Nothing found so far. This step has not been reviewed.
+
+**Where it had to choose, or departed from the prompt**
+
+1. **Entry 13's sentence.** The prompt's sentence does not fit entry 13. Its prompt section quotes the Fable fix-round prompt, and the ChatGPT prompt and its answer, pasted as text, are in review 02. The AI asked Jeff, and Jeff chose the line that points to review 02. Entry 4 does quote the ChatGPT prompt, so it has the sentence as given.
+2. **Keeping each TODO's label.** "Not captured." keeps the label of the TODO it replaces, the way entry 22's line reads ("The planning chat's work on this round: Not captured.").
+3. **Where the README line went.** Section 4's "Where the AI failed or misled" has groups. The missing screenshots were Jeff's to take, so the line is under "My own mistakes, which the AI followed".
+
+**Not changed, because they were not on the list**
+
+- README section 4's "Known limitations" already says the ChatGPT conversations were not captured as screenshots. It now says much the same as the new line.
+- Entry 26 says it is the last step. This entry comes after it.
+
+**Not checked**
+
+- The README rendered on GitHub.
 - This step has not been reviewed by Gemini or the planning chat.
 - The merge and the deploy come after this commit, so their result is not in this entry.

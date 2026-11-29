@@ -141,6 +141,7 @@ Claude Opus 5.5 wrote this section from the AI log, at my request. I read it, bu
 
 - I sent the prompt that saved the first fact-check into the repo with its placeholders still in it. The prompt I sent to ChatGPT had none. That is why Fable did not have ChatGPT's sources and marked coaching as undocumented ([entry 5](docs/ai-log.md#5-requirements)).
 - My scaffold prompt said Node was not installed when it was ([entry 9](docs/ai-log.md#9-scaffold-the-app-and-the-workflow)).
+- I did not screenshot the two ChatGPT conversations, the gift-card check and the scenario fact-check ([entry 4](docs/ai-log.md#4-gift-card-fact-check), [entry 13](docs/ai-log.md#13-fix-round-on-the-ten-customers)).
 
 ### Tradeoffs and challenges
 
