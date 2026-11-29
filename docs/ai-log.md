@@ -2206,3 +2206,65 @@ I did not write a view for each step. My overall view is in README section 5.
 - The README rendered on GitHub. A script checked that every relative link in the files this entry changed points to a file that exists and that every `#` link matches a heading.
 - `final-app.mjs` was not run. Whether it makes the 12 images in `07-final-app` is as the planning chat says.
 - The merge and the deploy come after this commit, so their result is not in this entry.
+
+---
+
+## 23. Gemini final check (after PR #18 and PR #19)
+
+- **Date:** Sat Nov 28, 2026
+- **Phase:** Testing and Documentation (independent follow-up review)
+- **Tool:** Gemini 4 Neon, in the repo, through T3 Code
+- **Screenshots**, in [`/screenshots`](../screenshots):
+  - TODO: the prompt
+  - TODO: the reply
+
+**Prompt**
+
+> This is my final project for an AI-assisted software engineering class (docs/assignment.md). You reviewed the customers (docs/reviews/03-gemini-content-review.md) and the code (docs/reviews/04-gemini-code-review.md) earlier. Claude Opus has since written the README and the fixes, and a Claude planning chat reviewed them, so nothing in the last round has had a check from a different model. Pull main.
+>
+> Do three things:
+>
+> 1. README.md: check every claim in sections 1 to 4 and 6 against the repo. Follow each link and say whether what it points to actually supports the sentence. Flag anything overstated, unsupported, out of date, or contradicted by another file. Also say whether section 4 leaves out an important failure or success that the AI log or the reviews show. Section 5 is my own opinion, so don't judge it.
+> 2. Your review 04: for each finding marked fixed in its Triage section, check the code and tests on main and say whether it is really fixed. Break the rule yourself and run npm test to show the new test fails, then undo it. For the findings not fixed, say whether the reason given in the triage holds up.
+> 3. src/data/customers.ts: say whether the rewrites since your review 03 fixed what you found and made anything new. Carol's (c03) explanation changed today.
+>
+> Don't change any code or docs. Write your findings to docs/reviews/06-gemini-final-review.md, worst first, each with the file and line and why it matters. Say what you didn't check. Add the AI log entry, put it on a branch, open a PR and don't merge it.
+
+**Clarification before running**
+
+After pulling `main` (`5e8a37f`), `docs/reviews/06-gemini-final-review.md` already existed from entry 20 (PR #17), with PR #18 (entry 21) and PR #19 (entry 22) already merged on top of it. Gemini asked how to proceed, and Jeff chose:
+
+> (Recommended) Run a new follow-up review of current main (5e8a37f) as docs/reviews/07-gemini-final-check.md + AI log entry 23 on a new branch and PR
+
+**Result**
+
+Two commits on the branch `review/gemini-final-check` (branched from `origin/main` at `5e8a37f`), and an open pull request into `main`, not merged. No code or existing doc files were changed.
+
+- `9609003`: [reviews/07-gemini-final-check.md](reviews/07-gemini-final-check.md) — 7 findings ordered worst first (3 medium, 4 low; zero high-severity defects), verifying PR #18 and PR #19's fixes to Review 06, a section-by-section README link/claim table, a Review 04 triage and mutation-test verification table (28 breaks run against `npm test`, plus renaming `src/data/` against `src/rules.test.ts` and confirming the `DebriefScreen.tsx:89` component-test caveat), a 12-row re-check of `src/data/customers.ts` including PR #13's Darius/Ana edits and PR #16's Carol edit, and a list of what was not checked.
+- This commit: adds AI log entry 23.
+
+Checks run on `main` (`5e8a37f`):
+
+- Scripted verification of all 159 links in `README.md` (155 relative links/anchors, 4 external URLs) and all 455 relative links/anchors across all 16 Markdown files in the repo (0 broken paths or anchors), plus visual inspection of 8 PNGs in `screenshots/`.
+- 28 deliberate rule breaks across `src/game/validate.ts`, `src/ui/bestScore.ts`, `src/rules.test.ts` targets (`Slip.tsx`, `CustomerScreen.tsx`, timers/clocks in `draw.ts`), `src/game/draw.ts`, `src/game/scoring.ts`, and `src/game/asking.ts` run against `npm test`, plus renaming `src/data/` against `src/rules.test.ts` — all 29 caught and undone cleanly. Also verified that breaking `DebriefScreen.tsx:89` (`setSaved(true)`) survives `npm test` (D16) and restored it.
+- Programmatic check of `src/data/customers.ts` explanation lengths/sentences and fixed-question shortcut subsets across all three transaction types.
+- `npm test`: 11 files, 165 tests, all passed.
+- `npm run build`: passed (`dist/assets/index-CWCMuv-8.js` 78.80 kB gzipped + `dist/assets/index-VDycIZ0y.css` 1.93 kB gzipped = 80.73 kB gzipped).
+
+**What worked**
+
+TODO: my own view.
+
+- Caught before editing that `docs/reviews/06-gemini-final-review.md` already existed and had been triaged/fixed in PR #18 and PR #19, and asked Jeff instead of overwriting it.
+- Audited `README.md` and supporting docs on `5e8a37f`, confirming that PR #18 and PR #19 fixed all high-severity defects from Review 06 while catching new/remaining drift: `docs/security.md:3, 146` still says `Version 3`, `Nothing is implemented yet`, and `As of this version none has been changed`; `README.md` sections 3 and 6 omit Review 06, `final-app.mjs`, PR #18, PR #19, and entry 22; `README.md:145` still says `1 to 21`; `docs/plan.md:80, 89` and `docs/reviews/06-gemini-final-review.md:192, 194, 195` still contradict PR #19's changes; and `screenshots/05-testing/07-planning-chat-final-review-triage-p2.png` is a third unreplaced in-progress capture.
+- Independently re-verified all 29 deliberate code/file breaks on `main` (`5e8a37f`) and confirmed `src/data/customers.ts` is unchanged and clean since PR #16.
+
+**What the AI got wrong**
+
+TODO: my own view.
+
+- Nothing failed during the review run itself (a server restart paused the session mid-read, after which the run resumed cleanly from `5e8a37f`). Items not checked (live site/browser rendering of Carol's 262-character explanation, external URLs, most PNGs in `screenshots/`, `npm audit`, GitHub repo settings, README section 5, and executing `mt.mjs`/`final-app.mjs`) are listed at the end of [reviews/07-gemini-final-check.md](reviews/07-gemini-final-check.md).
+
+**What I changed**
+
+TODO: what changed after this review.
