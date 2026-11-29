@@ -31,6 +31,8 @@ The planning-partner chat fetched the cited pages and checked the quotes against
 - Store gift cards, gold, and crypto ATMs are reasons behind cash withdrawals, not transactions, since that is what the FTC and FBI document.
 - The cashier's-check fallback is dropped, because the sources did not support it.
 
+**Note, Sat Nov 28, 2026, from the fix round on review 07 ([ai-log.md](../ai-log.md), entry 24).** The two FBI sources, FBI Albuquerque and the IC3 image, are still marked not verified in the triage above, so the second point should not rest on them. The FTC pages in [requirements.md section 7](../requirements.md#7-red-flags) back the decision: store gift cards (RF-11's note), crypto ATMs (RF-15), and gold (RF-16).
+
 ## Prompt
 
 > I'm making a small educational browser game where the player is a bank teller who has to spot customers who are being scammed. I need the transactions to be realistic for a US bank teller window.

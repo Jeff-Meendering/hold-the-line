@@ -737,6 +737,8 @@ Unchanged, and matching SEC-19: the default workflow token is read-only, and sec
 This part is the record of what the AI did. I did not write a view for each step. My overall view is in README section 5.
 
 - It checked Node before following the install instructions, found it already installed, and verified that install against the official checksum instead of installing a second copy.
+
+  **Note, Sat Nov 28, 2026, from the fix round on review 07 ([entry 24](#24-fix-round-on-the-gemini-final-check)).** It would have been a third copy. The follow-up below told the AI there were already two, and it corrected the Node bullet in the Result above to say so.
 - It looked up every version and SHA rather than copying the documents, and its final `git ls-remote` check compares each pinned SHA in the workflow with its tag.
 - It kept to eight packages even though Vite's template wants `@types/node`. The rules test reads files through Vite instead of Node's `fs`, so `tsc -b` passes without Node's types.
 - It tested the CSP in a real browser and not just by reading the HTML. It served the build with `vite preview` and loaded it with the Chromium-based browser already on this machine, headless and with a throwaway profile. React rendered the title and no CSP violation was logged. It then loaded a scratch page with an inline script twice: the script was blocked with the policy and ran without it.

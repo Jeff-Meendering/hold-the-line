@@ -198,3 +198,11 @@ The planning chat accepted every finding except three parts: the per-customer "a
 | 9 | Wording notes on Carol, Ana, and Darius | Accepted in part | No change to `customers.ts`. The notes on Carol and Darius needed none. Ana's softer `origin` answer was skipped | The prompt gives no reason for Ana |
 
 The fixes have not been back to Gemini.
+
+**Note, Sat Nov 28, 2026, from the fix round on review 07 ([ai-log.md](../ai-log.md), entry 24).** Most of the items that rows 3, 5, and 6 call unchanged were changed later, in PR #19 ([ai-log.md](../ai-log.md), entry 22). Each was checked on `main` before this note was written:
+
+- Row 3: the Result cells for MT-26 and MT-27 in test-plan.md section 6 are filled in, and "Empty until the tests are run" is gone from the header and from section 8.
+- Row 5: item 5, Darius, has a dated note under entry 16's list. Item 6: the README says Opus avoided a third copy of Node, and that it looked up the SHAs again because the prompt asked it to. Item 7, "not into the text" and "each with its reason", was not changed in PR #19. It was reworded in entry 24.
+- Row 6: the README's planning chat row says it reviewed the other tools' work "at most steps", and plan.md section 2 says the FTC pages back the reasons behind cash withdrawals and the FBI sources are not verified. Review 01's Decision was not changed in PR #19. It has a dated note from entry 24.
+
+The fixes went back to Gemini in [review 07](07-gemini-final-check.md).
