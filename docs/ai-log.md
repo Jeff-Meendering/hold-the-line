@@ -737,6 +737,8 @@ Unchanged, and matching SEC-19: the default workflow token is read-only, and sec
 This part is the record of what the AI did. I did not write a view for each step. My overall view is in README section 5.
 
 - It checked Node before following the install instructions, found it already installed, and verified that install against the official checksum instead of installing a second copy.
+
+  **Note, Sat Nov 28, 2026, from the fix round on review 07 ([entry 24](#24-fix-round-on-the-gemini-final-check)).** It would have been a third copy. The follow-up below told the AI there were already two, and it corrected the Node bullet in the Result above to say so.
 - It looked up every version and SHA rather than copying the documents, and its final `git ls-remote` check compares each pinned SHA in the workflow with its tag.
 - It kept to eight packages even though Vite's template wants `@types/node`. The rules test reads files through Vite instead of Node's `fs`, so `tsc -b` passes without Node's types.
 - It tested the CSP in a real browser and not just by reading the HTML. It served the build with `vite preview` and loaded it with the Chromium-based browser already on this machine, headless and with a throwaway profile. React rendered the title and no CSP violation was logged. It then loaded a scratch page with an inline script twice: the script was blocked with the policy and ran without it.
@@ -2001,7 +2003,7 @@ Checks run on `main` (`6824997`):
 
 **What worked**
 
-TODO: my own view.
+I did not write a view for each step. My overall view is in README section 5.
 
 - Audited `README.md` sections 1–4 and 6 against the supporting docs, git merge history, and screenshots, finding concrete factual errors that the same-model review of PR #15 missed (such as `README.md:144` falsely claiming the rewritten customers never went back to Gemini, `README.md:86` contradicting `README.md:84` on `data.test.ts` and the customer fix round, `README.md:88` overclaiming that every ChatGPT quote was checked, stale PR #16 items in section 4, and misclassified PRs/entries in section 6's SDLC table).
 - Confirmed all 6 fixed code/test findings from Review 04 hold up on `main` by running 26 deliberate rule breaks against `npm test` and restoring every file cleanly.
@@ -2009,7 +2011,7 @@ TODO: my own view.
 
 **What the AI got wrong**
 
-TODO: my own view.
+I did not write a view for each step. My overall view is in README section 5.
 
 - During one read-only edge-case check of the URL regex in `validate.ts`, the AI accidentally prefixed the command with `npx vite-node --help` (which hung in the background because `vite-node` is not installed). It killed the background task immediately without installing anything and ran plain `node -e` instead.
 - Items not checked (browser rendering of Carol's 262-character explanation, live site and external URLs, most PNGs in `screenshots/`, `npm audit`, GitHub repo settings, README section 5, and executing `mt.mjs`) are listed at the end of [reviews/06-gemini-final-review.md](reviews/06-gemini-final-review.md).
@@ -2113,8 +2115,9 @@ Nothing found yet. The checks are listed below.
 - **Phase:** Documentation
 - **Tool:** Claude Opus 5.5, in the repo, through T3 Code. The screenshots and `final-app.mjs` are the planning chat's work. This AI copied them in and wrote the links.
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`06-documentation/12-opus-last-cleanup-prompt1-p1.png`](../screenshots/06-documentation/12-opus-last-cleanup-prompt1-p1.png): the prompt and the reply, with the merge of PR #19 and the deploy
+  - [`06-documentation/12-opus-last-cleanup-prompt1-p2.png`](../screenshots/06-documentation/12-opus-last-cleanup-prompt1-p2.png): the rest of the reply: the TODOs still left, what was false and not fixed, and what was not checked
+  - TODO: the planning chat's captures for this round, which come on Dec 4
 
 **Prompt**
 
@@ -2215,8 +2218,9 @@ I did not write a view for each step. My overall view is in README section 5.
 - **Phase:** Testing and Documentation (independent follow-up review)
 - **Tool:** Gemini 4 Neon, in the repo, through T3 Code
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
+  - [`05-testing/08-gemini-final-check-prompt1-p1.png`](../screenshots/05-testing/08-gemini-final-check-prompt1-p1.png): the prompt, Gemini's question, the usage limit, my "Continue where you left off.", and the reply
+  - [`05-testing/08-gemini-final-check-prompt2-p1.png`](../screenshots/05-testing/08-gemini-final-check-prompt2-p1.png): the rest of the reply, with what it did not check
+  - TODO: the planning chat's captures for this round, which come on Dec 4
 
 **Prompt**
 
@@ -2253,7 +2257,7 @@ Checks run on `main` (`5e8a37f`):
 
 **What worked**
 
-TODO: my own view.
+I did not write a view for each step. My overall view is in README section 5.
 
 - Caught before editing that `docs/reviews/06-gemini-final-review.md` already existed and had been triaged/fixed in PR #18 and PR #19, and asked Jeff instead of overwriting it.
 - Audited `README.md` and supporting docs on `5e8a37f`, confirming that PR #18 and PR #19 fixed all high-severity defects from Review 06 while catching new/remaining drift: `docs/security.md:3, 146` still says `Version 3`, `Nothing is implemented yet`, and `As of this version none has been changed`; `README.md` sections 3 and 6 omit Review 06, `final-app.mjs`, PR #18, PR #19, and entry 22; `README.md:145` still says `1 to 21`; `docs/plan.md:80, 89` and `docs/reviews/06-gemini-final-review.md:192, 194, 195` still contradict PR #19's changes; and `screenshots/05-testing/07-planning-chat-final-review-triage-p2.png` is a third unreplaced in-progress capture.
@@ -2261,10 +2265,123 @@ TODO: my own view.
 
 **What the AI got wrong**
 
-TODO: my own view.
+I did not write a view for each step. My overall view is in README section 5.
 
 - Nothing failed during the review run itself (a server restart paused the session mid-read, after which the run resumed cleanly from `5e8a37f`). Items not checked (live site/browser rendering of Carol's 262-character explanation, external URLs, most PNGs in `screenshots/`, `npm audit`, GitHub repo settings, README section 5, and executing `mt.mjs`/`final-app.mjs`) are listed at the end of [reviews/07-gemini-final-check.md](reviews/07-gemini-final-check.md).
 
+**Note, Sat Nov 28, 2026, from the fix round on review 07 ([entry 24](#24-fix-round-on-the-gemini-final-check)).** It was not a server restart. The screenshot [`05-testing/08-gemini-final-check-prompt1-p1.png`](../screenshots/05-testing/08-gemini-final-check-prompt1-p1.png) shows that Gemini hit its usage limit ("Individual quota reached" and "Usage limit reached. Retry after 8:50 PM"), and that I typed "Continue where you left off." to carry on.
+
 **What I changed**
 
-TODO: what changed after this review.
+I merged the review as it was and sent this fix round in [entry 24](#24-fix-round-on-the-gemini-final-check).
+
+---
+
+## 24. Fix round on the Gemini final check
+
+- **Date:** Sat Nov 28, 2026
+- **Phase:** Documentation, applying the final check from Testing
+- **Tool:** Claude Opus 5.5, in the repo, through T3 Code. The four screenshots are the planning chat's work. This AI copied them in and wrote the links.
+- **Screenshots**, in [`/screenshots`](../screenshots):
+  - TODO: the prompt
+  - TODO: the reply
+  - TODO: the planning chat's captures for this round, which come on Dec 4
+
+**Prompt**
+
+> Last fix round, on Gemini's review 07 (PR #20). After this the docs are frozen until I record the Dec 4 results.
+>
+> First merge PR #20 as it is. Then switch to main, pull, and branch from it. Fix only what's listed. If something on the list turns out to be wrong when you check it, don't change it. Tell me instead.
+>
+> 1. README section 3.
+>    - Gemini's row: add reviews 06 and 07.
+>    - Planning chat's row: change "both Gemini reviews" to Gemini's reviews 03, 04, 06 and 07. Add that it ran npm audit, read the repo settings with gh api, and played one day on the live site (test-plan.md section 8). Add entries 19 and 22 where it lists the entries in which Opus copied its files in.
+> 2. README section 6.
+>    - Documents table: add rows for review 06 and review 07. Also say the 05-browser-run folder has final-app.mjs, the script for the 12 final-app screenshots.
+>    - SDLC table: Testing gets review 07, entry 23 and PR #20. Documentation gets entry 22, PRs #18 and #19, and this round's entry and PR. Open the PR first, then push the number.
+> 3. README section 4.
+>    - "Every entry in the log, 1 to 21, is dated Nov 27 or 28": say every entry before the Dec 4 checks is dated Nov 27 or 28, so it stays true when entries are added.
+>    - The same-model note: add that PRs #18 and #19 were written by Opus and checked only by the planning chat, also on Opus, until Gemini's review 07.
+>    - "not into the text" (entries 5 and 6) and "Numbered fix lists, each with its reason" (entries 3 and 13): check them against those entries and reword them to what the entries show. Gemini has flagged these twice.
+>    - Under the planning chat's own failures, add two lines. First: in review 02 it wrote that 19 quotes were checked and 17 were exact, when its own table had about 27, and Gemini caught it in review 06. Second: some prompt screenshots end while the planning chat's reply was still being written. Name the files Gemini lists in review 07 finding 4.
+> 4. security.md.
+>    - The version line says Version 3 but describes version 4. Make it Version 5, Nov 28, and say what this version changes.
+>    - Remove "Nothing is implemented yet" and the sentence about a Gemini code review on Dec 4 and the doc being brought in line on Dec 5. The code review was Nov 28 (review 04).
+>    - Under D27, "As of this version none has been changed" and "Neither of the approved settings has been tried against this workflow" are out of date. Say what test-plan.md section 8 records: the settings matched SEC-19 on Nov 28, read by the planning chat. Also say that every PR since has gone through them and deployed. Don't say who changed the settings or when unless a file says so.
+> 5. plan.md lines 80 and 89: "reviews what all the other tools produce" and "every other tool" should match the README's planning chat row: it reviewed the other tools' work at most steps. Bump the version.
+> 6. Add dated notes. Don't rewrite the old text.
+>    - Review 06's triage: the items marked "unchanged" in rows 3, 5 and 6 were fixed in PR #19 (entry 22). Check each one before you say so.
+>    - Review 01, under the Decision: the FBI sources are still not verified. The FTC pages in requirements.md section 7 back the decision.
+>    - Entry 9's "second copy" of Node: it was a third, see the correction below it.
+> 7. AI log.
+>    - Entries 20 and 23: replace "TODO: my own view" with "I did not write a view for each step. My overall view is in README section 5."
+>    - Entry 23's "What I changed": I merged the review and sent this fix round. Link entry 24.
+>    - Entry 23 says "a server restart paused the session". The screenshot shows Gemini hit its usage limit and I typed "Continue where you left off." Correct it with a dated note.
+>    - Copy these four files from ~/Desktop/hold-the-line-screenshots/ into screenshots/ with the same names: 06-documentation/12-opus-last-cleanup-prompt1-p1.png and -p2.png, and 05-testing/08-gemini-final-check-prompt1-p1.png and 08-gemini-final-check-prompt2-p1.png. Look at each one, check each copy with cmp, and link them in entries 22 and 23 in place of the screenshot TODOs. The planning chat's captures for these rounds come on Dec 4, so leave a TODO for those.
+>    - Add entry 24 for this round.
+> 8. Add a Triage section to review 07 like the one in review 06, with these decisions:
+>    - Findings 1 to 3: accepted, fixed in this round.
+>    - Finding 4: accepted in part. The review 02 miscount and the mid-reply screenshots were added. The other failures and the successes were not, because section 4 is long enough (same reason as review 06).
+>    - Finding 5: not changed. It's low and the docs are frozen.
+>    - Findings 6 and 7: nothing to fix. Carol's explanation gets checked in the browser on Dec 4.
+>
+> Run npm test and npm run build, open a PR, wait for the check, then merge it. Tell me the deploy result, anything you didn't change and why, and every count or "1 to N" you find that will go stale when the Dec 4 entry is added.
+
+**Result**
+
+PR #20 was merged into `main` as it was, with a merge commit (`ee07505`), after its check passed. Then seven commits on the branch `docs/review-07-fixes`, from `origin/main` at `ee07505`, plus the commit that adds this entry (`83179f9`) and the one that adds this round's PR number, #21, to the README's SDLC table, review 07's triage, and this entry.
+
+- `bd1d837`: the four screenshots, with their names unchanged. The AI looked at each one, and `cmp` found each copy byte for byte the same as its source (item 7).
+- `8b5a968`: [README.md](../README.md) (items 1 to 3). Section 3: Gemini's row has reviews 06 and 07. The planning chat's row says it triaged Gemini's reviews 03, 04, 06, and 07, ran `npm audit`, read the settings with `gh api`, and played one day on the live site, linking test-plan.md section 8, and lists entries 19 and 22 where Opus copied its files in. Section 4: the dates sentence, the same-model note, the two prompting bullets, and two lines under the planning chat's own failures. Section 6: rows for reviews 06 and 07, `final-app.mjs` in the `05-browser-run/` row, and the Testing and Documentation rows.
+- `c2ba757`: [security.md](security.md) version 5 (item 4). The version line says version 5 and what it changes. The two stale sentences are gone. D27's Why cell and the line under the table say what test-plan.md section 8 records.
+- `0937cd2`: [plan.md](plan.md) version 14 (item 5). The planning chat's row and the first coordination rule say it reviews the other tools' work at most steps.
+- `a8fc0e7`: dated notes under [review 01](reviews/01-gift-card-check.md)'s Decision, under [review 06](reviews/06-gemini-final-review.md)'s triage, and under entry 9's Node bullet in "What worked" (item 6).
+- `2e08d83`: the Triage section in [review 07](reviews/07-gemini-final-check.md) (item 8).
+- `9abdf79`: this log (item 7). The four "TODO: my own view" lines in entries 20 and 23. Screenshot links in entries 22 and 23, each with a TODO for the planning chat's captures. Entry 23's "What I changed", and a dated note under its "What the AI got wrong" on the usage limit.
+
+`npm test`: 11 files, 165 tests, all passed. `npm run build`: passed, `index-CWCMuv-8.js` 78.80 kB and `index-VDycIZ0y.css` 1.93 kB gzipped, the same bundle as before, because nothing in `src/` changed.
+
+**How each item was checked against the record**
+
+| Item | What the record shows | Where |
+|---|---|---|
+| "Not into the text" | The decisions were tagged in the text, [D1] to [D10], and collected at the end with a reason each. Entry 6's list is D14 to D17, each with a recommendation and a reason | Entry 5, What worked; entry 6, What worked |
+| "Each with its reason" | Entry 3's prompt is a numbered list of seven changes. Change 7 has no reason. Entry 13's prompt is a bulleted list keyed to Gemini's finding numbers, mostly without reasons. The reasons for findings 4 and 9 came in the follow-up. The prompt asked for the old and new text of every changed answer, and the entry has that table | Entry 3, Prompt; entry 13, Prompt, Old and new text, and What I changed |
+| The review 02 miscount | The dated note quotes the old line, "19 quotes were checked: 17 are exact, 2 are not real". The table gives some counts only as "All quotes exact", so its total cannot be read exactly, which fits "about 27" | [review 02](reviews/02-chatgpt-scam-fact-check.md), Source check |
+| The mid-reply screenshots | Each of the three files ends with the planning chat still working: "Working for …" and the stop button | The three files, looked at in this round |
+| The settings | The settings half of MT-27 matched SEC-19 on Nov 28, read by the planning chat with `gh api` | [test-plan.md](test-plan.md) section 8 |
+| Every PR since deployed | The settings read went into test-plan.md in `6e174c8`, before PR #16 was merged. The runs on `main` for the merges of PRs #16 to #20 (46197395928, 46200470081, 46201014059, 46202314822, 46219535801) each passed build and deploy. `gh api` lists the ruleset on `main` as active | `gh run view`, `gh api …/rulesets` |
+| Review 06's "unchanged" items | Row 3: the MT-26 and MT-27 Result cells are filled, and "Empty until the tests are run" is gone. Row 5: Darius has a dated note in entry 16, and the README's Node bullet says a third copy and that the prompt asked for the SHA lookup. Row 6: the README row says "at most steps", and plan.md section 2 says the FTC pages and that the FBI sources are not verified | test-plan.md, entry 16, README, plan.md |
+| Entry 9's Node | The Result bullet says "instead of installing a third copy". `git log -S` shows that phrase came in with the follow-up commit `0172570` | Entry 9 |
+| The usage limit | "Individual quota reached", "Usage limit reached. Retry after 8:50 PM", then "Continue where you left off." | `05-testing/08-gemini-final-check-prompt1-p1.png` |
+
+**Checked before committing (SEC-20)**
+
+The AI looked at the four new screenshots itself. None shows a token, an email address, a password, or a notification. They show the PR #19 and PR #20 links, which are public.
+
+**What worked**
+
+I did not write a view for each step. My overall view is in README section 5.
+
+- Checking each item against the file before writing the note. Two items on the list were not fully right (below).
+
+**What the AI got wrong**
+
+Nothing found yet. The checks are listed above.
+
+**Where it had to choose, or departed from the prompt**
+
+1. **Review 06's "unchanged" items were not all fixed in PR #19.** Row 5's item 7, "not into the text" and "each with its reason", was not changed in PR #19. Row 6's review 01 Decision was not changed either. Entry 22 lists both as false and not fixed. The note says which items PR #19 changed and that these two were dealt with in this round.
+2. **Entry 9's "correction below it".** The bullet that says "third copy" is in entry 9's Result, above "What worked". The follow-up below "What worked" is what led to it. The note says both.
+3. **The README's prompting bullets.** "Numbered fix lists, each with its reason" became "Fix lists the AI could work through item by item", because entry 13's list was not numbered and mostly gave no reasons. The decisions bullet says the decisions were tagged in the text as well as collected at the end.
+4. **The same-model note.** The prompt's sentence was added as it was. Nothing in the repo shows the planning chat checking PR #18 or PR #19, and nothing shows it did not.
+5. **Review 07's triage, finding 4's reason.** The prompt gives the reason in brackets, "(same reason as review 06)". The triage quotes it with the brackets.
+6. **The planning chat's triage of review 07.** The README now says the planning chat triaged review 07. The only record of that is this prompt, which gives the decisions without saying where they came from. The triage section says they reached the repo as my prompt.
+7. **security.md's D27.** The prompt says not to say who changed the settings or when unless a file says so. Entry 9 and README section 3 say Opus changed the settings named in the scaffold prompt, but security.md does not repeat that. It says only what test-plan.md section 8 records and what the runs show.
+8. **Version lines.** security.md is version 5 and plan.md version 14, each with a sentence saying what changed, as the earlier versions do.
+
+**Not checked**
+
+- The README rendered on GitHub. A script checked that every relative link in the files this entry changed points to a file that exists, and that every `#` link matches a heading.
+- The fixes in this round have not been back to Gemini.
+- The merge and the deploy come after this commit, so their result is not in this entry.

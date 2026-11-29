@@ -156,3 +156,21 @@ Zero lines in `src/data/` changed after PR #16 (`159f9de`). All 10 explanations 
 - **`npm audit` and GitHub repository settings (MT-26 / MT-27 / SEC-3 / SEC-19):** I did not run `npm audit` or query GitHub repository settings via `gh api`.
 - **README section 5:** Left unjudged as Jeff's own reflection, per the prompt.
 - **Running `mt.mjs` or `final-app.mjs`:** I read `docs/reviews/05-browser-run/final-app.mjs` in full and `docs/reviews/05-planning-chat-browser-run.md` in full, but did not execute either script or audit the 590 lines of `mt.mjs`.
+
+---
+
+## Triage
+
+Added Sat Nov 28, 2026. The decisions reached the repo as Jeff's prompt for the fix round, which is quoted in full in [ai-log.md](../ai-log.md), entry 24. Claude Opus 5.5, in the repo, applied them and wrote this table from that prompt. Where the prompt gives a reason, it is quoted.
+
+| # | Finding | Outcome | What was done | Why |
+|---|---|---|---|---|
+| 1 | README sections 3 and 6 leave out review 06, PR #18, PR #19, and entry 22 | Accepted | Section 3: Gemini's row adds reviews 06 and 07. The planning chat's row says it triaged Gemini's reviews 03, 04, 06, and 07, that it ran `npm audit`, read the repository settings with `gh api`, and played one day on the live site (test-plan.md section 8), and adds entries 19 and 22 to the entries where Opus copied its files in. Section 6: rows for reviews 06 and 07 in the documents table, and `final-app.mjs` in the `05-browser-run/` row. Testing has review 07, entry 23, and PR #20. Documentation has entries 22 and 24, PRs #18 and #19, and PR #21, for entry 24 | Fixed in this round |
+| 2 | README section 4: "1 to 21", the same-model note, "not into the text", and "each with its reason" | Accepted | The dates sentence covers every entry before the Dec 4 checks. The same-model note says PRs #18 and #19 were written by Opus and checked only by the planning chat, also on Opus, until this review. The two prompting bullets were reworded from entries 3, 5, 6, and 13 | Fixed in this round |
+| 3 | Stale claims in security.md, plan.md, review 01, review 06, and the AI log | Accepted | security.md version 5: the version line, the Dec 4 and Dec 5 sentences removed, and D27 says what test-plan.md section 8 records. plan.md version 14: "at most steps". Dated notes in review 01, review 06's triage, and entry 9. Entries 20 and 23 no longer have "TODO: my own view", and entries 22 and 23 link their screenshots | Fixed in this round |
+| 4 | README section 4 leaves out failures and successes | Accepted in part | Two lines under the planning chat's own failures: the review 02 miscount, and the screenshots that end while its reply was still being written, naming the three files this finding lists. The other failures and the successes were not added | From the prompt: "section 4 is long enough (same reason as review 06)" |
+| 5 | Precision notes in README sections 1 to 3 | Not changed | Nothing | From the prompt: "It's low and the docs are frozen" |
+| 6 | Testing and triage caveats on the review 04 fixes | Nothing to fix | Nothing | From the prompt: "Carol's explanation gets checked in the browser on Dec 4" |
+| 7 | Wording notes on Carol, Darius, and Ana | Nothing to fix | Nothing | From the prompt: "Carol's explanation gets checked in the browser on Dec 4" |
+
+The fixes in this round have not been back to Gemini.
