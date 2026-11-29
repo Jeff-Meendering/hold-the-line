@@ -2329,7 +2329,7 @@ I merged the review as it was and sent this fix round in [entry 24](#24-fix-roun
 
 **Result**
 
-PR #20 was merged into `main` as it was, with a merge commit (`ee07505`), after its check passed. Then seven commits on the branch `docs/review-07-fixes`, from `origin/main` at `ee07505`, plus the commit that adds this entry and the one that adds this round's PR number.
+PR #20 was merged into `main` as it was, with a merge commit (`ee07505`), after its check passed. Then seven commits on the branch `docs/review-07-fixes`, from `origin/main` at `ee07505`, plus the commit that adds this entry (`83179f9`) and the one that adds this round's PR number, #21, to the README's SDLC table, review 07's triage, and this entry.
 
 - `bd1d837`: the four screenshots, with their names unchanged. The AI looked at each one, and `cmp` found each copy byte for byte the same as its source (item 7).
 - `8b5a968`: [README.md](../README.md) (items 1 to 3). Section 3: Gemini's row has reviews 06 and 07. The planning chat's row says it triaged Gemini's reviews 03, 04, 06, and 07, ran `npm audit`, read the settings with `gh api`, and played one day on the live site, linking test-plan.md section 8, and lists entries 19 and 22 where Opus copied its files in. Section 4: the dates sentence, the same-model note, the two prompting bullets, and two lines under the planning chat's own failures. Section 6: rows for reviews 06 and 07, `final-app.mjs` in the `05-browser-run/` row, and the Testing and Documentation rows.
