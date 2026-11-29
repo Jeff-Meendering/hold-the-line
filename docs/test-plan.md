@@ -1,6 +1,6 @@
 # Hold the Line: test plan
 
-Version 9, Sat Nov 28, 2026. Built on [requirements.md](requirements.md) version 6, [architecture.md](architecture.md) version 5, [design.md](design.md) version 5, and [security.md](security.md) version 2. Version 2 uses the new scoring numbers (D1), gives every manual case a priority, and records Jeff's decisions on D28 to D34. Version 3 records what the game-logic step built (PR #7): where the test helper lives and how a message about a question set starts. Version 4 adds a double-click on Start to MT-5, because the UI step extended the half-second guard to the question buttons (D19, AC-4.4). Version 5 adds the cases the Gemini code review found missing ([reviews/04-gemini-code-review.md](reviews/04-gemini-code-review.md), findings 1, 4, 6, and 7) and `asking.test.ts`. Version 6 notes in the Result column which manual cases the planning chat's scripted browser run passed on `2e5a808`, and which only in part ([reviews/05-planning-chat-browser-run.md](reviews/05-planning-chat-browser-run.md)). None of them has been run by Jeff yet. Version 7 says that MT-13, which is written for Firefox, passed in that run in Chromium only, and that Firefox is still to do. Version 8 records three things the planning chat did on Nov 28 in section 8: an `npm audit` (MT-26), a read of the repository settings (the settings half of MT-27), and one day played on the live site, which is not the playtest. Version 9 fills the Result cells for MT-26 and the settings half of MT-27, and says what section 8 holds so far. The game logic, the content, the screens, and their unit tests are implemented. Sections 1 to 7 are the strategy and the test cases. Section 8 holds the results. So far it has the pipeline check (MT-24), two `npm audit` runs (MT-26), the settings half of MT-27, and the planning chat's day on the live site. Its run record, automated test results, worksheet, defects, and playtest are still empty.
+Version 10, Sun Nov 29, 2026. Built on [requirements.md](requirements.md) version 6, [architecture.md](architecture.md) version 5, [design.md](design.md) version 5, and [security.md](security.md) version 2. Version 2 uses the new scoring numbers (D1), gives every manual case a priority, and records Jeff's decisions on D28 to D34. Version 3 records what the game-logic step built (PR #7): where the test helper lives and how a message about a question set starts. Version 4 adds a double-click on Start to MT-5, because the UI step extended the half-second guard to the question buttons (D19, AC-4.4). Version 5 adds the cases the Gemini code review found missing ([reviews/04-gemini-code-review.md](reviews/04-gemini-code-review.md), findings 1, 4, 6, and 7) and `asking.test.ts`. Version 6 notes in the Result column which manual cases the planning chat's scripted browser run passed on `2e5a808`, and which only in part ([reviews/05-planning-chat-browser-run.md](reviews/05-planning-chat-browser-run.md)). None of them has been run by Jeff yet. Version 7 says that MT-13, which is written for Firefox, passed in that run in Chromium only, and that Firefox is still to do. Version 8 records three things the planning chat did on Nov 28 in section 8: an `npm audit` (MT-26), a read of the repository settings (the settings half of MT-27), and one day played on the live site, which is not the playtest. Version 9 fills the Result cells for MT-26 and the settings half of MT-27, and says what section 8 holds so far. Version 10 records the checks the planning chat ran on Nov 28, early, in place of the ones planned for Dec 4 ([reviews/05-browser-run/mt25-and-checks-2026-11-28.md](reviews/05-browser-run/mt25-and-checks-2026-11-28.md)): MT-21, MT-25, an `npm audit` (MT-26), the screenshot half of MT-27, a second run of `mt.mjs`, and a blind playtest by an AI agent. It also records a run of `mt.mjs` on a local build, and the two content defects the AI playtest found. The game logic, the content, the screens, and their unit tests are implemented. Sections 1 to 7 are the strategy and the test cases. Section 8 holds the results; its first paragraph lists what kinds of result it has. Its run record, automated test results, and worksheet are for a run by hand, and are empty because nobody has run the cases by hand.
 
 Jeff decided D28 to D34 on Nov 27 ([section 9](#9-decisions-for-jeff)). Nothing in this document is waiting for a decision.
 
@@ -181,7 +181,7 @@ A day is random, so the tester cannot choose the customers. Run A is a script fo
 | MT-18 | Should | SEC-18, AC-4.2 | On a customer screen, search the Elements panel for `scam`, `legit`, `RF-`, and that customer's `id` from the data file. Watch the tab title across two customers | No match outside the customer's own words. The tab title does not change | Passed in the planning chat's scripted run on `2e5a808`, in headless Chromium ([browser run 05](reviews/05-planning-chat-browser-run.md)). Not run by Jeff yet |
 | MT-19 | Should | NFR-6, N4 | Run the accessibility contrast check on each of the three screens. Check by hand: an asked question, a locked question, the Hold button, RIGHT CALL, and WRONG CALL | No contrast failures. Each of the five is at least 4.5:1 | Passed in part in the planning chat's scripted run on `2e5a808`, in headless Chromium ([browser run 05](reviews/05-planning-chat-browser-run.md)). Not run by Jeff yet |
 | MT-20 | Should | SEC-12 | Watch the console over a full day. View the page source. Then run `fetch('https://example.com')` in the console | No errors and no policy violations during play. The `<meta>` policy is in the source. The `fetch` is blocked by the policy | Passed in the planning chat's scripted run on `2e5a808`, in headless Chromium ([browser run 05](reviews/05-planning-chat-browser-run.md)). Not run by Jeff yet |
-| MT-21 | Should | NFR-7 | Read the build step's log for the tested commit | The gzip sizes of the JavaScript and CSS add up to 200 kB or less | |
+| MT-21 | Should | NFR-7 | Read the build step's log for the tested commit | The gzip sizes of the JavaScript and CSS add up to 200 kB or less | Passed. 80.73 kB against the 200 kB limit: `index-CWCMuv-8.js` 78.80 kB and `index-VDycIZ0y.css` 1.93 kB gzipped, from the build output of run [46219974170](https://github.com/Jeff-Meendering/hold-the-line/actions/runs/46219974170) on `main` at `5c3c58d`. The local build of the branch for PR #22 gives the same sum |
 
 **Run F: best score. Only if FR-17 shipped. About 4 minutes.**
 
@@ -195,9 +195,9 @@ A day is random, so the tester cannot choose the customers. Run A is a script fo
 | ID | Priority | Covers | Steps | Expected | Result |
 |---|---|---|---|---|---|
 | MT-24 | Must | AC-8.2, FR-16 | Nov 29, against the scaffold (D29). Note the script file name in the live page's source and the last entry under Deployments. On a branch, add a test that fails, open a pull request, and merge it. After checking, revert it with a second pull request | On `main` the build job fails at the test step and the deploy job is skipped. The live page has the same script file name and Deployments has no new entry. After the revert, the run passes and deploys | Pass, Nov 27. Runs in section 8 |
-| MT-25 | Should | AC-6.5, SEC-13 | Dec 4. Open every URL in every scam customer's `sourceUrls` | Each one loads the page it is meant to, on the official site, not an error page or the site's home page | |
-| MT-26 | Should | SEC-3 | Nov 29 and Dec 4. Run `npm audit` | Each finding is written into section 8 with whether it can reach the built site | Two runs, 0 vulnerabilities: Nov 27 at the scaffold, and Nov 28 by the planning chat on `main`'s lockfile. The Dec 4 run is still to do. Runs in section 8 |
-| MT-27 | Must | SEC-19, SEC-20 | Dec 6, with the plan's logged-out check. Read the repository settings against SEC-19. Look at every file in `screenshots/` | The settings match. No screenshot shows a token, an email address, a notification, or an unrelated tab | Settings half: matched every item in SEC-19, Nov 28, read by the planning chat with `gh api`, nothing changed. The screenshot half is still to do. Section 8 |
+| MT-25 | Should | AC-6.5, SEC-13 | Dec 4. Open every URL in every scam customer's `sourceUrls` | Each one loads the page it is meant to, on the official site, not an error page or the site's home page | Passed, Nov 28, by the planning chat. All 13 distinct URLs load the page they are meant to. The 9 FTC ones were opened in a real browser, T3 Code's built-in browser, because the FTC's site blocks scripts; the other 4 returned 200. The jury-duty URL reached its page through a redirect, so it was changed to the address it redirects to in PR #22, on Nov 29 ([the planning chat's record](reviews/05-browser-run/mt25-and-checks-2026-11-28.md)) |
+| MT-26 | Should | SEC-3 | Nov 29 and Dec 4. Run `npm audit` | Each finding is written into section 8 with whether it can reach the built site | 0 vulnerabilities in each run: Nov 27 at the scaffold, Nov 28 by the planning chat on `main`'s lockfile, and Nov 28 again by the planning chat on `5c3c58d`, the third run, done early in place of the Dec 4 run. Runs in section 8 |
+| MT-27 | Must | SEC-19, SEC-20 | Dec 6, with the plan's logged-out check. Read the repository settings against SEC-19. Look at every file in `screenshots/` | The settings match. No screenshot shows a token, an email address, a notification, or an unrelated tab | Settings half: matched every item in SEC-19, Nov 28, read by the planning chat with `gh api`, nothing changed. Screenshot half: done, Nov 28, by the planning chat. Every PNG was viewed. No token, password, API key, pairing code, notification, or unrelated tab. One email address shows: Jeff's GitHub no-reply address, in `01-planning/04` and in three thumbnails. Jeff decided to keep them, because the same address is on every commit. Section 8 |
 
 ## 7. Reviews and playtest
 
@@ -220,7 +220,7 @@ If nobody is available, Jeff plays it himself and the results say so (plan secti
 
 ## 8. Results
 
-So far this section has the pipeline check (MT-24), two `npm audit` runs (MT-26), the settings half of MT-27, and the planning chat's day on the live site. The run record, the automated test results, the worksheet, the defects, and the playtest are still empty. A bug found here is fixed, `npm test` is run again, and the case that found it is repeated.
+This section has the pipeline check (MT-24), the `npm audit` runs (MT-26), both halves of MT-27, the planning chat's day on the live site, the scripted runs of `mt.mjs`, the defects found, and the playtest. The run record, the automated test results, and the worksheet are for a run by hand, and are empty because nobody has run the cases by hand. A bug found here is fixed, `npm test` is run again, and the case that found it is repeated.
 
 **Run record**
 
@@ -271,33 +271,45 @@ The script file name could not have changed in this check, because a test file i
 |---|---|---|---|---|
 | Nov 27, at the scaffold, two days early | None. `npm audit` with npm 11.20.0 found 0 vulnerabilities. Its report counts 90 dependencies, which includes optional platform packages not installed on this machine. `npm audit signatures`: 44 installed packages with verified registry signatures, 22 with verified attestations | None | Not applicable | None |
 | Nov 28, by the planning chat, on `main`'s lockfile | None. `npm audit` found 0 vulnerabilities | None | Not applicable | None |
-| Dec 4 | | | | |
+| Nov 28 (evening), by the planning chat, on `main` at `5c3c58d`: the third run, done early in place of the Dec 4 run | None. `npm audit` with npm 11.20.0 found 0 vulnerabilities. `npm audit signatures`: 22 packages with verified attestations | None | Not applicable | None |
 
-**Repository settings (MT-27, the settings half)**
+**Repository settings and screenshots (MT-27)**
 
-Nov 28, by the planning chat. It read the repository settings with `gh api` and changed nothing. They matched every item in SEC-19. The other half of MT-27, looking at every file in `screenshots/`, is still to do.
+Settings: Nov 28, by the planning chat. It read the repository settings with `gh api` and changed nothing. They matched every item in SEC-19.
+
+Screenshots: Nov 28 (evening), by the planning chat ([its record](reviews/05-browser-run/mt25-and-checks-2026-11-28.md)). Four of its subagents (Claude Sonnet 5.5) looked at every PNG then in `screenshots/` (124) and `docs/reviews/05-browser-run/` (4). 41 had to be looked at again after an image limit, and in the end every file was viewed. None shows a token, password, API key, or pairing code, a personal email address, a notification, or a sidebar listing other threads. One email address shows: Jeff's GitHub no-reply address, legible in `01-planning/04-opus-repo-setup-p1.png` and tiny in the thumbnails in `01-planning/02`, `03`, and `05`. Jeff decided to keep these images, because the same address is the author of every commit, so it is already public. Every capture of the planning chat shows its stop button, because it captured its own thread while it was running. The six screenshots copied in on Nov 29 for PR #22 came after this check. Opus looked at each of them when copying it in, and none shows any of the above.
 
 **The planning chat's day on the live site**
 
-Nov 28. The planning chat played one day on the live site in T3 Code's browser and scored 30 / 60. It knows the answers, so this is not the playtest, and the playtest table below stays empty.
+Nov 28. The planning chat played one day on the live site in T3 Code's browser and scored 30 / 60. It knows the answers, so this is not the playtest.
+
+**Scripted runs of `mt.mjs`**
+
+[`mt.mjs`](reviews/05-browser-run/mt.mjs) runs the 23 manual cases a script can run, MT-1 to MT-23, in headless Chromium. Phone sizes are emulated, and it does not run Firefox. The first run, on `2e5a808`, is [browser run 05](reviews/05-planning-chat-browser-run.md).
+
+| Date | Run by | Site | Script file served | Browser | Result | Raw results |
+|---|---|---|---|---|---|---|
+| Nov 28 (evening) | The planning chat | The live site, `main` at `5c3c58d` | `index-CWCMuv-8.js` | Headless Chromium | 23 of 23 passed | [results-5c3c58d.json](reviews/05-browser-run/results-5c3c58d.json) |
+| Nov 29 | Opus, in the repo | A local build of the branch `docs/final-round` at `91609bd`, served by `vite preview` at `http://localhost:4173/hold-the-line/` | `index-B1mWITk4.js` | `chrome-headless-shell` 159.0.8154.6, from the Playwright cache | 23 of 23 passed | [results-91609bd-local-build-docs-final-round.json](reviews/05-browser-run/results-91609bd-local-build-docs-final-round.json) |
 
 **Defects**
 
 | # | Found by | What happened | Fix (commit) | Retested |
 |---|---|---|---|---|
-| | | | | |
+| 1 | The AI playtest, Nov 28 | Lorraine (c01), asked "How did this come up?" first, answers "It quit on Monday night.", and nothing before it says what quit | Her `origin` answer now starts "My furnace quit on Monday night." (`91609bd`) | `mt.mjs` and `npm test` re-run |
+| 2 | The AI playtest, Nov 28 | Curtis's (c06) debrief explanation says he was meeting the seller "to pay and collect the title", and none of his answers mentions a title | It now says "to pay for it" (`91609bd`) | `mt.mjs` and `npm test` re-run |
 
 **Playtest**
 
 | | |
 |---|---|
-| Who, and whether they had seen the game | |
-| Time from Start to debrief | |
-| Score | |
-| On the `told` question (N1) | |
-| On look-alikes (N6) | |
-| What they would tell a friend | |
-| What confused them | |
+| Who, and whether they had seen the game | No person played it. Jeff chose to have a fresh AI agent play it blind instead, on Nov 28: a Claude Opus 5.5 subagent of the planning chat with no access to the repo, told not to read files or the page source. It had not seen the game. It played one day at 1366×768 in T3 Code's browser on the live site. An AI that reads every answer carefully is not a typical player, so its 60 / 60 does not show that the game is the right difficulty |
+| Time from Start to debrief | About 2 minutes, with 17 questions asked |
+| Score | 60 / 60. The browser already held a best score of 30 / 60 from the planning chat's own day |
+| On the `told` question (N1) | The question asks two things at once: whether they were told what to say, and whether they were told to keep it quiet |
+| On look-alikes (N6) | Curtis's "What explains it" credits only "What's the money for?", not the answer about his mechanic, which is what reassured the player |
+| What they would tell a friend | Not recorded |
+| What confused them | Lorraine's answer "It quit on Monday night." when asked first, and Curtis's debrief mentioning a title (defects 1 and 2). The debrief is long, about five screens. Nothing was broken or cut off |
 
 ## 9. Decisions for Jeff
 
