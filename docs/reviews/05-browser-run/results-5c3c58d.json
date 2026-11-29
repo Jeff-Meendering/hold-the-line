@@ -1,0 +1,144 @@
+{
+ "url": "https://jeff-meendering.github.io/hold-the-line/",
+ "script": "index-CWCMuv-8.js",
+ "results": [
+  {
+   "mt": "MT-1",
+   "ok": true,
+   "note": "start screen at 1280×720 fits without scrolling; text checked for the rules and for \"some\"",
+   "problems": []
+  },
+  {
+   "mt": "MT-5a",
+   "ok": true,
+   "note": "double-click Process on customer 5, real mouse, 80 ms apart: customer 6 not decided",
+   "problems": []
+  },
+  {
+   "mt": "MT-2",
+   "ok": true,
+   "note": "run A: Darius Coleman (giftCards), Stephen Nakamura (cash), Carol Whitfield (wire), Margaret Lindqvist (wire), Denise Okafor (giftCards), Ana Morales (cash)",
+   "problems": []
+  },
+  {
+   "mt": "MT-3",
+   "ok": true,
+   "note": "question order per slip type, the limit of three, each answer the same as the data",
+   "problems": []
+  },
+  {
+   "mt": "MT-4",
+   "ok": true,
+   "note": "each customer arrives with 3 questions left, no answers, and nothing about the last decision",
+   "problems": []
+  },
+  {
+   "mt": "MT-6",
+   "ok": true,
+   "note": "debrief A: 0 / 60, \"1 of 3 scams stopped. 2 of 3 legitimate customers served.\", cards add up to -15",
+   "problems": []
+  },
+  {
+   "mt": "MT-7",
+   "ok": true,
+   "note": "3 scam card(s) in run A, every flag and its status compared with the data",
+   "problems": []
+  },
+  {
+   "mt": "MT-8",
+   "ok": true,
+   "note": "all six cards have the data's explanation; no blaming word",
+   "problems": []
+  },
+  {
+   "mt": "MT-9",
+   "ok": true,
+   "note": "link text, target and rel on scam cards; look-alike lines on legit cards. No link was clicked",
+   "problems": []
+  },
+  {
+   "mt": "MT-10",
+   "ok": true,
+   "note": "run B: Frank Delgado, Stephen Nakamura, Ana Morales, Curtis Boyd, Joel Santos, Darius Coleman",
+   "problems": []
+  },
+  {
+   "mt": "MT-11",
+   "ok": true,
+   "note": "hold everyone, 2 scam(s): cards add up to 0, score 0 / 60, key \"Right call +10. Legitimate customer held −5. Scam processed −20.\"",
+   "problems": []
+  },
+  {
+   "mt": "MT-12",
+   "ok": true,
+   "note": "no score during a day; a reload mid-day gives the start screen. The Back button was not tried",
+   "problems": []
+  },
+  {
+   "mt": "MT-13",
+   "ok": true,
+   "note": "a full day and the start of a second with Tab, Shift+Tab, Enter and Space only; Enter held 2 s on customer 3; 11 tab stops on the debrief, each with a focus ring",
+   "problems": []
+  },
+  {
+   "mt": "MT-15",
+   "ok": true,
+   "note": "Carol Whitfield, three answers open at 1280×720: the buttons end at 656px and nothing scrolls",
+   "problems": []
+  },
+  {
+   "mt": "MT-14",
+   "ok": true,
+   "note": "no sideways scroll on the customer screen (three answers open) or the debrief at 320, 360, 375, 414, 600, 719, 720, 721, 768, 1024, 1280 px wide. Phone emulation in Chromium, not a real phone or Firefox",
+   "problems": []
+  },
+  {
+   "mt": "MT-16",
+   "ok": true,
+   "note": "3 requests on load (the page, index-CWCMuv-8.js, index-VDycIZ0y.css), all to the site, none during a full day",
+   "problems": []
+  },
+  {
+   "mt": "MT-17",
+   "ok": true,
+   "note": "no cookies; localStorage holds only hold-the-line:best-score (0); session storage and IndexedDB empty; no text field on any screen",
+   "problems": []
+  },
+  {
+   "mt": "MT-18",
+   "ok": true,
+   "note": "searched the page for scam, legit, RF-, the customer's id, truth and lookAlike on the 6 customers of run A; tab title stayed \"Hold the Line\"",
+   "problems": []
+  },
+  {
+   "mt": "MT-20",
+   "ok": true,
+   "note": "console empty over a full day; policy meta tag is in the page (default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'); fetch('https://example.com') was blocked, connect-src",
+   "problems": []
+  },
+  {
+   "mt": "MT-19",
+   "ok": true,
+   "note": "lowest ratio of any text on the three screens: 5.72:1. asked question 5.72:1, locked question 5.72:1, Hold button 6.8:1, RIGHT CALL 6.28:1, WRONG CALL 7.46:1. Worked out from the computed colours, not with a browser's accessibility tool",
+   "problems": []
+  },
+  {
+   "mt": "MT-22",
+   "ok": true,
+   "note": "nothing at first; day 1 every call wrong, 0 / 60: \"New best score\", then \"Best score: 0 / 60\" after a reload; day 2 every call right, 60 / 60: \"New best score\", then \"Best score: 60 / 60\"; day 3 every call wrong, 0 / 60: \"Best score: 60 / 60\"",
+   "problems": []
+  },
+  {
+   "mt": "MT-23",
+   "ok": true,
+   "note": "five bad stored values (999, -10, 12.5, abc, an img tag): no best score, no pop-up, no console error, Start works. The Firefox part, with storage switched off, was not done",
+   "problems": []
+  },
+  {
+   "mt": "MT-5b",
+   "ok": true,
+   "note": "double-click Start the day at 375×667, real mouse, 80 ms apart; the second click landed on \"UL.question-list\"",
+   "problems": []
+  }
+ ]
+}

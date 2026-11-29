@@ -2117,7 +2117,7 @@ Nothing found yet. The checks are listed below.
 - **Screenshots**, in [`/screenshots`](../screenshots):
   - [`06-documentation/12-opus-last-cleanup-prompt1-p1.png`](../screenshots/06-documentation/12-opus-last-cleanup-prompt1-p1.png): the prompt and the reply, with the merge of PR #19 and the deploy
   - [`06-documentation/12-opus-last-cleanup-prompt1-p2.png`](../screenshots/06-documentation/12-opus-last-cleanup-prompt1-p2.png): the rest of the reply: the TODOs still left, what was false and not fixed, and what was not checked
-  - TODO: the planning chat's captures for this round, which come on Dec 4
+  - The planning chat's work on this round: Not captured.
 
 **Prompt**
 
@@ -2220,7 +2220,8 @@ I did not write a view for each step. My overall view is in README section 5.
 - **Screenshots**, in [`/screenshots`](../screenshots):
   - [`05-testing/08-gemini-final-check-prompt1-p1.png`](../screenshots/05-testing/08-gemini-final-check-prompt1-p1.png): the prompt, Gemini's question, the usage limit, my "Continue where you left off.", and the reply
   - [`05-testing/08-gemini-final-check-prompt2-p1.png`](../screenshots/05-testing/08-gemini-final-check-prompt2-p1.png): the rest of the reply, with what it did not check
-  - TODO: the planning chat's captures for this round, which come on Dec 4
+  - [`05-testing/09-planning-chat-final-check-triage-p1.png`](../screenshots/05-testing/09-planning-chat-final-check-triage-p1.png): the planning chat checking review 07 against `main`, its triage, and the start of its prompt for entry 24
+  - [`05-testing/09-planning-chat-final-check-triage-p2.png`](../screenshots/05-testing/09-planning-chat-final-check-triage-p2.png): the rest of that prompt, its plan for Dec 4 to 6, and the start of its review of PR #21
 
 **Prompt**
 
@@ -2283,9 +2284,10 @@ I merged the review as it was and sent this fix round in [entry 24](#24-fix-roun
 - **Phase:** Documentation, applying the final check from Testing
 - **Tool:** Claude Opus 5.5, in the repo, through T3 Code. The four screenshots are the planning chat's work. This AI copied them in and wrote the links.
 - **Screenshots**, in [`/screenshots`](../screenshots):
-  - TODO: the prompt
-  - TODO: the reply
-  - TODO: the planning chat's captures for this round, which come on Dec 4
+  - [`06-documentation/15-opus-review-07-fixes-prompt1-p1.png`](../screenshots/06-documentation/15-opus-review-07-fixes-prompt1-p1.png): the prompt
+  - [`06-documentation/15-opus-review-07-fixes-prompt1-p2.png`](../screenshots/06-documentation/15-opus-review-07-fixes-prompt1-p2.png): the end of the prompt and the reply, with the merge, the deploy, what was not quite right, and what would go stale
+  - [`06-documentation/16-planning-chat-pr-21-review-p1.png`](../screenshots/06-documentation/16-planning-chat-pr-21-review-p1.png): the planning chat's review of PR #21, where it says the PR #19 sentence was its own error, then my "So like, am I done now?" and the start of its checks
+  - [`06-documentation/17-planning-chat-am-i-done-p1.png`](../screenshots/06-documentation/17-planning-chat-am-i-done-p1.png): the end of that review, its answer to "am I done", my "Okay, can you please playtest everything for me", and its checks while they ran ([entry 25](#25-final-checks-ai-playtest-and-last-fixes))
 
 **Prompt**
 
@@ -2385,3 +2387,136 @@ Nothing found yet. The checks are listed above.
 - The README rendered on GitHub. A script checked that every relative link in the files this entry changed points to a file that exists, and that every `#` link matches a heading.
 - The fixes in this round have not been back to Gemini.
 - The merge and the deploy come after this commit, so their result is not in this entry.
+
+---
+
+## 25. Final checks, AI playtest, and last fixes
+
+- **Date:** Sun Nov 29, 2026. The planning chat's checks were on Sat Nov 28, in the evening.
+- **Phase:** Testing, and Documentation
+- **Tool:** Claude Opus 5.5, in the repo, through T3 Code. The checks, their record, the blind playtest, and the screenshots are the planning chat's work (Claude Opus 5.5, with Claude Sonnet 5.5 subagents for the screenshots and a Claude Opus 5.5 subagent for the playtest). This AI made the fixes, ran `mt.mjs` on a local build, copied the files in, and wrote the docs.
+- **Screenshots**, in [`/screenshots`](../screenshots):
+  - [`06-documentation/17-planning-chat-am-i-done-p1.png`](../screenshots/06-documentation/17-planning-chat-am-i-done-p1.png): Jeff's "So like, am I done now?", the planning chat's answer, "Okay, can you please playtest everything for me", and its checks while they ran
+  - TODO: the prompt
+  - TODO: the reply
+
+**Prompt**
+
+> Final round before submission. Pull main and branch from it. Fix only what's listed. If something on the list turns out to be wrong when you check it, don't change it. Tell me instead.
+>
+> The planning chat ran the checks planned for Dec 4 early, tonight. Its record is in ~/Desktop/hold-the-line-screenshots/browser-checks/: mt25-and-checks-2026-11-28.md and results-5c3c58d.json. Read the .md first. Most of what follows comes from it.
+>
+> 1. **Two content bugs the AI playtest found, plus one link.** In src/data/customers.ts:
+>
+>    - c01 Lorraine, the origin answer: "It quit on Monday night." makes no sense if it's the first question asked. Change it to "My furnace quit on Monday night." and leave the rest of the answer as it is.
+>    - c06 Curtis, the explanation: it says he was meeting the seller "to pay and collect the title", but none of his answers mention a title. Change it to "to pay for it".
+>    - c02 Darius: the jury-duty FTC URL redirects to ...missed-jury-duty-and-need-pay-its-scam. Use that address.
+>
+>    Run npm test. Then build, serve it with vite preview, and run docs/reviews/05-browser-run/mt.mjs against the local preview. Use the chrome-headless-shell under ~/.cache/ms-playwright and put the output folder outside the repo. The header of mt.mjs shows how to run it. All 23 should pass. If any fails, stop and tell me.
+> 2. **Copy into docs/reviews/05-browser-run/:** mt25-and-checks-2026-11-28.md, results-5c3c58d.json, and the results file from your local run, renamed to say it was the local build of this branch.
+> 3. **test-plan.md.** Record what the planning chat's .md says. Check each number against it.
+>
+>    - MT-25's Result: passed, Nov 28. All 13 URLs load the right page. The FTC ones were opened in a real browser because the FTC blocks scripts. Note that the jury-duty URL was updated in this round.
+>    - MT-26: fill the Dec 4 row as Nov 28, the third run, done early. 0 vulnerabilities.
+>    - MT-27, the screenshot half: done. Every PNG was viewed. My GitHub no-reply address shows in 01-planning/04 and three thumbnails. I'm keeping them, because the same address is on every commit. Say that's my decision.
+>    - MT-21: passed. The gzip JS plus CSS is 80.73 kB against the 200 kB limit, from the build output.
+>    - Section 8: the second mt.mjs run (23/23 on 5c3c58d), and your local run on this branch.
+>    - Defects table: the Lorraine and Curtis bugs, found by the AI playtest, with your fix commit and "mt.mjs and npm test re-run" as the retest.
+>    - Playtest table: fill it from the "Blind AI playtest" section of the .md. In "Who", say no person played it: I chose to have a fresh AI agent with no access to the repo play it instead, on Nov 28. Also say that an AI that reads every answer carefully isn't a typical player, so its 60/60 doesn't show the game is the right difficulty.
+>    - Fix the header and the "So far this section has" line so they match what section 8 now holds. Don't word anything so it goes stale if another entry is added.
+> 4. **README.**
+>
+>    - Section 4, "PRs #18 and #19 were … checked only by the planning chat": that's wrong for #19. The planning chat wrote the PR #19 prompt from your report on PR #18, and nobody checked PR #19 until Gemini's review 07. Say that.
+>    - Section 4, "I have not yet run the manual tests myself, and the playtest has not happened", and the "Not yet checked" list: say the planning chat ran the scriptable manual tests by script three times (the last on this round's build) and I didn't run them by hand. Say no person playtested it; an AI played it blind instead, by my choice. Still open: Firefox, Safari, a real phone, and the hand-run cases the script can't do. Check test-plan.md for that list rather than taking mine.
+>    - Section 4, the screenshot failures: add that every capture of the planning chat shows its stop button, because it captured its own thread while it was running.
+>    - Section 3, the planning chat's row: add that it ran the final checks, had subagents look at every screenshot, and had a separate agent play the game blind.
+>    - Section 6, SDLC table: add this round's entry and PR to Testing.
+> 5. **security.md D27:** change "Every pull request merged since then… deployed" so it doesn't name a last PR. Check it with gh run list first.
+> 6. **Screenshots.** Copy these from ~/Desktop/hold-the-line-screenshots/ with the same names:
+>
+>    - 05-testing/09-planning-chat-final-check-triage-p1.png and -p2.png
+>    - 06-documentation/15-opus-review-07-fixes-prompt1-p1.png and -p2.png
+>    - 06-documentation/16-planning-chat-pr-21-review-p1.png
+>    - 06-documentation/17-planning-chat-am-i-done-p1.png
+>
+>    Look at each one and check each copy with cmp. Link them in entries 22 to 24 in place of the Dec 4 capture TODOs, matched by what each shows. No capture of the planning chat exists for entry 22's step, so replace that TODO with "Not captured."
+> 7. **AI log:** add entry 25 for this round. It covers the planning chat's checks (its work, done Nov 28, not Dec 4), the AI playtest, the fixes, and your local run.
+>
+> Run npm test and npm run build, open a PR, wait for the check, and merge it. After the deploy, run mt.mjs once more against the live site. Tell me the result, the deploy run, and anything you didn't change and why.
+
+**The planning chat's checks, Nov 28**
+
+The checks planned for Dec 4 were run by the planning chat on Sat Nov 28, in the evening, on `main` at `5c3c58d`, not on Dec 4. Its record is [reviews/05-browser-run/mt25-and-checks-2026-11-28.md](reviews/05-browser-run/mt25-and-checks-2026-11-28.md). It changed nothing in the repo.
+
+- **`mt.mjs`:** 23 of 23 passed on the live site, serving `index-CWCMuv-8.js` ([results-5c3c58d.json](reviews/05-browser-run/results-5c3c58d.json)). Chromium only, with phone sizes emulated.
+- **`npm audit` (MT-26):** 0 vulnerabilities. `npm audit signatures`: 22 packages with verified attestations.
+- **Source URLs (MT-25):** all 13 load the page they are meant to. The 9 FTC URLs return 404 to curl and to headless Chromium, so they were opened in T3 Code's built-in browser. The jury-duty URL reached its page through a redirect.
+- **Screenshots (MT-27):** four subagents looked at every PNG in `screenshots/` (124) and `docs/reviews/05-browser-run/` (4). The only email address is Jeff's GitHub no-reply address, in `01-planning/04` and three thumbnails. Jeff kept them, because the same address is on every commit.
+- **Blind AI playtest:** a fresh subagent with no access to the repo, told not to read files or the page source, played one day at 1366×768 in T3 Code's browser: 60 / 60, about 2 minutes, 17 questions. It found the two content bugs fixed below. It also said the `told` question asks two things at once, that Curtis's "What explains it" credits only "What's the money for?", and that the debrief is about five screens long. It is not the playtest in test-plan.md section 7, because no person played.
+
+**Result**
+
+Six commits on the branch `docs/final-round`, from `origin/main` at `5c3c58d`, plus the commit that adds this entry.
+
+- `91609bd`: [customers.ts](../src/data/customers.ts) (item 1). Lorraine's `origin` answer starts "My furnace quit on Monday night." Curtis's explanation ends "to pay for it." Darius's jury-duty URL is `https://consumer.ftc.gov/consumer-alerts/2024/09/did-you-get-call-or-email-saying-you-missed-jury-duty-and-need-pay-its-scam`.
+- `77c4ee6`: the planning chat's record, `results-5c3c58d.json`, and the results of the local run as `results-91609bd-local-build-docs-final-round.json`, in [reviews/05-browser-run/](reviews/05-browser-run) (item 2). `cmp` found each copy the same as its source.
+- `4009e82`: the six screenshots, with their names unchanged (item 6). The AI looked at each one, and `cmp` found each copy byte for byte the same as its source.
+- `bae6a76`: [test-plan.md](test-plan.md) version 10 (item 3). Result cells for MT-21, MT-25, MT-26, and MT-27. In section 8: the third `npm audit` row, MT-27's screenshot half, a table of the `mt.mjs` runs, two defects, and the playtest table. The header and section 8's first line say what kinds of result section 8 holds, without counts.
+- `c7f3bb5`: [README.md](../README.md) (item 4). Section 3: the planning chat's final checks. Section 4: PR #19, the scripted runs and the AI playtest, the stop button, and the "Not yet checked" list. Section 6: entry 25 and PR #22 in the Testing row.
+- This log (item 6 and 7): the screenshot lines in entries 22 to 24, and this entry.
+
+**The local run**
+
+The branch was built at `91609bd` and served with `vite preview` at `http://localhost:4173/hold-the-line/`. `mt.mjs` was run as its header says, with `SRC` set to this checkout's `src`, the `chrome-headless-shell` from `~/.cache/ms-playwright/chromium_headless_shell-1255/` (Google Chrome for Testing 159.0.8154.6), and an output folder in the session's scratch folder, outside the repo. 23 of 23 passed, on `index-B1mWITk4.js`. The preview was stopped afterwards.
+
+`npm test`: 11 files, 165 tests, all passed. `npm run build`: passed, `index-B1mWITk4.js` 78.80 kB and `index-VDycIZ0y.css` 1.93 kB gzipped, 80.73 kB together, the same sum as on `main`.
+
+**How each item was checked against the record**
+
+| Item | What the record shows | Where |
+|---|---|---|
+| 13 URLs, 9 of them FTC | 13 distinct URLs in `customers.ts`. 9 are on `consumer.ftc.gov` or `www.ftc.gov` | `grep` of `customers.ts` |
+| The jury-duty address | The record gives only the end of the address. A fetch of `.../2024/09/missed-jury-duty-and-need-pay-its-scam` returned 404. A fetch of the old URL ended at `.../did-you-get-call-or-email-saying-you-missed-jury-duty-and-need-pay-its-scam`, and that address returned 200 with the title "Did you get a call or email saying you missed jury duty and need to pay? It's a scam" | The fetch tool, through a subagent |
+| 80.73 kB | 78.80 + 1.93, in the build log of run 46219974170 on `main` at `5c3c58d` | `gh run view --log` |
+| "On every commit" | All 177 commits on `main` at `5c3c58d` have the no-reply address as author | `git log --format=%ae` |
+| PR #19 unchecked | The planning chat says it wrote the PR #19 prompt from Opus's report on PR #18, that its reply to the PR #19 report was cut off, and that nobody checked PR #19 until review 07 | `06-documentation/16-planning-chat-pr-21-review-p1.png` |
+| The hand-run cases | MT-9 (no link followed), MT-12 (Back button), MT-13 (Firefox), MT-19 (accessibility tool), and MT-23 (Firefox with storage off) are passed only in part or in Chromium only | [test-plan.md](test-plan.md) section 6, [review 05](reviews/05-planning-chat-browser-run.md) |
+| D27 | The sentence never named a last PR. Every merge run on `main` since Nov 28 passed build and deploy | `git log -S`, `gh run list`, `gh run view` |
+
+**Checked before committing (SEC-20)**
+
+The AI looked at the six new screenshots itself. None shows a token, an email address, a password, or a notification. Captures 09, 16, and 17 show the planning chat's stop button. The copied record and the two results files name only the public site, and the local results name `localhost`.
+
+**What worked**
+
+I did not write a view for each step. My overall view is in README section 5.
+
+- Checking the new URL before committing it. The first version was wrong, and the check caught it.
+
+**What the AI got wrong**
+
+I did not write a view for each step. My overall view is in README section 5.
+
+- It first wrote the jury-duty URL as `.../2024/09/missed-jury-duty-and-need-pay-its-scam`, reading the "..." in the prompt and the record as only the start of the path. That address returns 404. A fetch caught it before the commit, and the commit has the full address.
+- To stop the preview server it ran `pkill -f` with a pattern that also matched its own shell command, which killed that command (exit 144). The server had stopped. The same checks were then run again.
+
+**Where it had to choose, or departed from the prompt**
+
+1. **The jury-duty address.** The prompt says to use "...missed-jury-duty-and-need-pay-its-scam". The full address the old URL redirects to is `did-you-get-call-or-email-saying-you-missed-jury-duty-and-need-pay-its-scam`. That is the one used.
+2. **security.md D27, not changed.** The sentence is "Every pull request merged since then has gone through them, and each merge's run on `main` deployed". It does not name a last PR, and `git log -S` shows it never did. `gh run list` shows every merge run on `main` since Nov 28 deployed, so it is still true.
+3. **"Three times."** The prompt says the planning chat ran the scripted tests three times, the last on this round's build. The record shows two runs by the planning chat, on `2e5a808` and `5c3c58d`, both on the live site. The run on this round's build was Opus's, on a local build. The README says three runs and the last on this round's build, and says who ran which.
+4. **Capture 17.** It shows the end of the planning chat's PR #21 review and then the start of this round. It is linked in entry 24, as the prompt says, and in this entry.
+5. **Entry 22's TODO.** It now reads "The planning chat's work on this round: Not captured."
+6. **One sentence in test-plan.md section 8 not named in the prompt.** The planning chat's day said "the playtest table below stays empty". The table is now filled, so the sentence ends at "this is not the playtest".
+7. **MT-27's six new screenshots.** The planning chat's check came before the six screenshots in this round. test-plan.md says so, and that this AI looked at them.
+8. **The first `mt.mjs` run.** Section 8's new table has the two runs the prompt names. A line above it points to review 05 for the first run.
+9. **The playtest table's "What they would tell a friend".** The record does not say, so the cell says "Not recorded".
+
+**Not checked**
+
+- The README rendered on GitHub. A script checked that every relative link in the files this entry changed points to a file that exists, and that every `#` link matches a heading.
+- The 12 source URLs other than jury duty were not opened again in this round. Their result is the planning chat's.
+- Firefox, Safari, a real phone, and the hand-run parts of MT-9, MT-12, MT-13, MT-19, and MT-23.
+- The AI playtest's other two findings, the `told` question and Curtis's "What explains it", were not on the list and were not changed.
+- The fixes in this round have not been back to Gemini.
+- The merge, the deploy, and the run of `mt.mjs` on the live site come after this commit, so their result is not in this entry.
