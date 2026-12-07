@@ -2780,7 +2780,7 @@ PR #25 was merged and deployed. I then sent this follow-up, quoting three items 
 
 Commits on the branch `docs/final-followup`, from `origin/main` at `3339287`, plus the commit that adds this section.
 
-- `df13b5d`: README section 6's Documentation row lists entries 26 to 28 and PRs #23 to #25.
+- `df13b5d`: README section 6's Documentation row lists entries 26 to 28 and PRs #23 to #25. The commit after this section adds this round's PR, #26.
 - `4903e82`: this entry's screenshot line says "Not captured." with the reason, the way the log closes a screenshot TODO that has no capture.
 - **The missing screenshots were not added.** The AI looked for real captures and found none. The images in T3 Code's attachments folder on this machine are dated Nov 19 to 25, before the project started on Nov 27. A search of the T3 Code threads on this machine found only this one, not the planning chat or the threads it captured. The folder the captures were copied from, `~/Desktop/hold-the-line-screenshots/`, is not on this machine. A screenshot made now could not show the original conversation, so entries 4, 9, 12, and 13 are unchanged.
 
