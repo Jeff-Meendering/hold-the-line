@@ -14,7 +14,7 @@ Screenshots of the prompts and replies, one folder per phase, and of the finishe
 
 ## Names
 
-A prompt screenshot is named `NN-tool-what-pN.png`. `NN` is its number in the folder, in the order the steps happened. `tool` is the model or chat that is shown: `fable`, `opus`, `gemini`, or `planning-chat`. Only `06-documentation/02-readme-prompt*` leaves it out. `what` is a few words on the step, sometimes ending in `promptN` when one step took more than one prompt. `pN` is the page, for a capture too long for one image.
+[plan.md section 6](../docs/plan.md#6-how-each-step-runs) sets the pattern `NN-tool-short-description.png`. The files follow it, with a page number added at the end: `NN-tool-what-pN.png`. `NN` is its number in the folder, in the order the steps happened. `tool` is the model or chat that is shown: `fable`, `opus`, `gemini`, or `planning-chat`. Only `06-documentation/02-readme-prompt*` leaves it out. `what` is a few words on the step, sometimes ending in `promptN` when one step took more than one prompt. `pN` is the page, for a capture too long for one image.
 
 The screenshots in `07-final-app` are named by what they show, with no tool or page.
 
