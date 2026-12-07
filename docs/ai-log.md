@@ -2289,6 +2289,8 @@ I merged the review as it was and sent this fix round in [entry 24](#24-fix-roun
   - [`06-documentation/16-planning-chat-pr-21-review-p1.png`](../screenshots/06-documentation/16-planning-chat-pr-21-review-p1.png): the planning chat's review of PR #21, where it says the PR #19 sentence was its own error, then my "So like, am I done now?" and the start of its checks
   - [`06-documentation/17-planning-chat-am-i-done-p1.png`](../screenshots/06-documentation/17-planning-chat-am-i-done-p1.png): the end of that review, its answer to "am I done", my "Okay, can you please playtest everything for me", and its checks while they ran ([entry 25](#25-final-checks-ai-playtest-and-last-fixes))
 
+**Note, Sun Dec 6, 2026, from the final cleanup ([entry 28](#28-final-cleanup-pass)).** There is no `06-documentation/13-*` or `14-*`. The numbers go from 12, in entry 22, to 15, in this entry. `git log --all` shows that no file with either number was ever committed, and no entry or the README names one. Why the two numbers were skipped is not recorded. Files 15 to 19 were not renumbered, because this log and the README link to them by name. [screenshots/README.md](../screenshots/README.md) says the same.
+
 **Prompt**
 
 > Last fix round, on Gemini's review 07 (PR #20). After this the docs are frozen until I record the Dec 4 results.
@@ -2659,3 +2661,106 @@ I did not write a view for each step. My overall view is in README section 5.
 - The README rendered on GitHub.
 - This step has not been reviewed by Gemini or the planning chat.
 - The merge and the deploy come after this commit, so their result is not in this entry.
+
+---
+
+## 28. Final cleanup pass
+
+- **Date:** Sun Dec 6, 2026
+- **Phase:** Documentation
+- **Tool:** Claude Opus 5.5, in the repo, through T3 Code.
+- **Screenshots:** none of its own. Nothing comes after this step to capture it and copy the capture in.
+
+**Prompt**
+
+> I need a last cleanup pass on my course project before it's graded tonight (Sun Dec 6, 11:59pm).
+>
+> Repo: https://github.com/Jeff-Meendering/hold-the-line
+> If it isn't already on this machine, clone it. Pull main first. Work on a new branch (docs/final-cleanup) and open a PR; don't push to main directly. Follow CLAUDE.md and the conventions already in the repo (commit message style, AI log entry format, screenshot naming).
+>
+> Fix these four things, in order. Check each one before changing anything, and tell me what you found.
+>
+> 1. TODO sweep
+>
+>    Search the whole repo (docs/, README.md, CLAUDE.md, src/) for "TODO", "TBD", "[model name]", "[insert" and similar placeholder text. In docs/ai-log.md, check entries 22–25 especially: earlier entries say their planning-chat screenshot TODOs were supposed to become "Not captured." or be replaced with the matching screenshots. Show me every hit with its file and line before you edit. Fix leftovers to match how the log already handles them ("Not captured." with the reason, or a link to the screenshot if it exists in screenshots/). Don't touch TODOs that are just describing past work (e.g. "it left a TODO where...").
+>
+> 2. Gap in screenshots/06-documentation
+>
+>    The files go 01–12, then 15–19, with no 13 or 14. Use git log --all -- 'screenshots/06-documentation/13-\*' 'screenshots/06-documentation/14-\*' (and check the AI log and README) to find out whether 13/14 ever existed and why they're gone.
+>    - Do NOT renumber 15–19; README and ai-log link to them by name and renaming would break links.
+>    - Instead, add a short note explaining the gap where it belongs (the AI log entry that covers those steps, and/or a short screenshots/README.md listing the folders and noting the skipped numbers). If you can't tell why they're missing, say so in the note honestly rather than inventing a reason.
+>
+> 3. Missing prompt screenshots
+>
+>    The assignment asks for screenshots of ALL prompts. A few are marked "Not captured" (ChatGPT fact-checks in entries 4 and 13, the planning-chat prompt drafting in entry 12, the pairing question in entry 9). Don't fabricate anything. Ask me if I have any of those screenshots to add. If I give you files, put them in the right phase folder using the existing naming pattern, replace the matching "Not captured." lines with links, and update README section 4's note about the ChatGPT conversations. If I don't have them, leave those entries as they are.
+>
+> 4. Final consistency check
+>    - Run npm ci, npm test and npm run build and confirm they pass.
+>    - Check that every relative link and image path in README.md and docs/\*.md points to a file that exists (write a small script; anchors too if practical). Report and fix broken ones.
+>    - Add an AI log entry for this pass in the same format as the others (prompt, what was done, what you checked, anything you rejected).
+>
+> Then set the GitHub repo's About section with gh (if gh isn't logged in, give me the command and I'll run it):
+>    gh repo edit Jeff-Meendering/hold-the-line --description "Hold the Line: a bank-teller scam-spotting game built with AI across the full SDLC (course final project)" --homepage "https://jeff-meendering.github.io/hold-the-line/"
+>
+> At the end, give me: the PR link, a short list of what changed, anything you couldn't fix, and confirmation that the live site still loads after the merge and deploy.
+
+**Questions before editing**
+
+The AI asked two questions, and Jeff answered:
+
+- Whether he had screenshots for entries 4, 9, 12, and 13 to add: "I don't have the attachments". Those entries were left as they are.
+- Whether he knew why `06-documentation` has no 13 or 14: "Don't know, say so".
+
+**What it found**
+
+1. **TODO sweep.** A search of the tracked files for `TODO`, `TBD`, `FIXME`, `XXX`, `[model name]`, `[insert`, `[placeholder`, `???`, and the word "placeholder" found no open placeholder. Every hit describes past work or is test data:
+   - `CLAUDE.md:63`: the rule to leave `TODO` for screenshot names, an instruction and not a placeholder.
+   - `docs/requirements.md:195` and this log's lines 295, 360, 948 to 1956, 2054 to 2178, 2319 to 2342, 2446, 2513, and 2609 to 2649 (before this pass): entries and prompts that say where a TODO was or how it was closed.
+   - `docs/reviews/06-gemini-final-review.md:64` and `docs/reviews/07-gemini-final-check.md:59` and `:170`: Gemini's findings about TODOs, since fixed.
+   - This log's lines 907, 968, and 990: the "[model name]" placeholder visible in two screenshots, kept on purpose in entry 11.
+   - `src/game/testPool.ts`, `src/ui/format.test.ts`, `src/ui/customerView.test.ts`, and `src/game/debrief.test.ts`: placeholder text in the test pool, by design (test-plan.md section 1, rule 2). `src/rules.test.ts:79` matched only on `[name]`.
+   - Entries 22 to 25 have no screenshot TODO. Entry 22's planning chat line already reads "Not captured.", entries 23 to 25 link their captures, and entry 27 closed the last three, in entries 4, 12, and 13.
+2. **Screenshots 13 and 14.** `git log --all -- 'screenshots/06-documentation/13-*' 'screenshots/06-documentation/14-*'` printed nothing, so no file with either number was ever committed. No entry and no line of the README names one. The numbers fall between entry 22's captures (12) and entry 24's (15). The source folder the captures were copied from, `~/Desktop/hold-the-line-screenshots/`, is not on this machine. Why the numbers were skipped is not recorded, and Jeff does not know. No other folder has a gap.
+3. **Missing prompt screenshots.** Entries 4, 12, and 13 say "Not captured." Entry 9 has no line for the pairing question. Its capture, `04-implementation/09-planning-chat-pairing-question-p1.png`, was deleted in entry 11 at Jeff's request, and the number 09 was reused for another capture. Jeff had no screenshots to add, so nothing changed.
+4. **Consistency.** On `main` at `85c94ea`, before any change: `npm ci` installed with 0 vulnerabilities, `npm test` passed 11 files and 165 tests, and `npm run build` passed. A link script, kept outside the repo, checked every relative link and image in `README.md` and `docs/*.md`, 524 links in 9 files: each file exists, and each `#` link matches a heading, using GitHub's rule for heading anchors. None was broken. The same script found none broken in the other 9 Markdown files in the repo, which hold 23 links. To check the script itself, it was run on a test file with one missing image and one missing anchor, and it reported both.
+
+**Result**
+
+Three commits on the branch `docs/final-cleanup`, from `origin/main` at `85c94ea`, plus the commit that adds this entry.
+
+- `202b930`: [screenshots/README.md](../screenshots/README.md). It lists the seven folders with their phase, their capture numbers, and their file counts, says how the files are named, and says there is no 13 or 14 in `06-documentation` and that why is not recorded.
+- `0cfb398`: a dated note under entry 24's screenshot list, saying the same. Entry 24 is where the numbers start again at 15.
+- `5e4ad71`: `screenshots/README.md` points to the naming rule in [plan.md section 6](plan.md#6-how-each-step-runs).
+- The repository's About section, set with the `gh repo edit` command in the prompt. It was empty before. `gh repo view --json description,homepageUrl` afterwards showed the description and `https://jeff-meendering.github.io/hold-the-line/`.
+
+After the changes, the link script found 0 broken links in `README.md`, `docs/*.md`, and `screenshots/README.md`. `npm test`: 11 files, 165 tests, all passed. `npm run build`: passed, `index-B1mWITk4.js` 78.80 kB and `index-VDycIZ0y.css` 1.93 kB gzipped, the same bundle as on `main`, because nothing in `src/` changed.
+
+**What worked**
+
+I did not write a view for each step. My overall view is in README section 5.
+
+- Reading entries 22 to 27 before editing. The sweep had nothing left to fix, and the gap note says only what the history shows.
+
+**What the AI got wrong**
+
+I did not write a view for each step. My overall view is in README section 5.
+
+- Its first naming line in `screenshots/README.md` said every prompt screenshot names a tool. A check of the file names found that `06-documentation/02-readme-prompt*` does not. It was corrected before the commit.
+
+**Where it had to choose, or rejected part of the prompt**
+
+1. **Nothing to fix in the sweep.** The prompt expected leftovers in entries 22 to 25. There were none, so this log's entries were not changed except for the note in entry 24.
+2. **Entry 9.** The prompt lists entry 9's pairing question with the "Not captured" lines. Entry 9 has no such line, and Jeff had no screenshot, so it was not added.
+3. **Where the gap note went.** Both places the prompt names: `screenshots/README.md`, and entry 24, because the numbers start again there. Entry 22, where they stop, was not changed.
+4. **This entry's screenshot line.** `CLAUDE.md` says to leave a `TODO` for the screenshot names. Entries 26 and 27 instead say they have none of their own, and this pass was to remove TODOs, so this entry does the same as 26 and 27.
+
+**Not changed, because they were not on the list**
+
+- README section 6's SDLC table does not list entries 26 to 28 or PRs #23 and #24 in the Documentation row.
+- Entry 26 says it is the last step, and entry 27 that nothing comes after it.
+
+**Not checked**
+
+- The README and `screenshots/README.md` rendered on GitHub.
+- This step has not been reviewed by Gemini or the planning chat.
+- The merge, the deploy, and whether the live site loads after it come after this commit, so their result is not in this entry.
