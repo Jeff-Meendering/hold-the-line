@@ -2669,7 +2669,7 @@ I did not write a view for each step. My overall view is in README section 5.
 - **Date:** Sun Dec 6, 2026
 - **Phase:** Documentation
 - **Tool:** Claude Opus 5.5, in the repo, through T3 Code.
-- **Screenshots:** none of its own. Nothing comes after this step to capture it and copy the capture in.
+- **Screenshots:** Not captured. CLAUDE.md says to leave a TODO here for the planning chat's capture round, but no capture round comes after this step, so the TODO would never be filled. The prompt and the follow-up are quoted below.
 
 **Prompt**
 
@@ -2764,3 +2764,29 @@ I did not write a view for each step. My overall view is in README section 5.
 - The README and `screenshots/README.md` rendered on GitHub.
 - This step has not been reviewed by Gemini or the planning chat.
 - The merge, the deploy, and whether the live site loads after it come after this commit, so their result is not in this entry.
+
+**What I changed**
+
+PR #25 was merged and deployed. I then sent this follow-up, quoting three items from the AI's report:
+
+> Can you please just find a way to fix these -
+> - **Missing screenshots:** entries 4, 9, 12 and 13 are unchanged because you had no screenshots to add.
+> - **README section 6:** its table still doesn't list entries 26–28 or PRs #23–#25 in the Documentation row. That was outside your four items; I can add it in a few minutes if you want it before 11:59.
+> - **Entry 28's screenshot line:** it says "none of its own", as entries 26 and 27 do, rather than leaving the `TODO` that CLAUDE.md asks for. A TODO would have undone the sweep.
+>
+> I don't care how it gets done
+
+**What the AI did with the follow-up**
+
+Commits on the branch `docs/final-followup`, from `origin/main` at `3339287`, plus the commit that adds this section.
+
+- `df13b5d`: README section 6's Documentation row lists entries 26 to 28 and PRs #23 to #25. The commit after this section adds this round's PR, #26.
+- `4903e82`: this entry's screenshot line says "Not captured." with the reason, the way the log closes a screenshot TODO that has no capture.
+- **The missing screenshots were not added.** The AI looked for real captures and found none. The images in T3 Code's attachments folder on this machine are dated Nov 19 to 25, before the project started on Nov 27. A search of the T3 Code threads on this machine found only this one, not the planning chat or the threads it captured. The folder the captures were copied from, `~/Desktop/hold-the-line-screenshots/`, is not on this machine. A screenshot made now could not show the original conversation, so entries 4, 9, 12, and 13 are unchanged.
+
+`npm test` and `npm run build` were run again, and the link script found no broken link in `README.md`, `docs/*.md`, and `screenshots/README.md`.
+
+**Not checked in the follow-up**
+
+- Whether the two ChatGPT conversations are still in ChatGPT's history. Only Jeff can open that account.
+- The merge and the deploy come after this commit.
