@@ -2669,7 +2669,7 @@ I did not write a view for each step. My overall view is in README section 5.
 - **Date:** Sun Dec 6, 2026
 - **Phase:** Documentation
 - **Tool:** Claude Opus 5.5, in the repo, through T3 Code.
-- **Screenshots:** none of its own. Nothing comes after this step to capture it and copy the capture in.
+- **Screenshots:** Not captured. CLAUDE.md says to leave a TODO here for the planning chat's capture round, but no capture round comes after this step, so the TODO would never be filled. The prompt and the follow-up are quoted below.
 
 **Prompt**
 
