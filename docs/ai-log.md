@@ -2289,6 +2289,8 @@ I merged the review as it was and sent this fix round in [entry 24](#24-fix-roun
   - [`06-documentation/16-planning-chat-pr-21-review-p1.png`](../screenshots/06-documentation/16-planning-chat-pr-21-review-p1.png): the planning chat's review of PR #21, where it says the PR #19 sentence was its own error, then my "So like, am I done now?" and the start of its checks
   - [`06-documentation/17-planning-chat-am-i-done-p1.png`](../screenshots/06-documentation/17-planning-chat-am-i-done-p1.png): the end of that review, its answer to "am I done", my "Okay, can you please playtest everything for me", and its checks while they ran ([entry 25](#25-final-checks-ai-playtest-and-last-fixes))
 
+**Note, Sun Dec 6, 2026, from the final cleanup ([entry 28](#28-final-cleanup-pass)).** There is no `06-documentation/13-*` or `14-*`. The numbers go from 12, in entry 22, to 15, in this entry. `git log --all` shows that no file with either number was ever committed, and no entry or the README names one. Why the two numbers were skipped is not recorded. Files 15 to 19 were not renumbered, because this log and the README link to them by name. [screenshots/README.md](../screenshots/README.md) says the same.
+
 **Prompt**
 
 > Last fix round, on Gemini's review 07 (PR #20). After this the docs are frozen until I record the Dec 4 results.
